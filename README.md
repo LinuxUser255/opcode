@@ -1,6 +1,22 @@
 # Opcode
 
-**A searchable offline cheat-sheet library for web-application pentesting.**
+---
+
+
+## Combines PayloadsAllTheThings, HackTricks, and HTB-Scripts - All in one 
+
+### Runs locally on your machine, in Docker
+
+### Some Features
+**- A searchable offline resource library for web-app pentesting.**
+
+**- Find payloads, code, tips n tricks fast**
+
+**- Easy Docker instructions below**
+
+</br>
+
+---
 
 Opcode pulls the web-app material out of PayloadsAllTheThings, HackTricks,
 and your own notes, normalizes it, and serves it as one fast local site you
@@ -12,18 +28,45 @@ the internet**: no scanning, no telemetry, no CDN assets, no outbound
 requests of any kind. It is a reference library, not a tool that does
 anything to a target.
 
+## Screenshots
+
+**Search** — one box over all 440 entries. Punctuation-dense payload
+queries work verbatim, and every hit carries its category and source.
+
+![Searching for RCE across the whole corpus](images/search-feature-demo-rce-lookup.png)
+
+**Entry pages** — upstream markdown rendered with syntax highlighting,
+a copy button on every fence, and the page's own attribution.
+
+![The PayloadsAllTheThings Command Injection page](images/cmd-injection-page.png)
+
+**Filter by category** — Commands, Payloads, or Tools, each with a live
+count taken from the corpus itself.
+
+![The category filter open, showing per-category counts](images/opcode-category-menu.png)
+
+**Filter by tool** — only tools the corpus actually covers ever appear
+here; the list is built from the entries, never hardcoded.
+
+![The tool filter open, listing burp, sqlmap, ffuf, nmap and others](images/opcode-all-tools-menu.png)
+
+**About** — per-source entry counts, upstream licenses, and the statement
+of modification that ingestion requires.
+
+![The About page showing sources, licenses and entry counts](images/opcode-about.png)
+
 ### What's in it
 
-**439 entries**, all web-app focused:
+**440 entries**, all web-app focused:
 
 | Category | Count | What it is |
 |---|---|---|
-| **Payloads** | 129 | Vulnerability classes — SQLi, XSS, SSRF, SSTI, XXE, CSRF, deserialization, file upload, IDOR … |
+| **Payloads** | 130 | Vulnerability classes — SQLi, XSS, SSRF, SSTI, XXE, CSRF, deserialization, file upload, IDOR … |
 | **Commands** | 268 | Web recon and exploitation steps, web servers and stacks (IIS, Tomcat, WordPress …) |
 | **Tools** | 42 | Per-tool cheat sheets and scripts — ffuf, gobuster, nmap, ripgrep, and more |
 
 Sourced from PayloadsAllTheThings (129), HackTricks (260), HTB-Scripts
-(46), and pages written for Opcode itself (4).
+(46), and pages written for Opcode itself (5).
 
 ### What you can do with it
 
@@ -149,8 +192,8 @@ unset; it defaults to this repo's parent directory. The full set is
 > `python ingest.py`.
 
 A source that isn't on disk is skipped with a warning — Opcode builds fine
-with only some of them (without HackTricks, for example, you get 179
-entries instead of 439).
+with only some of them (without HackTricks, for example, you get 180
+entries instead of 440).
 
 ### 2. Generate the content
 
@@ -185,7 +228,7 @@ docker compose up --build -d     # build and start  (make up)
 docker compose down              # stop, keep data  (make down)
 docker compose logs -f           # follow logs      (make logs)
 docker compose ps                # check status
-curl localhost:8775/health       # {"entries":439,"ok":true}
+curl localhost:8775/health       # {"entries":440,"ok":true}
 ```
 
 Change the port with `PORT=9000 docker compose up -d`.
