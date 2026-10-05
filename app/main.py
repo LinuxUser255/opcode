@@ -13,7 +13,14 @@ from collections import defaultdict
 from sqlite3 import Row
 
 import click
-from flask import Flask, Response, abort, render_template, request
+from flask import (
+    Flask,
+    Response,
+    abort,
+    render_template,
+    request,
+    send_from_directory,
+)
 
 from app.config import APP_NAME, CATEGORIES, PORT
 from app.db import db, entry_count, get_pref, init_db
@@ -65,6 +72,20 @@ def create_app() -> Flask:
             "categories": CATEGORIES,
             "total_entries": entry_count(),
         }
+
+    @app.get("/favicon.ico")
+    def favicon() -> Response:
+        """Serve the icon at the root path.
+
+        The templates link it from ``/static/``, but browsers and feed
+        readers request ``/favicon.ico`` directly when bookmarking, so
+        the bare path must resolve rather than 404.
+        """
+        return send_from_directory(
+            app.static_folder or "static",
+            "favicon.ico",
+            mimetype="image/x-icon",
+        )
 
     @app.get("/css/syntax.css")
     def syntax_css() -> Response:

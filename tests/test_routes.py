@@ -128,3 +128,29 @@ def test_no_outbound_asset_references(client: FlaskClient) -> None:
     body = _body(client, "/")
     for marker in ("http://cdn", "https://cdn", "googleapis", "unpkg", "jsdelivr"):
         assert marker not in body
+
+
+def test_favicon_is_linked_in_the_page_head(client: FlaskClient) -> None:
+    """Both the ICO fallback and the SVG are declared, SVG last.
+
+    Browsers that understand ``image/svg+xml`` take the later, typed link;
+    the rest fall back to the ICO. Reversing the order loses the SVG.
+    """
+    head = _body(client, "/").split("</head>")[0]
+    ico = head.index('rel="icon" href="/static/favicon.ico"')
+    svg = head.index('href="/static/favicon.svg"')
+    assert ico < svg
+    assert 'type="image/svg+xml"' in head
+
+
+def test_favicon_is_served_from_the_root_path(client: FlaskClient) -> None:
+    """Bookmarking hits /favicon.ico directly, without reading the HTML."""
+    response = client.get("/favicon.ico")
+    assert response.status_code == 200
+    assert response.get_data()[:4] == b"\x00\x00\x01\x00"
+
+
+def test_favicon_assets_ship_with_the_app(client: FlaskClient) -> None:
+    for filename in ("favicon.ico", "favicon.svg"):
+        assert client.get(f"/static/{filename}").status_code == 200
+
