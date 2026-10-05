@@ -159,9 +159,14 @@ def test_every_authored_page_declares_its_metadata(page: Path) -> None:
     quietly drop out of the tool filter."""
     meta, body = markdown_clean.split_frontmatter(page.read_text(encoding="utf-8"))
     assert meta, f"{page.name} has no frontmatter"
-    for field in ("title", "category", "tool"):
+    for field in ("title", "category"):
         assert meta.get(field), f"{page.name} is missing '{field}'"
     assert meta["category"] in ("Payloads", "Commands", "Tools")
+    # `tool` drives the tool filter, so a Tools page without one would be
+    # unreachable there. Other categories cover techniques and
+    # methodology, which are not about a particular binary.
+    if meta["category"] == "Tools":
+        assert meta.get("tool"), f"{page.name} is a Tools page with no 'tool'"
     assert body.lstrip().startswith("#"), "body should open with a heading"
 
 

@@ -59,6 +59,15 @@ def test_fenced_payload_content_survives_byte_identical() -> None:
     assert code.text == "{{#include evil}}\n{{7*7}}\n![x](y)\n{% for x in y %}"
 
 
+def test_obsidian_wiki_embeds_are_stripped() -> None:
+    """``![[file.png]]`` is Obsidian syntax, not CommonMark, so the plain
+    image pattern misses it and it would survive as literal text."""
+    out = markdown_clean.clean("before\n\n![[sqli-tree.png]]\n\nafter\n", mdbook=False)
+    assert "![[" not in out
+    assert "sqli-tree.png" not in out
+    assert "before" in out and "after" in out
+
+
 def test_payloads_source_keeps_template_syntax_in_prose() -> None:
     """PayloadsAllTheThings has no mdBook directives; its ``{{...}}``
     strings are payload text and must not be stripped."""

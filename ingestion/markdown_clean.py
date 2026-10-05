@@ -44,6 +44,11 @@ _RESIDUAL_MARKER_RE = re.compile(r"\{\{#/?[a-z][^}]*\}\}")
 _FIGURE_RE = re.compile(r"<figure\b.*?</figure>", re.DOTALL | re.IGNORECASE)
 _IMG_TAG_RE = re.compile(r"<img\b[^>]*/?>", re.IGNORECASE)
 _MD_IMAGE_RE = re.compile(r"!\[[^\]]*\]\([^)]*\)")
+#: Obsidian wiki-embed (``![[file.png]]``). Not CommonMark, so the plain
+#: image pattern above does not match it and it would survive ingestion to
+#: render as literal ``![[file.png]]`` text. Notes written in Obsidian use
+#: it routinely.
+_WIKI_EMBED_RE = re.compile(r"!\[\[[^\]]*\]\]")
 _BLANK_RUN_RE = re.compile(r"\n{3,}")
 
 _H1_RE = re.compile(r"^#[ \t]+(.+?)[ \t]*$", re.MULTILINE)
@@ -75,9 +80,15 @@ def _strip_mdbook(text: str) -> str:
 
 
 def _strip_images(text: str) -> str:
-    """Remove figure blocks, ``<img>`` tags, and markdown images."""
+    """Remove figure blocks, ``<img>`` tags, and image embeds.
+
+    Covers both CommonMark ``![alt](src)`` and Obsidian ``![[file]]``
+    syntax; the image files are not ingested, so either would render as a
+    broken reference or as literal text.
+    """
     out = _FIGURE_RE.sub("", text)
     out = _IMG_TAG_RE.sub("", out)
+    out = _WIKI_EMBED_RE.sub("", out)
     return _MD_IMAGE_RE.sub("", out)
 
 
