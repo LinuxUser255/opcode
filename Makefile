@@ -1,11 +1,14 @@
 PY := .venv/bin/python
 PIP := .venv/bin/pip
 
-.PHONY: help venv ingest resync seed run test lint fmt audit up down logs rebuild
+.PHONY: help setup venv ingest resync seed run test lint fmt audit up down logs rebuild
 
 help:
 	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | \
 	  awk 'BEGIN{FS=":.*?## "}{printf "  %-10s %s\n", $$1, $$2}'
+
+setup: ## One-shot: clone sources, build content, start the app
+	./scripts/setup.sh
 
 venv: ## Create .venv and install dev dependencies
 	python3 -m venv .venv

@@ -59,7 +59,26 @@ no quizzes, no chat, no progress tracking. Opcode stores nothing you type.
 
 ## Build and run with Docker
 
-**Requirements:** Docker with Compose v2, and `git`.
+**Requirements:** Docker with Compose v2, `git`, and `python3` (with the
+`venv` module — on Debian/Ubuntu, `sudo apt install python3-venv`).
+
+### The short version
+
+```bash
+./scripts/setup.sh        # or: make setup
+```
+
+That does all three steps below: clones the source repositories as
+siblings, creates the virtualenv, generates `content/`, builds the image,
+and waits until the app answers on <http://localhost:8775>.
+
+It is safe to re-run — existing clones are never pulled or overwritten,
+and finished steps are skipped. `--skip-clone` uses only what is already
+on disk; `--no-docker` stops after generating content. `./scripts/setup.sh
+--help` lists everything.
+
+The rest of this section is what the script does, in case you want to run
+the steps yourself or something goes wrong.
 
 ### 1. Get the source repositories
 
