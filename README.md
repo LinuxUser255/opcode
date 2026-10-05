@@ -64,14 +64,37 @@ no quizzes, no chat, no progress tracking. Opcode stores nothing you type.
 ### 1. Get the source repositories
 
 Opcode reads these at build time to generate its content. Clone them as
-siblings of this repo:
+siblings of this repo — the two public ones are all you need to get a
+useful corpus:
 
 ```bash
 cd ..
 git clone https://github.com/swisskyrepo/PayloadsAllTheThings.git
 git clone https://github.com/HackTricks-wiki/hacktricks.git
-cd Opcode
+cd opcode
 ```
+
+That gives you 393 entries. The other two are personal repositories; add
+them if you have access:
+
+```bash
+git clone https://github.com/LinuxUser255/HTB-Scripts.git      # +46 entries
+git clone https://gitlab.com/LinuxUser255/interviewprep.git    # inventory only
+```
+
+Each default is the directory name a plain `git clone` produces, so a
+sibling layout needs no configuration at all:
+
+```
+~/Projects/PayloadsAllTheThings
+~/Projects/hacktricks
+~/Projects/HTB-Scripts
+~/Projects/interviewprep
+~/Projects/opcode          <- you are here
+```
+
+Names are matched **case-sensitively** on Linux, so they must match the
+slugs above exactly.
 
 Already have them elsewhere? Point Opcode at them with environment
 variables **in your shell, from the project root, before you run
@@ -197,10 +220,10 @@ them as siblings of this repo:
 
 | Path | Contributes | Override with |
 |---|---|---|
-| `../PayloadsAllTheThings` | Payloads | `PAYLOADS_SRC` |
-| `../hacktricks` | Commands | `HACKTRICKS_SRC` |
-| `../HTB-Scripts` | Tools, Commands | `HTB_SCRIPTS_SRC` |
-| `../InterviewPrep` | *(superseded — see below)* | `INTERVIEWPREP_SRC` |
+| `../PayloadsAllTheThings` | Payloads (129) | `PAYLOADS_SRC` |
+| `../hacktricks` | Commands (260) | `HACKTRICKS_SRC` |
+| `../HTB-Scripts` | Tools and Commands (46) | `HTB_SCRIPTS_SRC` |
+| `../interviewprep` | nothing — *superseded, see below* | `INTERVIEWPREP_SRC` |
 
 Or point `HACKING_ROOT` at the directory holding them all. A source that
 is not on disk is skipped with a warning.

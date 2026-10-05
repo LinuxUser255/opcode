@@ -49,7 +49,13 @@ def _source_path(env_key: str, default_name: str) -> Path:
 
 
 #: Clone locations read only by the ingestion tools.
+#: Each default is the directory name a plain ``git clone`` of that
+#: repository produces, so sibling checkouts resolve with no
+#: configuration. These are matched **case-sensitively** on Linux, so the
+#: spelling has to track the upstream slug exactly — ``interviewprep`` is
+#: lowercase upstream (gitlab.com/LinuxUser255/interviewprep), and a
+#: default of ``InterviewPrep`` would never match a fresh clone.
 PAYLOADS_SRC = _source_path("PAYLOADS_SRC", "PayloadsAllTheThings")
 HACKTRICKS_SRC = _source_path("HACKTRICKS_SRC", "hacktricks")
-INTERVIEWPREP_SRC = _source_path("INTERVIEWPREP_SRC", "InterviewPrep")
+INTERVIEWPREP_SRC = _source_path("INTERVIEWPREP_SRC", "interviewprep")
 HTB_SCRIPTS_SRC = _source_path("HTB_SCRIPTS_SRC", "HTB-Scripts")
