@@ -72,10 +72,14 @@ That does all three steps below: clones the source repositories as
 siblings, creates the virtualenv, generates `content/`, builds the image,
 and waits until the app answers on <http://localhost:8775>.
 
-It is safe to re-run — existing clones are never pulled or overwritten,
-and finished steps are skipped. `--skip-clone` uses only what is already
-on disk; `--no-docker` stops after generating content. `./scripts/setup.sh
---help` lists everything.
+It is safe to re-run. It looks before it clones: an existing checkout is
+left completely alone — never pulled, never overwritten — and a clone
+whose directory is spelled differently (`InterviewPrep` rather than
+`interviewprep`) is detected and used where it is, rather than a second
+copy being fetched beside it. Finished steps are skipped.
+
+`--skip-clone` uses only what is already on disk; `--no-docker` stops
+after generating content. `./scripts/setup.sh --help` lists everything.
 
 The rest of this section is what the script does, in case you want to run
 the steps yourself or something goes wrong.

@@ -121,25 +121,73 @@ check_prereqs() {
 
 # --- 1. source repositories ---------------------------------------------
 
+# Paths found under a name Opcode's defaults would not resolve, collected
+# as "VAR=path" and passed to ingest.py so an existing clone is used
+# instead of a second copy being fetched next to it.
+RESOLVED_ENV=()
+
+# find_existing <dir> -> prints the path of a usable existing checkout
+#
+# Looks for the exact name first, then for any case variant. Case matters
+# here: `interviewprep` is the upstream slug, but a checkout named
+# `InterviewPrep` is the same repository and must not be cloned again.
+find_existing() {
+  local dir=$1 candidate
+  if [[ -d "${SOURCE_ROOT}/${dir}" ]]; then
+    printf '%s' "${SOURCE_ROOT}/${dir}"
+    return 0
+  fi
+  candidate=$(find "${SOURCE_ROOT}" -maxdepth 1 -mindepth 1 -type d \
+    -iname "${dir}" -print 2>/dev/null | sort | head -1)
+  if [[ -n "${candidate}" ]]; then
+    printf '%s' "${candidate}"
+    return 0
+  fi
+  return 1
+}
+
+# Warn when a directory exists under the expected name but is a checkout
+# of something else — cloning over it is not an option, so say so rather
+# than silently ingesting the wrong tree.
+verify_remote() {
+  local path=$1 url=$2 dir=$3 origin expected actual
+  [[ -d "${path}/.git" ]] || return 0
+  origin=$(git -C "${path}" remote get-url origin 2>/dev/null) || return 0
+  expected=${url##*/}; expected=${expected%.git}
+  actual=${origin##*[:/]}; actual=${actual%.git}
+  if [[ "${actual,,}" != "${expected,,}" ]]; then
+    warn "${dir}: existing checkout's origin is '${origin}', expected ${expected}"
+  fi
+}
+
 # clone_source "ENV_VAR|dir|url" required
 clone_source() {
   local spec=$1 required=$2
-  local var dir url target
+  local var dir url target found
   IFS='|' read -r var dir url <<<"${spec}"
 
   # An explicit override means the operator placed it themselves.
   if [[ -n "${!var:-}" ]]; then
     if [[ -d "${!var}" ]]; then
       skip "${dir}: using ${var}=${!var}"
+      verify_remote "${!var}" "${url}" "${dir}"
     else
       warn "${dir}: ${var}=${!var} does not exist — will be skipped at ingest"
     fi
     return 0
   fi
 
-  target="${SOURCE_ROOT}/${dir}"
-  if [[ -d "${target}" ]]; then
-    skip "${dir}: already present (left untouched)"
+  # Never clone without looking first.
+  if found=$(find_existing "${dir}"); then
+    if [[ "${found}" == "${SOURCE_ROOT}/${dir}" ]]; then
+      skip "${dir}: already present (left untouched)"
+    else
+      # Same repository, different capitalisation. Use it as-is and tell
+      # ingest where it is, rather than fetching a duplicate beside it.
+      skip "${dir}: found as '$(basename -- "${found}")' — using it via ${var}"
+      RESOLVED_ENV+=("${var}=${found}")
+    fi
+    verify_remote "${found}" "${url}" "${dir}"
     return 0
   fi
 
@@ -148,6 +196,7 @@ clone_source() {
     return 0
   fi
 
+  target="${SOURCE_ROOT}/${dir}"
   printf '    cloning %s ...\n' "${dir}"
   if git clone --quiet --depth 1 "${url}" "${target}" 2>/dev/null; then
     ok "${dir}: cloned"
@@ -185,7 +234,13 @@ build_content() {
   ok "dependencies installed"
 
   step "Generating content/"
-  ( cd "${REPO_ROOT}" && "${py}" ingest.py )
+  if (( ${#RESOLVED_ENV[@]} )); then
+    printf '    using %s\n' "${RESOLVED_ENV[@]}"
+  fi
+  # ${arr[@]+"${arr[@]}"} so an empty array is not an unbound-variable
+  # error under `set -u`.
+  ( cd "${REPO_ROOT}" \
+    && env ${RESOLVED_ENV[@]+"${RESOLVED_ENV[@]}"} "${py}" ingest.py )
 
   local n
   n=$(find "${REPO_ROOT}/content/entries" -name '*.yaml' 2>/dev/null | wc -l)
