@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ app_name }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('syntax_css') }}">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="{{ url_for('search_view') }}">{{ app_name }}</a>
+    <form class="quick-search" action="{{ url_for('search_view') }}" method="get"
+          role="search">
+      <input type="search" name="q" id="quick-q"
+             value="{{ request.args.get('q', '') }}"
+             placeholder="Search payloads, commands, tools…"
+             aria-label="Search" autocomplete="off">
+    </form>
+    <nav>
+      <a href="{{ url_for('search_view') }}"
+         {% if request.endpoint == 'search_view' %}class="here"{% endif %}>Search</a>
+      <a href="{{ url_for('browse_view') }}"
+         {% if request.endpoint == 'browse_view' %}class="here"{% endif %}>Browse</a>
+      <a href="{{ url_for('about_view') }}"
+         {% if request.endpoint == 'about_view' %}class="here"{% endif %}>About</a>
+    </nav>
+  </header>
+  <main>
+    {% block body %}{% endblock %}
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>

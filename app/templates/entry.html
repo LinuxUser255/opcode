@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}{{ entry.title }} — {{ app_name }}{% endblock %}
+{% block body %}
+<article class="entry">
+  <header class="entry-head">
+    <h1>{{ entry.title }}</h1>
+    <p class="entry-chips">
+      {% if entry.canonical %}
+        <span class="chip chip-reference"
+              title="The reference page for this tool">Reference</span>
+      {% endif %}
+      <a class="chip chip-{{ entry.category|lower }}"
+         href="{{ url_for('search_view', category=entry.category) }}">
+        {{ entry.category }}</a>
+      {% if entry.vuln_class %}
+        <span class="chip">{{ entry.vuln_class }}</span>
+      {% endif %}
+      {% if entry.tool %}
+        <a class="chip" href="{{ url_for('search_view', tool=entry.tool) }}">
+          {{ entry.tool }}</a>
+      {% endif %}
+    </p>
+    {% if entry.flagged_for_review %}
+      <p class="flag-notice">
+        Upstream changed after this entry was edited locally. The local
+        version is shown; re-sync left it untouched pending review.
+      </p>
+    {% endif %}
+  </header>
+
+  <div class="md">{{ body_html|safe }}</div>
+
+  <footer class="attribution">
+    <h2>Source</h2>
+    <dl>
+      <dt>Repository</dt>
+      <dd>{{ entry.source_repo }}</dd>
+      <dt>Original path</dt>
+      <dd><code>{{ entry.source_path }}</code></dd>
+      <dt>License</dt>
+      <dd>{{ entry.source_license }}</dd>
+      {% if entry.source_url %}
+        <dt>Upstream</dt>
+        <dd><a href="{{ entry.source_url }}" rel="noreferrer noopener"
+               target="_blank">View original</a></dd>
+      {% endif %}
+    </dl>
+    <p class="muted modified-note">
+      Modified from the original: markup flattened, images removed, and
+      shell blocks normalized for zsh. Technique text is not rewritten.
+      <a href="{{ url_for('about_view') }}">Details</a>.
+    </p>
+  </footer>
+
+  {% if related %}
+    <section class="related">
+      <h2>Related</h2>
+      <ul>
+        {% for r in related %}
+          <li><a href="{{ url_for('entry_view', entry_id=r.id) }}">
+            {{ r.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+</article>
+{% endblock %}

@@ -1,0 +1,32 @@
+id: patt/File Inclusion/Intruders/Web-files.txt
+title: Web Files
+category: Payloads
+tool: null
+vuln_class: File Inclusion
+tags:
+- patt
+- file-inclusion
+source_repo: PayloadsAllTheThings
+source_path: File Inclusion/Intruders/Web-files.txt
+source_url: https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/File%20Inclusion/Intruders/Web-files.txt
+source_license: MIT
+upstream_hash: 64887a7acd792d494a2ed1ad437f3457192d7bd4f36796ce87a659ec34413343
+ingest_hash: 64887a7acd792d494a2ed1ad437f3457192d7bd4f36796ce87a659ec34413343
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  /robots.txt
+  /humans.txt
+  /style.css
+  /configuration.php
+  wp-login.php
+  wp-admin.php
+  /wp-content/plugins
+  /include/config.php
+  /inc/config.php
+  /include/mysql.php
+  /inc/mysql.php
+  /sites/defaults/settings.php
+  /phpmyadmin/changelog.php
+  web.config

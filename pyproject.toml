@@ -1,0 +1,32 @@
+[tool.black]
+line-length = 88
+target-version = ["py312"]
+extend-exclude = "/(\\.venv|data|content)/"
+
+[tool.isort]
+profile = "black"
+line_length = 88
+known_first_party = ["app", "ingestion"]
+
+[tool.mypy]
+python_version = "3.12"
+disallow_untyped_defs = true
+warn_unused_ignores = true
+ignore_missing_imports = true
+exclude = ["\\.venv", "data", "content"]
+
+[[tool.mypy.overrides]]
+module = ["waitress", "yaml"]
+ignore_missing_imports = true
+
+[tool.flake8]
+max-line-length = 88
+extend-ignore = ["E203", "W503"]
+exclude = [".venv", "data", "content", ".git", "__pycache__"]
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv", "data", "content"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error::DeprecationWarning"]

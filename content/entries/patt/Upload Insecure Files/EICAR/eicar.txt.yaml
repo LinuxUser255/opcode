@@ -1,0 +1,18 @@
+id: patt/Upload Insecure Files/EICAR/eicar.txt
+title: Eicar
+category: Payloads
+tool: null
+vuln_class: Upload Insecure Files
+tags:
+- patt
+- upload-insecure-files
+source_repo: PayloadsAllTheThings
+source_path: Upload Insecure Files/EICAR/eicar.txt
+source_url: https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Upload%20Insecure%20Files/EICAR/eicar.txt
+source_license: MIT
+upstream_hash: 131f95c51cc819465fa1797f6ccacf9d494aaaff46fa3eac73ae63ffbdfd8267
+ingest_hash: 275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: X5O!P%@AP[4\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*

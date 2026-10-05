@@ -1,0 +1,71 @@
+id: htb/Utils/apk_quick_audit.sh
+title: apk_quick_audit.sh
+category: Tools
+tool: null
+vuln_class: Utils
+tags:
+- htb
+- utils
+- bash
+source_repo: HTB-Scripts
+source_path: Utils/apk_quick_audit.sh
+source_url: https://github.com/LinuxUser255/HTB-Scripts/blob/main/Utils/apk_quick_audit.sh
+source_license: GPL-3.0-or-later
+upstream_hash: 423453f9269df76f4ae06c4f3dbe7c3dafd387238baf551d82f318bb13a71818
+ingest_hash: a48ecdca1b45f99409fa9f1c57abe2531d6cb16fe1079f47abbcbfbd1db2e3da
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  # apk_quick_audit.sh
+
+  ```bash
+  #!/usr/bin/env bash
+
+  # apk_quick_audit.sh - Fast APK security assessment
+  # ./apk_quick_audit.sh app.apk
+
+  set -euo pipefail
+
+  APK="$1"
+  OUTPUT_DIR="apk_audit_$(basename "$APK" .apk)"
+
+  if [ -z "$APK" ]; then
+      echo "Usage: $0 <apk_file>"
+      exit 1
+  fi
+
+  echo "[*] Creating output directory..."
+  mkdir -p "$OUTPUT_DIR"
+
+  echo "[*] Decompiling APK with JADX..."
+  jadx -d "$OUTPUT_DIR/decompiled" "$APK" --no-res 2>/dev/null
+
+  echo "[*] Running graudit scans..."
+  # Store absolute path before changing directory
+  ABS_OUTPUT_DIR="$(realpath "$OUTPUT_DIR")"
+  cd "$OUTPUT_DIR/decompiled/sources"
+
+  graudit -B -z -d android . > "$ABS_OUTPUT_DIR/android_vulns.txt" 2>/dev/null || true
+  graudit -B -z -d java . > "$ABS_OUTPUT_DIR/java_vulns.txt" 2>/dev/null || true
+  graudit -B -z -d secrets . > "$ABS_OUTPUT_DIR/secrets.txt" 2>/dev/null || true
+  graudit -B -z -d sql . > "$ABS_OUTPUT_DIR/sql_injection.txt" 2>/dev/null || true
+
+  cd - > /dev/null
+
+  echo "[*] Analyzing AndroidManifest.xml..."
+  grep -A 5 "exported=\"true\"" "$OUTPUT_DIR/decompiled/resources/AndroidManifest.xml" \
+    > "$OUTPUT_DIR/exported_components.txt" 2>/dev/null || true
+
+  grep "permission" "$OUTPUT_DIR/decompiled/resources/AndroidManifest.xml" \
+    > "$OUTPUT_DIR/permissions.txt" 2>/dev/null || true
+
+  echo ""
+  echo "=== Summary ==="
+  echo "Android vulnerabilities: $(wc -l < "$OUTPUT_DIR/android_vulns.txt")"
+  echo "Java vulnerabilities: $(wc -l < "$OUTPUT_DIR/java_vulns.txt")"
+  echo "Secrets found: $(wc -l < "$OUTPUT_DIR/secrets.txt")"
+  echo "SQL injection candidates: $(wc -l < "$OUTPUT_DIR/sql_injection.txt")"
+  echo ""
+  echo "Results saved to: $OUTPUT_DIR/"
+  ```

@@ -1,0 +1,37 @@
+# Opcode. The content snapshot is baked into the image; SQLite lives in
+# the named volume `app-data`.
+#
+#   python ingest.py          # build/refresh content/ from the sources
+#   docker compose up --build -d
+#
+# Content edits require a rebuild: content/ is COPYed into the image, not
+# bind-mounted, so `up --build -d` is what makes an edit visible. The
+# rebuild does not touch the volume. Boot always reseeds (idempotent
+# upsert), so there is no separate refresh step to forget.
+
+services:
+  app:
+    build: .
+    ports:
+      - "${PORT:-8775}:8775"
+    environment:
+      DATA_PATH: /data
+      CONTENT_PATH: /app/content
+      TZ: ${TZ:-UTC}
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - app-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request,sys; sys.exit(0) if urllib.request.urlopen('http://127.0.0.1:8775/health').status==200 else sys.exit(1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  app-data:

@@ -1,0 +1,372 @@
+# AGENTS.md — Opcode
+
+## Purpose
+
+Local, searchable reference for web-application payloads, commands, and
+tool cheat sheets. Two surfaces: **search** (`/`) and **browse**
+(`/browse`), plus an entry page and an attribution page. Nothing else
+belongs here — no drills, flashcards, quizzes, chat, plans, dashboards, or
+spaced repetition. If a feature request implies user-authored state, it is
+out of scope: Opcode stores nothing the user types.
+
+## Architecture / stack
+
+- Python 3.12, Flask, Waitress, stdlib `sqlite3`, `markdown` +
+  `pymdownx.tasklist`, Pygments, PyYAML
+- One container (`docker-compose.yml`), port **8775**
+- No auth, no telemetry, **no outbound HTTP at all**. There is no
+  intentional network exception; keep it that way. Templates load no CDN
+  assets (`tests/test_routes.py` asserts this).
+- Templates in `app/templates/`, CSS/JS in `app/static/` (no frontend build)
+- Corpus in `content/` (git-tracked, generated); SQLite in the `app-data`
+  volume
+
+### Data flow
+
+```
+source repos ──ingestion/──▶ content/entries/**.yaml ──app/seed.py──▶ SQLite ──▶ routes
+  (host only)                 (git-tracked snapshot)      (upsert)
+```
+
+The direction is one-way. **Routes never open `content/` or a source
+repo**, and the `app` package never imports `ingestion`.
+
+### Module responsibility map
+
+| Module | Owns |
+|---|---|
+| `app/config.py` | Env-driven paths, `CATEGORIES`, source-repo locations |
+| `app/contract.py` | The `Entry` dataclass + sync-hash semantics — **the** shared contract |
+| `app/store.py` | Reading/writing `content/entries/*.yaml` |
+| `app/db.py` | Schema, connection, WAL, prefs |
+| `app/seed.py` | `content/` → SQLite upsert + prune |
+| `app/search.py` | Substring search, filters, facets. **No Flask imports** |
+| `app/render.py` | Markdown → HTML, highlighting, copy buttons, GFM fixes |
+| `app/main.py` | App factory and routes |
+| `ingestion/fences.py` | The prose/code boundary every text pass depends on |
+| `ingestion/zshnorm.py` | zsh normalization of shell blocks |
+| `ingestion/markdown_clean.py` | Upstream-dialect flattening (mdBook, images) |
+| `ingestion/sources.py` | Source definitions, file selection, taxonomy |
+| `ingestion/webscope.py` | Web-only scope allowlists |
+| `ingestion/todo.py` | `TODO.md` deferred-content inventory |
+| `ingestion/pipeline.py` | The walk, the build, and re-sync conflict logic |
+
+`app/contract.py` is the single definition of an entry's shape. Both the
+writer (`ingestion`) and the reader (`app.seed`) use it. Do not add a field
+to one side only, and do not introduce a second entry shape.
+
+## The seed is not gated — on purpose
+
+Interview Prep seeded only when a table was empty, which meant a content
+edit silently did nothing on an existing volume until someone remembered a
+separate `--refresh`. That footgun is designed out here:
+
+- `seed_content()` runs on **every** boot and is an unconditional upsert by
+  stable id. There is no `--refresh` flag because there is no gate.
+- Re-running it writes the same rows and produces no duplicates.
+- Rows whose entry no longer exists in `content/` are **deleted**. That is
+  safe only because nothing user-authored lives in SQLite — the database is
+  a cache of `content/`. Keep that property, or this prune becomes data loss.
+- A missing or empty snapshot raises `SeedError` rather than serving zero
+  entries, because an app with no content must not look healthy.
+
+In Docker, `content/` is COPYed, not bind-mounted, so a content edit needs
+`docker compose up --build -d`. The rebuild does not touch the volume.
+
+## Re-sync contract (`ingestion/pipeline.py`)
+
+Four properties, each covered by a test in `tests/test_pipeline.py`:
+
+1. **Idempotent.** Upstream hash unchanged → the file is skipped *before*
+   it is cleaned or normalized. A no-op sync rewrites nothing (asserted on
+   mtimes) and does zero normalization work.
+2. **Never overwrites a human edit.** Each entry stores `upstream_hash`
+   (the raw source it came from) and `ingest_hash` (the body ingest
+   produced). If upstream moved and the body no longer hashes to
+   `ingest_hash`, the entry is flagged and left untouched;
+   `pending_upstream_hash` records the incoming version so the flag does
+   not re-fire or churn the file on later runs.
+3. **Never deletes.** A vanished upstream file is reported stale and kept.
+4. **Upsert by stable id**, so a re-run cannot duplicate entries.
+
+An entry with an empty `ingest_hash` is treated as hand-edited and
+protected. That is the deliberate choice for unknown provenance — protect,
+do not guess.
+
+**Entry ids** are `{source.key}/{path relative to the source content root}`.
+Content files append `.yaml` to the full filename (`README.md.yaml`), not
+replacing the suffix, so `foo.md` and `foo.txt` siblings cannot collide.
+
+## Text passes: respect the fence boundary
+
+`ingestion/fences.py` splits markdown into prose and fenced-code segments.
+Every text transform runs on exactly one side:
+
+- **`markdown_clean`** touches prose only. Payload text inside a fence may
+  legitimately contain `{{#include}}`, `{{7*7}}`, `{% %}`, or `![`, and must
+  survive byte-identical. PayloadsAllTheThings is never run through the
+  mdBook stripper, because its `{{BaseURL}}` strings *are* payloads.
+- **`zshnorm`** touches shell fences only (`SHELL_LANGS`), never prose —
+  two trailing spaces in prose is a markdown hard line break.
+
+If you add a text pass, route it through `fences.parse`/`render` rather
+than writing new fence tracking.
+
+### zsh normalization scope
+
+It fixes whitespace, which is what actually breaks in this corpus: trailing
+whitespace after a line-continuation `\` (which silently ends the command),
+trailing whitespace generally, and CRLF. Heredoc bodies pass through
+untouched because whitespace inside a heredoc is data.
+
+It **does not** rewrite quoting or translate bash-only constructs. Those are
+semantic edits, and a wrong one silently changes what a payload *means* — a
+corrupted payload that still runs is worse than one that fails loudly. Do
+not "improve" this into a transpiler.
+
+## Web scope and TODO.md
+
+`ingestion/webscope.py` holds **allowlists**, not denylists, so a new
+upstream directory is deferred and reported by default rather than quietly
+entering the corpus. Every deferred file is counted by `ingestion/todo.py`
+and written to `TODO.md` on each ingest, grouped by the unit a scope
+widening would move.
+
+Widening scope = moving a name into an allowlist. Nothing else changes.
+
+`TODO.md` is generated. Do not hand-edit it.
+
+## Sources and overlap
+
+Six sources are registered (`ingestion/sources.ALL_SOURCES`), two of which
+deliberately contribute nothing right now.
+
+**`authored/` is ingestion input, not output.** Content written for Opcode
+lives there and is walked like any other source. It must **never** move
+inside `content/`: that directory is generated, `ingest.py` rebuilds it,
+and `rm -rf content` is a normal thing to do — authored work placed there
+would be destroyed, and until then reported as permanently stale (nothing
+upstream maps to it). `tests/test_authored.py` asserts the two paths do
+not nest.
+
+Authored pages carry YAML frontmatter (`title`, `category`, `tool`,
+`vuln_class`, `tags`) and **frontmatter wins over inference**, because an
+authored page has no upstream path to derive metadata from. A malformed
+frontmatter block raises `IngestError` rather than being guessed past. The
+source is always in scope and never deferred.
+
+**Tag authored shell fences.** `zshnorm.SHELL_LANGS` matches on the fence
+language, and CodeHilite runs with `guess_lang=False`, so an untagged
+fence is skipped by *both* normalization and highlighting — silently, and
+it looks like the pass simply had nothing to do. Write ` ```bash `.
+
+**HTB-Scripts is ingested whole.** `webscope.in_scope` returns True for it
+unconditionally, so it is never scope-filtered and never appears in
+`TODO.md`. Its `suffixes` is the **empty set**, meaning *no extension
+filter*: the tree holds an executable shell script with no extension and a
+`.pth` file that is really Python, so `sources.language_for` decides from
+the extension and then the shebang. A file that is not valid UTF-8 is
+reported as `unreadable`, never dropped quietly.
+
+**Watch for duplicate content between sources.** Interview Prep's
+`content/code` and `content/library/HTB-Scripts` are *copies* of the
+HTB-Scripts repository. Ingesting both produced two byte-identical bodies
+under different ids, which is a real defect in a search tool. Both notes
+allowlists in `webscope.WEB_NOTES_PREFIXES` are therefore empty, and
+`tests/test_webscope.py::test_no_two_entries_share_a_body` guards the
+regression. The sources stay registered so their unique material (the LLM
+notes) is still inventoried. **Before admitting a prefix there, check it
+is not already reachable through HTB-Scripts.**
+
+## Taxonomy
+
+Three categories, and they are fixed (`app.config.CATEGORIES`):
+**Payloads** (PayloadsAllTheThings), **Commands** (HackTricks), **Tools**
+(local notes).
+
+- `vuln_class` is the grouping axis: PayloadsAllTheThings' top-level
+  directory is literally the vulnerability class; HackTricks chapters map
+  to an engagement context via `HACKTRICKS_CONTEXT`, with
+  `HACKTRICKS_SUBCONTEXT` overriding more specific prefixes. An unmapped
+  chapter is humanized **and logged**, so new upstream sections surface.
+- `tool` is keyword-derived from filename, then path/title, then a
+  dominant-body test (`BODY_TOOL_MIN` mentions **and**
+  `BODY_TOOL_DOMINANCE` share). Those thresholds are high on purpose: a
+  loose bar tagged an AI/MCP page as `burp` and a generic Linux page as
+  `nmap`, which makes the filter untrustworthy. Recall is not lost —
+  full-text search still finds every mention. The filter answers "what is
+  this page *about*".
+- Service and protocol names are deliberately absent from `TOOL_KEYWORDS`;
+  HackTricks has a page per service and they would flood a filter meant for
+  binaries.
+- The UI's tool filter is `SELECT DISTINCT tool`, so it only ever shows
+  tools the corpus actually mentions. Do not hardcode a tool list in a
+  template or route.
+- **Locators are not mentions.** `_strip_locators` removes URLs and dotted
+  tokens before counting, because `\b` does not help: `.` is a non-word
+  character, so there *is* a boundary before `nmap` in `scanme.nmap.org`.
+  Real false positives this caught: an Oracle SQLi page tagged `nmap` from
+  ten `scanme.nmap.org` payload targets, `race-condition.md` tagged `burp`
+  from `Engine.BURP`, `websocket-attacks.md` tagged `burp` from a
+  `burp.api.montoya…` Java import, and `git.md` tagged `gitleaks` from the
+  filename `gitleaks.json`. It also *improves* recall: wordlist paths were
+  diluting genuine dominance.
+- Word boundaries are load-bearing: `nmap` must not match inside
+  `supernmap` or `nmapscan`.
+
+## Canonical reference pages
+
+A tool can attract several entries that are about different things — for
+nmap: the reference cheat sheet, a wrapper script (`supernmap.sh`), and a
+technique page that merely uses it. Ordering them alphabetically by
+category put the least representative entry first.
+
+`Entry.canonical` marks the page that *is* the reference for its tool. It
+is set from frontmatter (`canonical: true`) on authored cheat sheets and
+sorts first in both search and the tool filter
+(`app.search._CANONICAL_FIRST`).
+
+It is a **tiebreaker, never an override**: the rank term still comes
+first, so a title match beats a canonical page that matched only in its
+body (`tests/test_canonical.py` asserts this with `q=nmapscan`). Two
+canonical pages for one tool would make the lead arbitrary, so a contract
+test enforces one per tool, and another requires every authored Tools page
+to carry the flag.
+
+Adding the column meant an existing `app-data` volume needed migrating —
+`CREATE TABLE IF NOT EXISTS` is a no-op against an older database, so
+`app.db._ensure_column` adds it on boot. Any future column needs the same
+treatment.
+
+## Search: why substring, and the escaping that makes it correct
+
+`app/search.py` uses `LIKE` substring matching, not FTS5. Payload queries
+are punctuation-dense (`'; DROP`, `${jndi:ldap://}`, `{{7*7}}`) and FTS5
+`MATCH` treats that as operator syntax.
+
+`%` and `_` are LIKE metacharacters **and** ordinary search terms in this
+corpus (`%27`, snake_case names). `like_pattern()` escapes them and every
+clause declares `ESCAPE '\'`. Without that, searching `%` returns the whole
+corpus. If you add a `LIKE` clause, use `like_pattern()` and the `ESCAPE`.
+
+Bind-parameter order matters: SQLite binds by position, so `WHERE` args
+precede `ORDER BY` args in the list.
+
+`search.py` must not import Flask. It returns entry ids and templates build
+URLs with `url_for`, which keeps search callable and testable without an app
+context.
+
+## Rendering
+
+`render.py` carries over Interview Prep's pipeline, including
+`_ensure_gfm_list_interrupt` — Python-Markdown will not start a list that
+interrupts a paragraph without a blank line, but GFM does, and upstream
+pages rely on it. Without that preprocessing, bullet and checkbox lists
+under a sentence render as one run-on paragraph. Heading-anchor aliasing
+exists because upstream intra-page links assume GitHub's slugify while the
+`toc` extension uses its own; both ids are made to resolve.
+
+`CODE_STYLE` is asserted resolvable by a test so a Pygments upgrade that
+drops the theme fails loudly instead of falling back silently.
+
+Images are stripped at ingest: the files are not ingested and the app makes
+no outbound requests, so a kept reference would render as a broken icon.
+
+## Typography
+
+`app/static/style.css` owns every font size. The scale is one token plus
+rem multiples:
+
+- `--fs-base: 16px` is the root size (12pt) and the body size. Changing it
+  rescales nav, search UI, rendered content, tables, and code together.
+- Every other size is a `rem` token (`--fs-xs` … `--fs-3xl`). **Do not add
+  a px font-size anywhere**, and do not set font sizes in a template or a
+  page-specific block — `tests/test_typography.py` fails the build on a px
+  declaration outside `--fs-base`.
+- Table cells and the code line-number gutter set their size *explicitly*
+  rather than inheriting, because a UA stylesheet is the usual reason those
+  end up a step smaller than surrounding copy.
+- `input.search-main` is element-qualified on purpose. The shared control
+  rule is `input[type="search"] { font: inherit }` at specificity (0,1,1);
+  a bare `.search-main` (0,1,0) loses to it and the field silently drops to
+  body size. If you add a control rule, check the specificity.
+
+## Code blocks
+
+Styling matches GitHub's rendered markdown, and the palette is GitHub's
+own `github-dark` Pygments theme rather than hand-picked colours.
+
+**The `get_style_defs` footgun.** `HtmlFormatter.get_style_defs(sel)`
+prefixes every token rule with the string it is handed. Passing a
+comma-separated list — `".highlight, .highlighttable"` — emits
+`.highlight, .highlighttable .k { ... }`, a selector *list* whose first
+member is a bare `.highlight`. All 81 token rules then apply to the block
+**container**, cascading `font-weight: bold` from keywords, `font-style:
+italic` from comments, a `text-decoration: underline`, one winning
+`color`, and `.gi`'s green background onto the whole block. The symptom is
+every code block rendering bold, italic, underlined, monochrome, and
+green-edged. Always pass a **single** selector.
+`tests/test_render.py` asserts that only Pygments' own base rule targets
+the container.
+
+Other contracts:
+
+- **No line-number gutter.** `linenums=False`, matching GitHub. The gutter
+  CSS is kept so flipping the flag back works.
+- **Colour carries meaning, nothing else.** `.code-block .highlight span`
+  (specificity 0,2,1) neutralises the theme's bold/italic (0,2,0). Do not
+  reintroduce weight or decoration inside code.
+- **The wrapper owns the surface.** Pygments sets a background on
+  `.highlight`; `.code-block` overrides it so there is one place to change
+  it (`--code-bg`, `--code-border`).
+- **The copy button must stay opaque.** It floats over horizontally
+  scrolling code; a translucent background lets long lines show through
+  it, and `.code-block::after` fades the overflow out beneath it.
+- The button ships **both** glyphs and CSS picks one on `.copied`, so the
+  click handler only toggles a class. Do not rewrite its `textContent` —
+  that would delete the SVGs.
+
+## Licensing obligations
+
+Opcode's code is **GPL-3.0-or-later**. `LICENSE` is the verbatim GPLv3 and
+must not be edited — the license text forbids it, so project copyright and
+third-party notices live in `NOTICE`. Every Python file carries
+`# SPDX-License-Identifier: GPL-3.0-or-later`;
+`tests/test_licensing.py` enforces that, and that a shebang stays on line 1.
+
+Two things are easy to break:
+
+1. **The MIT references that remain are upstream attribution**, not ours —
+   `PAYLOADS_LICENSE` in `ingestion/sources.py`, the README source list,
+   `about.html`, and the tests asserting an entry's `source_license`. Do
+   not "fix" them when changing Opcode's own license.
+2. **CC BY-NC 4.0 §3(a) requires indicating modification.** Ingestion
+   flattens markup, strips images, and normalizes shell blocks, so that is
+   stated in `NOTICE` section 3, on `/about`, and on every entry page. If
+   you add a transform that changes ingested content, add it to those
+   lists. If you remove the notice, the distribution falls out of
+   compliance.
+
+`content/` is **not** GPL-licensed. It is a separate work in the same tree
+(an aggregate under GPLv3 §5) and the bundled HackTricks material forbids
+commercial use, which the GPL otherwise permits. `NOTICE` section 4 spells
+this out. Do not relicense `content/` or describe the repo as wholly GPLv3.
+
+## Code standards
+
+- Pre-commit: Black, isort, flake8, mypy (`disallow_untyped_defs`),
+  pip-audit, bandit. `content/` is excluded everywhere — it is data.
+- No `eval`/`exec`. No wildcard imports.
+- No silent fallbacks. Applied concretely: re-sync flags conflicts rather
+  than picking a winner; a bad seed raises; a non-UTF-8 source file is
+  skipped **and reported** in the run summary, not swallowed; an unmapped
+  HackTricks chapter is logged.
+- Functions stay small (~30 lines, ≤3 nesting levels).
+- Google-style docstrings with Args/Returns/Raises.
+- Integration tests cover both pipelines: `tests/test_pipeline.py` for
+  sources → `content/`, `tests/test_seed_and_search.py` for `content/` →
+  SQLite → search, `tests/test_routes.py` end-to-end.
+- Tests build **synthetic source trees** (`tests/conftest.py`) and never
+  read the real clones, so results do not depend on what is checked out.
+  `conftest` redirects env paths at module scope before importing `app`,
+  which is why it carries `# noqa: E402`.

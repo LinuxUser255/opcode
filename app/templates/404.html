@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Not found — {{ app_name }}{% endblock %}
+{% block body %}
+<h1>Not found</h1>
+<p class="muted">
+  That entry does not exist. Try <a href="{{ url_for('search_view') }}">search</a>
+  or <a href="{{ url_for('browse_view') }}">browse</a>.
+</p>
+{% endblock %}

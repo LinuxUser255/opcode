@@ -1,0 +1,130 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""End-to-end route tests against a seeded app."""
+
+from __future__ import annotations
+
+from collections.abc import Iterator
+from pathlib import Path
+from urllib.parse import quote
+
+import pytest
+from flask.testing import FlaskClient
+
+from app.main import create_app
+from app.seed import seed_content
+
+PAYLOAD_ID = "patt/SQL Injection/MySQL Injection.md"
+HACKTRICKS_ID = "hacktricks/pentesting-web/thing.md"
+
+
+@pytest.fixture
+def client(app_content: Path, clean_db: None) -> Iterator[FlaskClient]:
+    """A test client over a freshly synced and seeded corpus.
+
+    ``create_app`` seeds from ``CONTENT_PATH``, so the corpus must live
+    there rather than in a per-test temporary root.
+    """
+    seed_content(app_content)
+    app = create_app()
+    app.config.update(TESTING=True)
+    with app.test_client() as test_client:
+        yield test_client
+
+
+def _body(client: FlaskClient, path: str) -> str:
+    response = client.get(path)
+    assert response.status_code == 200, f"{path} -> {response.status_code}"
+    return response.get_data(as_text=True)
+
+
+def test_health(client: FlaskClient) -> None:
+    payload = client.get("/health").get_json()
+    assert payload["ok"] is True
+    assert payload["entries"] > 0
+
+
+def test_search_surface_is_the_index(client: FlaskClient) -> None:
+    body = _body(client, "/")
+    assert "entries indexed" in body
+    assert 'name="q"' in body
+
+
+def test_search_returns_a_hit(client: FlaskClient) -> None:
+    body = _body(client, "/?q=MySQL")
+    assert "MySQL Injection" in body
+    assert "match" in body
+
+
+def test_search_with_no_match_says_so(client: FlaskClient) -> None:
+    assert "No entries match" in _body(client, "/?q=zzzznotpresent")
+
+
+def test_filters_render_as_facets(client: FlaskClient) -> None:
+    body = _body(client, "/")
+    assert "All categories" in body
+    assert "All tools" in body
+    assert "sqlmap" in body
+
+
+def test_combined_filters(client: FlaskClient) -> None:
+    assert "MySQL Injection" in _body(client, "/?q=MySQL&category=Payloads")
+    assert "No entries match" in _body(
+        client, "/?q=MySQL+Injection+notes&category=Tools"
+    )
+
+
+def test_browse_lists_every_category(client: FlaskClient) -> None:
+    body = _body(client, "/browse")
+    for category in ("Payloads", "Commands", "Tools"):
+        assert category in body
+
+
+def test_entry_page_renders_body_and_attribution(client: FlaskClient) -> None:
+    body = _body(client, f"/entry/{quote(PAYLOAD_ID)}")
+    assert "MySQL Injection" in body
+    assert "PayloadsAllTheThings" in body
+    assert "MIT" in body
+    assert "Original path" in body
+    assert "code-block" in body, "code was not highlighted"
+
+
+def test_entry_page_shows_the_noncommercial_license(client: FlaskClient) -> None:
+    """HackTricks is CC BY-NC; the per-entry license must say so."""
+    assert "CC BY-NC 4.0" in _body(client, f"/entry/{quote(HACKTRICKS_ID)}")
+
+
+def test_about_page_carries_both_licenses(client: FlaskClient) -> None:
+    body = _body(client, "/about")
+    assert "MIT" in body
+    assert "CC BY-NC 4.0" in body
+    assert "commercial use is not permitted" in body
+
+
+def test_syntax_css_is_served(client: FlaskClient) -> None:
+    response = client.get("/css/syntax.css")
+    assert response.status_code == 200
+    assert response.mimetype == "text/css"
+    assert ".highlight" in response.get_data(as_text=True)
+
+
+def test_unknown_entry_is_404(client: FlaskClient) -> None:
+    assert client.get("/entry/nope/missing.md").status_code == 404
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/entry/../../etc/passwd",
+        "/entry/%2e%2e%2f%2e%2e%2fetc%2fpasswd",
+        "/entry//etc/passwd",
+    ],
+)
+def test_path_traversal_is_rejected(client: FlaskClient, path: str) -> None:
+    assert client.get(path).status_code in (308, 404)
+
+
+def test_no_outbound_asset_references(client: FlaskClient) -> None:
+    """The app is self-contained: no third-party scripts or styles."""
+    body = _body(client, "/")
+    for marker in ("http://cdn", "https://cdn", "googleapis", "unpkg", "jsdelivr"):
+        assert marker not in body

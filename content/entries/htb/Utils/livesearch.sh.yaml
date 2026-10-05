@@ -1,0 +1,36 @@
+id: htb/Utils/livesearch.sh
+title: livesearch.sh
+category: Tools
+tool: null
+vuln_class: Utils
+tags:
+- htb
+- utils
+- bash
+source_repo: HTB-Scripts
+source_path: Utils/livesearch.sh
+source_url: https://github.com/LinuxUser255/HTB-Scripts/blob/main/Utils/livesearch.sh
+source_license: GPL-3.0-or-later
+upstream_hash: 3b13edbc4be1df5008ff93fd631b8e51c15c6bebc228f143825b4cfdb9f49614
+ingest_hash: 19b38955af83fdc40d9afe9d4cf8115bc781968068babc0b50b221a1caecdc2e
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  # livesearch.sh
+
+  ```bash
+  #!/usr/bin/env bash
+
+  # livesearch.sh - Live fuzzy search with preview
+  # Usage: ./livesearch.sh <directory>
+
+  DIR="${1:-.}"
+
+  rg --files "$DIR" | fzf \
+      --preview 'batcat --color=always --style=numbers {}' \
+      --header 'Type to filter files, CTRL-R to search contents' \
+      --bind "ctrl-r:reload(rg -l {q} $DIR)+change-prompt(ripgrep> )" \
+      --bind "ctrl-f:reload(rg --files $DIR)+change-prompt(files> )" \
+      --bind "enter:execute(nvim {})"
+  ```

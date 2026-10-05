@@ -1,0 +1,468 @@
+/* Opcode — GitHub Dark Dimmed (Primer) palette.
+   Dark is the default and the only theme; the app is a reference tool
+   meant for long reading sessions in a terminal-adjacent context. */
+
+:root {
+  --canvas: #22272e;
+  --canvas-inset: #1c2128;
+  --canvas-subtle: #2d333b;
+  --fg: #adbac7;
+  --fg-muted: #768390;
+  --fg-subtle: #636e7b;
+  --border: #444c56;
+  --border-muted: #373e47;
+  --accent: #539bf5;
+  --accent-emphasis: #316dca;
+  --success: #57ab5a;
+  --attention: #c69026;
+  --danger: #e5534b;
+  --done: #986ee2;
+
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+          "Liberation Mono", monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans",
+          Helvetica, Arial, sans-serif;
+  --radius: 6px;
+  --maxw: 1080px;
+
+  /* Code surface. The Pygments theme is GitHub's own `github-dark`, so
+     these match its canvas rather than inventing values: #0d1117 is
+     GitHub's code background and #30363d its default border. They sit
+     deliberately darker than the dimmed page canvas so a block reads as
+     inset. Inline code uses GitHub's translucent neutral tint, which
+     works over any background. */
+  --code-bg: #0d1117;
+  --code-border: #30363d;
+  --code-fg: #e6edf3;
+  --code-inline-bg: rgba(110, 118, 129, 0.4);
+
+  /* Type scale. `--fs-base` is the root font size (16px = 12pt), and
+     every other size below is a rem multiple of it, so changing this one
+     value rescales the whole app — nav, search UI, rendered content,
+     tables and code alike. Nothing declares a px font-size. */
+  --fs-base: 16px;
+
+  --fs-xs: 0.8125rem;   /* 13px — chips and uppercase micro-labels */
+  --fs-sm: 0.9375rem;   /* 15px — secondary UI text, nav, metadata */
+  --fs-body: 1rem;      /* 16px — body copy, table cells, code */
+  --fs-md: 1.0625rem;   /* 17px — brand, h3 in content */
+  --fs-input: 1.125rem; /* 18px — the main search field */
+  --fs-lg: 1.25rem;     /* 20px — section headings */
+  --fs-xl: 1.3125rem;   /* 21px — h2 in content */
+  --fs-2xl: 1.5rem;     /* 24px — h1 in content */
+  --fs-3xl: 1.75rem;    /* 28px — page title */
+}
+
+* { box-sizing: border-box; }
+
+html {
+  color-scheme: dark;
+  font-size: var(--fs-base);
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--fg);
+  font: var(--fs-body)/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Monospace renders with a larger x-height than the sans stack, so code
+   sits at the same rem size as body text rather than being stepped down
+   the way a default stylesheet would. */
+code, pre, kbd { font-family: var(--mono); font-size: var(--fs-body); }
+
+.muted { color: var(--fg-muted); }
+
+/* ---------- header ---------- */
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 20px;
+  background: var(--canvas-inset);
+  border-bottom: 1px solid var(--border-muted);
+}
+
+.brand {
+  font-weight: 600;
+  font-size: var(--fs-md);
+  color: var(--fg);
+  letter-spacing: 0.2px;
+  flex: none;
+}
+.brand:hover { color: var(--accent); text-decoration: none; }
+
+.quick-search { flex: 1 1 auto; max-width: 520px; }
+.quick-search input { width: 100%; }
+
+.top nav { display: flex; gap: 14px; margin-left: auto; flex: none; }
+.top nav a { color: var(--fg-muted); font-size: var(--fs-sm); }
+.top nav a:hover { color: var(--fg); text-decoration: none; }
+.top nav a.here { color: var(--fg); font-weight: 600; }
+
+/* ---------- form controls ---------- */
+
+input[type="search"], select, button, .ghost {
+  font: inherit;
+  color: var(--fg);
+  background: var(--canvas);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 10px;
+}
+
+input[type="search"]::placeholder { color: var(--fg-subtle); }
+
+input[type="search"]:focus, select:focus, button:focus-visible {
+  outline: none;
+  border-color: var(--accent-emphasis);
+  box-shadow: 0 0 0 3px rgba(49, 109, 202, 0.3);
+}
+
+button {
+  background: var(--canvas-subtle);
+  cursor: pointer;
+  font-weight: 500;
+}
+button:hover { border-color: var(--fg-subtle); }
+
+.ghost {
+  color: var(--fg-muted);
+  background: transparent;
+  display: inline-block;
+}
+.ghost:hover { color: var(--fg); text-decoration: none; }
+
+/* ---------- layout ---------- */
+
+main {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 24px 20px 72px;
+}
+
+h1 { font-size: var(--fs-3xl); margin: 0 0 6px; font-weight: 600; }
+h2 { font-size: var(--fs-lg); margin: 28px 0 10px; font-weight: 600; }
+
+.empty, .result-count { margin: 16px 0; }
+
+/* ---------- search surface ---------- */
+
+.search-panel { margin: 0 0 20px; }
+
+/* Qualified with the element name on purpose: the shared control rule
+   uses `input[type="search"]`, whose specificity (0,1,1) would otherwise
+   beat a bare `.search-main` (0,1,0) and its `font: inherit` would win,
+   silently holding this field at body size. */
+input.search-main {
+  width: 100%;
+  font-size: var(--fs-input);
+  padding: 10px 12px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+  margin-top: 10px;
+}
+.filters label { display: flex; flex-direction: column; gap: 4px; }
+.filters label span { font-size: var(--fs-xs); text-transform: uppercase;
+                      letter-spacing: 0.4px; }
+
+ul.hits { list-style: none; margin: 0; padding: 0; }
+
+a.hit {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  color: var(--fg);
+  background: var(--canvas-inset);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius);
+}
+a.hit:hover {
+  text-decoration: none;
+  border-color: var(--border);
+  background: var(--canvas-subtle);
+}
+
+.hit-title { font-weight: 600; color: var(--accent); }
+.hit-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+            font-size: var(--fs-sm); }
+.hit-snippet { font-family: var(--mono); font-size: var(--fs-sm); }
+
+/* ---------- chips ---------- */
+
+.chip {
+  display: inline-block;
+  padding: 2px 9px;
+  font-size: var(--fs-xs);
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--fg-muted);
+  background: var(--canvas-subtle);
+  white-space: nowrap;
+}
+a.chip:hover { color: var(--fg); text-decoration: none;
+               border-color: var(--fg-subtle); }
+
+.chip-payloads { color: var(--danger); border-color: rgba(229, 83, 75, 0.4); }
+.chip-commands { color: var(--accent); border-color: rgba(83, 155, 245, 0.4); }
+.chip-tools    { color: var(--done);   border-color: rgba(152, 110, 226, 0.4); }
+
+/* Marks the reference page for a tool, where several entries share the
+   tool tag but only one is the actual cheat sheet. */
+.chip-reference {
+  color: var(--success);
+  border-color: rgba(87, 171, 90, 0.5);
+  background: rgba(87, 171, 90, 0.1);
+  font-weight: 600;
+}
+
+/* ---------- browse ---------- */
+
+.browse-group { margin-bottom: 28px; }
+.browse-group h2 { display: flex; gap: 10px; align-items: baseline;
+                   border-bottom: 1px solid var(--border-muted);
+                   padding-bottom: 6px; }
+
+ul.browse-rows { list-style: none; margin: 0; padding: 0; }
+ul.browse-rows a {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 10px;
+  color: var(--fg);
+  border-bottom: 1px solid var(--border-muted);
+}
+ul.browse-rows a:hover { background: var(--canvas-inset);
+                         text-decoration: none; color: var(--accent); }
+
+ul.tag-cloud { list-style: none; display: flex; flex-wrap: wrap; gap: 7px;
+               margin: 0; padding: 0; }
+
+/* ---------- entry ---------- */
+
+.entry-head { border-bottom: 1px solid var(--border-muted);
+              padding-bottom: 12px; margin-bottom: 20px; }
+.entry-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+
+.flag-notice {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(198, 144, 38, 0.4);
+  background: rgba(198, 144, 38, 0.1);
+  color: var(--attention);
+}
+
+.attribution {
+  margin-top: 40px;
+  padding: 14px 16px;
+  background: var(--canvas-inset);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius);
+}
+.attribution h2 { margin: 0 0 10px; font-size: var(--fs-sm); text-transform: uppercase;
+                  letter-spacing: 0.5px; color: var(--fg-muted); }
+.attribution dl { display: grid; grid-template-columns: 150px 1fr;
+                  gap: 6px 14px; margin: 0; font-size: var(--fs-sm); }
+.attribution dt { color: var(--fg-muted); }
+.attribution dd { margin: 0; overflow-wrap: anywhere; }
+.modified-note { margin: 12px 0 0; padding-top: 10px;
+                 font-size: var(--fs-sm);
+                 border-top: 1px solid var(--border-muted); }
+
+.related ul { list-style: none; padding: 0; margin: 0; }
+.related li { padding: 5px 0; border-bottom: 1px solid var(--border-muted); }
+
+table.sources { border-collapse: collapse; margin: 12px 0;
+                font-size: var(--fs-body); }
+table.sources th, table.sources td {
+  text-align: left; padding: 7px 16px 7px 0;
+  font-size: var(--fs-body);
+  border-bottom: 1px solid var(--border-muted);
+}
+table.sources th { font-weight: 600; }
+.license-notes, .flagged-list { padding-left: 20px; }
+.license-notes li, .flagged-list li { margin: 6px 0; }
+
+/* ---------- rendered markdown ---------- */
+
+.md { overflow-wrap: break-word; }
+.md h1 { font-size: var(--fs-2xl); margin: 28px 0 10px; }
+.md h2 { font-size: var(--fs-xl); margin: 26px 0 10px;
+         border-bottom: 1px solid var(--border-muted); padding-bottom: 5px; }
+.md h3 { font-size: var(--fs-md); margin: 22px 0 8px; }
+.md h4, .md h5, .md h6 { font-size: var(--fs-body); margin: 18px 0 6px; }
+.md p { margin: 10px 0; }
+.md ul, .md ol { padding-left: 24px; }
+.md li { margin: 3px 0; }
+.md hr { border: 0; border-top: 1px solid var(--border-muted); margin: 22px 0; }
+
+.md blockquote {
+  margin: 12px 0;
+  padding: 2px 14px;
+  border-left: 3px solid var(--border);
+  color: var(--fg-muted);
+}
+
+/* Inline code: GitHub's inset chip — translucent tint, generous padding,
+   rounded. Kept at full body size rather than GitHub's 85%, so it does
+   not undercut the 12pt floor. */
+.md :not(pre) > code {
+  padding: 0.2em 0.4em;
+  background: var(--code-inline-bg);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+  font-weight: 400;
+  font-style: normal;
+  text-decoration: none;
+}
+
+/* Table text is set explicitly rather than left to inherit, because a
+   UA stylesheet is the usual reason table cells end up a step smaller
+   than the body copy around them. Wide tables scroll horizontally
+   instead of shrinking their text. */
+.md table { border-collapse: collapse; margin: 14px 0; display: block;
+            overflow-x: auto; max-width: 100%;
+            font-size: var(--fs-body); }
+.md th, .md td { border: 1px solid var(--border-muted); padding: 7px 12px;
+                 text-align: left; font-size: var(--fs-body); }
+.md th { background: var(--canvas-subtle); font-size: var(--fs-body);
+         font-weight: 600; }
+
+.md img { max-width: 100%; }
+
+.md details { margin: 12px 0; padding: 8px 12px; background: var(--canvas-inset);
+              border: 1px solid var(--border-muted); border-radius: var(--radius); }
+.md summary { cursor: pointer; font-weight: 600; }
+
+/* ---------- code blocks + copy button ---------- */
+
+.code-block {
+  position: relative;
+  margin: 14px 0;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border: 1px solid var(--code-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* The Pygments stylesheet sets its own background on `.highlight`. The
+   wrapper owns the surface instead, so there is one place to change it. */
+.code-block .highlight,
+.code-block .highlighttable { background: transparent; }
+
+/* Syntax highlighting carries meaning through colour alone, the way
+   GitHub does. Pygments' github-dark theme bolds keywords and functions
+   and italicises comments; both are neutralised here so code reads as
+   plain monospace. Specificity (0,2,1) clears the theme's (0,2,0). */
+.code-block .highlight span,
+.code-block .highlight code,
+.code-block .highlight pre {
+  font-weight: 400;
+  font-style: normal;
+  text-decoration: none;
+}
+
+/* A long first line scrolls horizontally beneath the copy button and
+   would otherwise run ragged past it to the block's edge. This fades the
+   overflow into the block background just before the button, so the
+   button always sits on a clean surface. Sits under the button (z-index
+   1 vs 2) and never intercepts clicks. */
+.code-block::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  z-index: 1;
+  width: 64px;
+  height: 46px;
+  pointer-events: none;
+  background: linear-gradient(to right, transparent, var(--code-bg) 55%);
+}
+
+/* Copy button — GitHub's pattern: an icon control in the top-right.
+   Visible at rest rather than hover-only, so it is discoverable. */
+.copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: var(--fg-subtle);
+  background: var(--canvas-subtle);
+  border: 1px solid var(--code-border);
+  border-radius: var(--radius);
+  /* Fully opaque, with the icon colour carrying the "at rest" subtlety.
+     A translucent button lets an overflowing long line scroll visibly
+     through it, which reads as a rendering fault. The solid background
+     occludes the code cleanly instead. */
+  opacity: 1;
+  transition: color 0.12s ease-in-out, border-color 0.12s ease-in-out;
+}
+.code-block:hover .copy-btn { color: var(--fg-muted); }
+.copy-btn:hover { color: var(--fg); border-color: var(--fg-subtle); }
+
+/* Two glyphs ship in the markup; CSS picks one so the click handler only
+   toggles a class and never rewrites the button's contents. */
+.copy-btn .icon-check { display: none; }
+.copy-btn.copied { color: var(--success); border-color: var(--success);
+                   opacity: 1; }
+.copy-btn.copied .icon-copy { display: none; }
+.copy-btn.copied .icon-check { display: block; }
+
+.code-block pre {
+  margin: 0;
+  /* Right padding clears the copy button on the first line. */
+  padding: 14px 52px 14px 16px;
+  overflow-x: auto;
+  background: transparent;
+  line-height: 1.45;
+}
+
+.highlighttable { border-collapse: collapse; width: 100%; display: block;
+                  overflow-x: auto; }
+.highlighttable td { padding: 0; border: 0; vertical-align: top; }
+.highlighttable td.linenos {
+  width: 1%;
+  user-select: none;
+  color: var(--fg-subtle);
+  background: var(--canvas);
+  border-right: 1px solid var(--border-muted);
+  text-align: right;
+}
+.highlighttable td.linenos pre { padding: 10px 8px; color: var(--fg-subtle);
+                                 font-size: var(--fs-body); }
+.highlighttable td.code { width: 100%; }
+.highlight pre { background: transparent; }
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 760px) {
+  .top { flex-wrap: wrap; gap: 10px; }
+  .quick-search { order: 3; flex-basis: 100%; max-width: none; }
+  .top nav { margin-left: auto; }
+  main { padding: 18px 16px 56px; }
+  .attribution dl { grid-template-columns: 1fr; gap: 2px; }
+  .attribution dt { margin-top: 8px; }
+}

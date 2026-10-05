@@ -1,0 +1,101 @@
+Opcode — copyright and third-party notices
+==========================================
+
+This file records Opcode's own copyright and the licenses of the material
+bundled with it. The GPLv3 text in LICENSE is reproduced verbatim and must
+not be altered, which is why these notices live here instead.
+
+
+1. Opcode's application code
+----------------------------
+
+Copyright (C) 2026 Opcode contributors
+
+Opcode is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version.
+
+Opcode is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more
+details.
+
+You should have received a copy of the GNU General Public License along
+with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+SPDX-License-Identifier: GPL-3.0-or-later
+
+This covers everything in `app/`, `ingestion/`, `tests/`, `ingest.py`,
+`resync.py`, and the build and packaging files.
+
+
+2. Bundled content under content/ — NOT covered by the GPL
+----------------------------------------------------------
+
+Everything under `content/` is ingested third-party reference material. It
+is data, not part of the program, and it remains under its original
+license. Each entry records its source repository, original path, and
+license, and displays them on its own page in the app.
+
+  PayloadsAllTheThings — MIT
+    Copyright (c) 2019 Swissky and contributors
+    https://github.com/swisskyrepo/PayloadsAllTheThings
+
+  HackTricks — Creative Commons Attribution-NonCommercial 4.0 International
+    (CC BY-NC 4.0)
+    Copyright (c) Carlos Polop
+    https://github.com/HackTricks-wiki/hacktricks
+    https://creativecommons.org/licenses/by-nc/4.0/
+    Attribution required. COMMERCIAL USE IS NOT PERMITTED.
+
+  Local notes (entries whose source repository is "Opcode notes")
+    The author's own content, under the GPLv3 terms in section 1.
+
+
+3. Statement of modification
+----------------------------
+
+Ingested content is **modified** from its upstream form. CC BY-NC 4.0
+section 3(a) requires that modifications be indicated, so they are listed
+here and noted on every entry page:
+
+  - mdBook preprocessor directives are flattened or removed
+    ({{#include}}, {{#ref}}, {{#tabs}}, {{#file}})
+  - image references are removed, since the image files are not ingested
+  - shell code blocks are normalized for zsh compatibility (trailing
+    whitespace, line continuations, line endings)
+  - pages are reorganized into Opcode's own categories and tags
+
+No payload, command, or technique text is rewritten for meaning. The
+original file path and a link upstream are recorded per entry so any
+entry can be compared against its source.
+
+
+4. On combining a GPLv3 program with non-commercial content
+-----------------------------------------------------------
+
+This repository distributes GPLv3 code alongside CC BY-NC content. These
+terms pull in different directions, and the distinction matters if the
+repository is ever published:
+
+  - The GPL applies to the program. `content/` is a separate and
+    independent work distributed in the same tree — what GPLv3 section 5
+    calls an "aggregate". Including it does not place `content/` under the
+    GPL, and its terms do not restrict the GPL'd code.
+
+  - The GPL grants the freedom to use and sell the software commercially.
+    The bundled HackTricks material forbids commercial use. Those rights
+    therefore do not extend to `content/`.
+
+  - In practice: anyone intending commercial use has full GPLv3 rights to
+    Opcode's code, but must not redistribute or use the bundled HackTricks
+    content commercially. Delete `content/` and re-ingest from sources
+    whose terms permit the intended use — the ingestion pipeline is part
+    of the GPL'd program, so this is fully supported.
+
+  - Redistributing `content/` as-is carries the same obligations as
+    redistributing the upstream projects: attribution, non-commercial use,
+    and indication of modification (see section 3).
+
+This is a summary for orientation, not legal advice.

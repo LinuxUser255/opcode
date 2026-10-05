@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}About — {{ app_name }}{% endblock %}
+{% block body %}
+<h1>About</h1>
+<p>
+  {{ app_name }} is a local, searchable index of public security reference
+  material. It makes no outbound requests and holds no personal state —
+  the database is a cache of the git-tracked <code>content/</code>
+  snapshot.
+</p>
+<p class="muted">{{ total_entries }} entries indexed. Last seeded: {{ last_seed }}.</p>
+
+<h2>Sources and licenses</h2>
+<p>
+  Each entry also carries its own attribution on its page. Upstream
+  licenses are reproduced per entry, not only here.
+</p>
+<table class="sources">
+  <thead><tr><th>Repository</th><th>License</th><th>Entries</th></tr></thead>
+  <tbody>
+    {% for r in repos %}
+      <tr>
+        <td>{{ r.source_repo }}</td>
+        <td>{{ r.source_license }}</td>
+        <td>{{ r.n }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<ul class="license-notes">
+  <li>
+    <strong>PayloadsAllTheThings</strong> — MIT, © Swissky and contributors.
+    Attribution required.
+  </li>
+  <li>
+    <strong>HackTricks</strong> — CC BY-NC 4.0, © Carlos Polop. Attribution
+    required and <strong>commercial use is not permitted</strong>. Keep this
+    instance personal and non-commercial.
+  </li>
+  <li>
+    <strong>Opcode's own code</strong> — GPLv3 (GPL-3.0-or-later), a
+    copyleft license: derivative works must also be GPLv3. The bundled
+    content above is a separate work and is not GPL-licensed.
+  </li>
+</ul>
+
+<h2>Statement of modification</h2>
+<p>
+  Ingested content is modified from its upstream form, which CC BY-NC 4.0
+  requires be indicated:
+</p>
+<ul class="license-notes">
+  <li>mdBook directives flattened or removed
+    (<code>{{ '{{#include}}' }}</code>, <code>{{ '{{#ref}}' }}</code>,
+    <code>{{ '{{#tabs}}' }}</code>, <code>{{ '{{#file}}' }}</code>)</li>
+  <li>image references removed — the image files are not ingested and the
+    app makes no outbound requests</li>
+  <li>shell code blocks normalized for zsh: trailing whitespace, line
+    continuations, and line endings</li>
+  <li>pages reorganized into Opcode's categories and tags</li>
+</ul>
+<p class="muted">
+  No payload, command, or technique text is rewritten for meaning. Each
+  entry records its original path and links upstream, so any entry can be
+  compared against its source.
+</p>
+
+<h2>Re-sync</h2>
+<p>
+  Content updates are manual only: <code>python resync.py</code>. Nothing
+  pulls upstream on a schedule. A re-sync that finds upstream changed
+  <em>after</em> an entry was edited locally flags that entry instead of
+  overwriting it.
+</p>
+{% if flagged %}
+  <p class="flag-notice">
+    {{ flagged|length }} entr{{ 'y' if flagged|length == 1 else 'ies' }}
+    awaiting manual review:
+  </p>
+  <ul class="flagged-list">
+    {% for f in flagged %}
+      <li><a href="{{ url_for('entry_view', entry_id=f.id) }}">{{ f.title }}</a>
+        <code class="muted">{{ f.id }}</code></li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="muted">No entries are awaiting review.</p>
+{% endif %}
+{% endblock %}

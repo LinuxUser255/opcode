@@ -1,0 +1,31 @@
+id: patt/File Inclusion/Intruders/BSD-files.txt
+title: Bsd Files
+category: Payloads
+tool: null
+vuln_class: File Inclusion
+tags:
+- patt
+- file-inclusion
+source_repo: PayloadsAllTheThings
+source_path: File Inclusion/Intruders/BSD-files.txt
+source_url: https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/File%20Inclusion/Intruders/BSD-files.txt
+source_license: MIT
+upstream_hash: 61261698229e866b92acf97d5c779c54fcbc474e5d332fff27b9c5ef09a20b4f
+ingest_hash: 61261698229e866b92acf97d5c779c54fcbc474e5d332fff27b9c5ef09a20b4f
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  /usr/pkg/etc/httpd/httpd.conf
+  /usr/local/etc/apache22/httpd.conf
+  /usr/local/etc/apache2/httpd.conf
+  /var/www/conf/httpd.conf
+  /var/www/logs/error_log
+  /var/www/logs/access_log
+  /etc/apache2/httpd2.conf
+  /var/apache2/logs/error_log
+  /var/apache2/logs/access_log
+  /var/log/httpd-error.log
+  /var/log/httpd-access.log
+  /var/log/httpd/error_log
+  /var/log/httpd/access_log

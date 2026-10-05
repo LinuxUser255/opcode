@@ -1,0 +1,57 @@
+id: htb/Utils/codesearch.sh
+title: codesearch.sh
+category: Tools
+tool: null
+vuln_class: Utils
+tags:
+- htb
+- utils
+- bash
+source_repo: HTB-Scripts
+source_path: Utils/codesearch.sh
+source_url: https://github.com/LinuxUser255/HTB-Scripts/blob/main/Utils/codesearch.sh
+source_license: GPL-3.0-or-later
+upstream_hash: 369c4d134f6a9f8919b495f1ef1b0937bae7a6285c88aad2eb3f015e5cdd17de
+ingest_hash: df86fddb96595b21c350fa0f9cf93e93dda900ca2bbbd2f021ea0a4a56cdd85a
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  # codesearch.sh
+
+  ```bash
+  #!/usr/bin/env bash
+
+  # codesearch.sh - Interactive code search across any codebase
+  # Usage: ./codesearch.sh <directory> <search_term>
+  #    or: ./codesearch.sh <directory>   (prompts for term)
+  set -euo pipefail
+  IFS=$'\n\t'
+
+
+
+  DIR="${1:-.}"
+  TERM="${2}"
+
+  is_search_term() {
+           [ -z "${TERM}" ]; then
+              read -p "Search for: " TERM
+          fi
+  }
+
+
+
+  echo "========================================="
+  echo "  Searching: $DIR"
+  echo "  Term: $TERM"
+  echo "========================================="
+  echo ""
+
+  # Count matches
+  MATCHES=`rg -c "${TERM}" "$DIR" -r 2>/dev/null | wc -l`
+  echo "Files with matches: $MATCHES"
+  echo ""
+
+  # Show matches with 2 lines of context
+  rg -n -C 2 "${TERM}" "${DIR}" --type-add 'code:*.{java,kt,xml,json,js,py,c,cpp,h,go,rs,rb,php,swift,smali}' -t code
+  ```

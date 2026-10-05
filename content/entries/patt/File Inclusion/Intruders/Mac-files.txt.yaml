@@ -1,0 +1,26 @@
+id: patt/File Inclusion/Intruders/Mac-files.txt
+title: Mac Files
+category: Payloads
+tool: null
+vuln_class: File Inclusion
+tags:
+- patt
+- file-inclusion
+source_repo: PayloadsAllTheThings
+source_path: File Inclusion/Intruders/Mac-files.txt
+source_url: https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/File%20Inclusion/Intruders/Mac-files.txt
+source_license: MIT
+upstream_hash: 7c994ddc202bf6ae47f25e569a894f5fec41cceeb73de0d64cf5fa728a8caceb
+ingest_hash: 7c994ddc202bf6ae47f25e569a894f5fec41cceeb73de0d64cf5fa728a8caceb
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  /etc/apache2/httpd.conf
+  /Library/WebServer/Documents/index.html
+  /private/var/log/appstore.log
+  /var/log/apache2/error_log
+  /var/log/apache2/access_log
+  /usr/local/nginx/conf/nginx.conf
+  /var/log/nginx/error_log
+  /var/log/nginx/access_log

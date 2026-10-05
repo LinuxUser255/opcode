@@ -1,0 +1,79 @@
+id: htb/Scanning/nmapscan.sh
+title: nmapscan.sh
+category: Tools
+tool: null
+vuln_class: Scanning
+tags:
+- htb
+- scanning
+- bash
+source_repo: HTB-Scripts
+source_path: Scanning/nmapscan.sh
+source_url: https://github.com/LinuxUser255/HTB-Scripts/blob/main/Scanning/nmapscan.sh
+source_license: GPL-3.0-or-later
+upstream_hash: f2e36ea58e6fad1006f91530c8c0c09e03b2af9d45eb613c8f1357e779decaf4
+ingest_hash: e5c17f55ce8f30e1b99976628c78c410a6be76ddd07deaf939c9b5cffe9418b4
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  # nmapscan.sh
+
+  ```bash
+  #!/usr/bin/env bash
+
+  # This is the nmap scan to automate:
+  # nmap -p- --min-rate 1000 -T4 -sC -sV -v <IP> | tee scan.txt
+
+  # Enable strict mode
+  # Set IFS (safer word splitting)
+  set -euo pipefail
+  IFS=$'\n\t'
+
+  # Maximum number of parallel jobs (e.g., number of CPU cores)"
+  MAX_JOBS="$(nproc)"
+
+
+  # Define functions here
+
+  usage() {
+      echo "Usage: $0 <IP>"
+      echo "Example: $0 10.129.6.135"
+      exit 1
+  }
+
+  run_scan() {
+      local ip="$1"
+      local output="scan.txt"
+
+      echo "[*] Starting nmap scan on $ip"
+      echo "[*] Output file: $output"
+
+      nmap -p- --min-rate 1000 -T4 -sC -sV -v "$ip" | tee "$output"
+
+      echo "[*] Scan complete. Results saved to $output"
+  }
+
+
+  # Main function
+  main() {
+      # Check if IP argument provided
+      if [[ $# -lt 1 ]]; then
+          usage
+      fi
+
+      local target_ip="$1"
+
+      # Basic IP format validation
+      if [[ ! "$target_ip" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+          echo "Error: Invalid IP format"
+          usage
+      fi
+
+      run_scan "$target_ip"
+  }
+
+
+  # Calling the main function
+  main "$@"
+  ```

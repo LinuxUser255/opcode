@@ -1,0 +1,42 @@
+id: htb/Utils/usefullcmds.md
+title: Usefullcmds
+category: Commands
+tool: null
+vuln_class: Utils
+tags:
+- htb
+- utils
+source_repo: HTB-Scripts
+source_path: Utils/usefullcmds.md
+source_url: https://github.com/LinuxUser255/HTB-Scripts/blob/main/Utils/usefullcmds.md
+source_license: GPL-3.0-or-later
+upstream_hash: 66e3a57711cb17a95ba24ae5fd50e8e1fd29b6e26c58516aeb5044cd55cb14c2
+ingest_hash: c2ebf43b96e2453746952884ee0300706baa9d881addcb7527fbe885bb5fe08a
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  ## useful commands when working on a box
+
+  #### - adding a box to `/etc/hosts/`
+
+  - example: adding the cohort box to `/etc/hosts`
+  ```bash
+  echo "10.129.54.211 cohort.htb" | sudo tee -a /etc/hosts
+  ```
+  - Formula
+
+  ```
+  echo "<box_number> box_name.htb" | sudo tee -a /etc/hosts
+  ```
+
+  `tee -a` appends (writes to the file and echoes to stdout) — the `-a` matters, without it tee overwrites
+  `/etc/hosts` entirely, which would nuke your existing localhost entries.
+  `sudo` goes before `tee`, not before `echo`, since it's the write to `/etc/hosts` that needs root, not the echo itself —
+  piping into `sudo echo >> file` is a classic mistake because the redirect happens in your unprivileged shell, not sudo's.
+
+  Quick sanity check after:
+
+  ```bash
+  cat /etc/hosts | grep cohort
+  ```

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Browse — {{ app_name }}{% endblock %}
+{% block body %}
+<h1>Browse</h1>
+<p class="muted">{{ total_entries }} entries. Every row is a search filter.</p>
+
+{% for category, rows in groups.items() %}
+  <section class="browse-group">
+    <h2>
+      <a href="{{ url_for('search_view', category=category) }}">{{ category }}</a>
+      <span class="muted">{{ rows | sum(attribute='n') }}</span>
+    </h2>
+    <ul class="browse-rows">
+      {% for row in rows %}
+        <li>
+          <a href="{{ url_for('search_view', category=category,
+                              tool=row.tool or '') }}">
+            <span>
+              {{ row.vuln_class or row.tool or 'Uncategorized' }}
+              {%- if row.vuln_class and row.tool %}
+                <span class="chip">{{ row.tool }}</span>
+              {%- endif %}
+            </span>
+            <span class="muted">{{ row.n }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endfor %}
+
+<section class="browse-group">
+  <h2>Tools</h2>
+  <ul class="tag-cloud">
+    {% for t in tools %}
+      <li><a class="chip" href="{{ url_for('search_view', tool=t.value) }}">
+        {{ t.value }} <span class="muted">{{ t.count }}</span></a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

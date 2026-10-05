@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}{{ q or 'Search' }} — {{ app_name }}{% endblock %}
+{% block body %}
+<form class="search-panel" action="{{ url_for('search_view') }}" method="get">
+  <input class="search-main" type="search" name="q" value="{{ q }}"
+         placeholder="Search payloads, commands, tools…" aria-label="Search"
+         autocomplete="off" autofocus>
+  <div class="filters">
+    <label>
+      <span class="muted">Category</span>
+      <select name="category" data-autosubmit>
+        <option value="">All categories</option>
+        {% for c in cats %}
+          <option value="{{ c.value }}"
+                  {% if c.value == category %}selected{% endif %}>
+            {{ c.value }} ({{ c.count }})
+          </option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      <span class="muted">Tool</span>
+      <select name="tool" data-autosubmit>
+        <option value="">All tools</option>
+        {% for t in tools %}
+          <option value="{{ t.value }}" {% if t.value == tool %}selected{% endif %}>
+            {{ t.value }} ({{ t.count }})
+          </option>
+        {% endfor %}
+      </select>
+    </label>
+    <button type="submit">Search</button>
+    {% if q or category or tool %}
+      <a class="ghost" href="{{ url_for('search_view') }}">Clear</a>
+    {% endif %}
+  </div>
+</form>
+
+{% if q or category or tool %}
+  <p class="muted result-count">
+    {{ total }} match{{ '' if total == 1 else 'es' }}
+    {%- if total > limit %}, showing first {{ limit }}{% endif %}
+  </p>
+  {% if hits %}
+    <ul class="hits">
+      {% for h in hits %}
+        <li>
+          <a class="hit" href="{{ url_for('entry_view', entry_id=h.id) }}">
+            <span class="hit-title">{{ h.title }}</span>
+            <span class="hit-meta">
+              {% if h.canonical %}
+                <span class="chip chip-reference"
+                      title="The reference page for this tool">Reference</span>
+              {% endif %}
+              <span class="chip chip-{{ h.category|lower }}">{{ h.category }}</span>
+              {% if h.tool %}<span class="chip">{{ h.tool }}</span>{% endif %}
+              <span class="muted">{{ h.source_repo }}</span>
+            </span>
+            <span class="hit-snippet muted">{{ h.snippet }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty">No entries match. Try fewer filters or a shorter query.</p>
+  {% endif %}
+{% else %}
+  <p class="empty">
+    {{ total_entries }} entries indexed. Search above, or
+    <a href="{{ url_for('browse_view') }}">browse by category</a>.
+  </p>
+{% endif %}
+{% endblock %}

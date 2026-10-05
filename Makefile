@@ -1,0 +1,52 @@
+PY := .venv/bin/python
+PIP := .venv/bin/pip
+
+.PHONY: help venv ingest resync seed run test lint fmt audit up down logs rebuild
+
+help:
+	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | \
+	  awk 'BEGIN{FS=":.*?## "}{printf "  %-10s %s\n", $$1, $$2}'
+
+venv: ## Create .venv and install dev dependencies
+	python3 -m venv .venv
+	$(PIP) install --upgrade pip
+	$(PIP) install -r requirements-dev.txt
+
+ingest: ## Build content/ from the source repositories
+	$(PY) ingest.py
+
+resync: ## Re-sync content/ from upstream, then reseed SQLite
+	$(PY) resync.py
+
+seed: ## Upsert content/ into SQLite
+	$(PY) -m app.seed
+
+run: ## Serve locally on $$PORT (default 8775)
+	$(PY) -m app
+
+test: ## Run the test suite
+	.venv/bin/pytest -q
+
+lint: ## flake8 + mypy + bandit
+	.venv/bin/flake8 app ingestion tests ingest.py resync.py
+	.venv/bin/mypy app ingestion
+	.venv/bin/bandit -q -r app ingestion -c pyproject.toml
+
+fmt: ## Format with black + isort
+	.venv/bin/isort app ingestion tests ingest.py resync.py
+	.venv/bin/black app ingestion tests ingest.py resync.py
+
+audit: ## Audit pinned runtime dependencies
+	.venv/bin/pip-audit -r requirements.txt
+
+up: ## Build and start the container
+	docker compose up --build -d
+
+down: ## Stop the container (keeps the app-data volume)
+	docker compose down
+
+logs: ## Follow container logs
+	docker compose logs -f
+
+rebuild: ## Rebuild after a content/ change and restart
+	docker compose up --build -d
