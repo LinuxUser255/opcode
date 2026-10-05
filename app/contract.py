@@ -21,7 +21,7 @@ Hash fields drive re-sync conflict detection:
 from __future__ import annotations
 
 import hashlib
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from typing import Any
 
 #: Keys written to, and read from, each ``content/`` YAML file, in order.
@@ -99,25 +99,13 @@ class Entry:
         return content_hash(self.body_md) != self.ingest_hash
 
     def to_dict(self) -> dict[str, Any]:
-        """Serialize to a YAML-ready dict in :data:`FIELD_ORDER`."""
-        raw: dict[str, Any] = {
-            "id": self.id,
-            "title": self.title,
-            "category": self.category,
-            "tool": self.tool,
-            "vuln_class": self.vuln_class,
-            "tags": list(self.tags),
-            "source_repo": self.source_repo,
-            "source_path": self.source_path,
-            "source_url": self.source_url,
-            "source_license": self.source_license,
-            "canonical": self.canonical,
-            "upstream_hash": self.upstream_hash,
-            "ingest_hash": self.ingest_hash,
-            "flagged_for_review": self.flagged_for_review,
-            "pending_upstream_hash": self.pending_upstream_hash,
-            "body_md": self.body_md,
-        }
+        """Serialize to a YAML-ready dict in :data:`FIELD_ORDER`.
+
+        Values come from :func:`dataclasses.asdict` rather than a
+        hand-maintained mapping, so a field added to the dataclass and to
+        :data:`FIELD_ORDER` serializes without a third list to update.
+        """
+        raw = asdict(self)
         return {key: raw[key] for key in FIELD_ORDER}
 
     @classmethod

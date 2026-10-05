@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# The same checks pre-commit runs locally, so a green pipeline means what
+# a clean local run means — nothing more is checked here, and nothing
+# less. To make the merge button require it:
+# Settings -> Merge requests -> Merge checks -> "Pipelines must succeed".
+#
+# Python 3.12 matches the shipped runtime (Dockerfile) and the mypy
+# target, not whatever happens to be on a developer's machine.
+
+image: python:3.12-slim
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+# One pipeline per change: a merge-request pipeline when an MR is open,
+# a branch pipeline otherwise, never both for the same commit.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+
+default:
+  cache:
+    key:
+      files:
+        - requirements-dev.txt
+    paths:
+      - .cache/pip
+  before_script:
+    - pip install --quiet -r requirements-dev.txt
+
+test:
+  script:
+    - pytest -q
+
+lint:
+  script:
+    - black --check app ingestion tests ingest.py resync.py
+    - isort --check app ingestion tests ingest.py resync.py
+    - flake8 app ingestion tests ingest.py resync.py
+    - mypy app ingestion
+    - bandit -q -r app ingestion -c pyproject.toml
+
+audit:
+  # pip-audit fails on any new advisory against a pinned dependency,
+  # which is worth seeing on every pipeline — but an upstream CVE with
+  # no fixed release yet should not block an unrelated merge, so this
+  # job warns instead of failing the pipeline. Set allow_failure to
+  # false for a hard gate.
+  script:
+    - pip-audit -r requirements.txt
+  allow_failure: true

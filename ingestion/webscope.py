@@ -21,8 +21,6 @@ from ingestion.sources import (
     AUTHORED,
     HACKTRICKS,
     HTB_SCRIPTS,
-    NOTES_CODE,
-    NOTES_LIBRARY,
     PAYLOADS,
     Source,
 )
@@ -100,26 +98,6 @@ WEB_HACKTRICKS_PREFIXES = (
     "network-services-pentesting/pentesting-web/",
 )
 
-#: Locally authored paths that are web material, relative to each notes
-#: source's content root.
-#:
-#: Both are empty because :data:`ingestion.sources.HTB_SCRIPTS` supersedes
-#: them. The Interview Prep tree carries *copies* of that repository —
-#: ``content/code`` holds its scripts re-wrapped as YAML artifacts and
-#: ``content/library/HTB-Scripts`` holds its docs — so ingesting both put
-#: the same script in the corpus twice, with two byte-identical bodies
-#: under different ids. Reading the originals directly is strictly better:
-#: same content, real upstream paths, and a working source link.
-#:
-#: The sources stay registered so their remaining material (the LLM notes,
-#: which HTB-Scripts does not contain) is still inventoried in TODO.md and
-#: can be admitted later. If you re-add a prefix here, check it is not
-#: also reachable through HTB-Scripts first.
-WEB_NOTES_PREFIXES: dict[str, tuple[str, ...]] = {
-    NOTES_LIBRARY.key: (),
-    NOTES_CODE.key: (),
-}
-
 
 def in_scope(source: Source, rel: str) -> bool:
     """Return whether one source file belongs in this web-only pass.
@@ -141,7 +119,11 @@ def in_scope(source: Source, rel: str) -> bool:
         return len(parts) > 1 and parts[0] in WEB_PAYLOAD_CLASSES
     if source is HACKTRICKS:
         return rel.startswith(WEB_HACKTRICKS_PREFIXES)
-    return rel.startswith(WEB_NOTES_PREFIXES.get(source.key, ()))
+    # Every registered source is handled above. A source added without a
+    # scope rule defers everything and is inventoried in TODO.md, because
+    # these are allowlists: new upstream material has to be admitted
+    # deliberately, never by default.
+    return False
 
 
 def deferred_area(source: Source, rel: str) -> str:

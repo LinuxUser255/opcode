@@ -117,9 +117,9 @@ and waits until the app answers on <http://localhost:8775>.
 
 It is safe to re-run. It looks before it clones: an existing checkout is
 left completely alone — never pulled, never overwritten — and a clone
-whose directory is spelled differently (`InterviewPrep` rather than
-`interviewprep`) is detected and used where it is, rather than a second
-copy being fetched beside it. Finished steps are skipped.
+whose directory is spelled differently (`HackTricks` rather than
+`hacktricks`) is detected and used where it is, rather than a second copy
+being fetched beside it. Finished steps are skipped.
 
 `--skip-clone` uses only what is already on disk; `--no-docker` stops
 after generating content. `./scripts/setup.sh --help` lists everything.
@@ -140,12 +140,11 @@ git clone https://github.com/HackTricks-wiki/hacktricks.git
 cd opcode
 ```
 
-That gives you 393 entries. The other two are personal repositories; add
-them if you have access:
+That gives you 394 entries. The third is a personal repository; add it
+if you have access:
 
 ```bash
 git clone https://github.com/LinuxUser255/HTB-Scripts.git      # +46 entries
-git clone https://gitlab.com/LinuxUser255/interviewprep.git    # inventory only
 ```
 
 Each default is the directory name a plain `git clone` produces, so a
@@ -180,7 +179,7 @@ HACKING_ROOT=/opt/sec make ingest
 
 `HACKING_ROOT` is where Opcode looks when the individual variables are
 unset; it defaults to this repo's parent directory. The full set is
-`PAYLOADS_SRC`, `HACKTRICKS_SRC`, `HTB_SCRIPTS_SRC`, `INTERVIEWPREP_SRC`.
+`PAYLOADS_SRC`, `HACKTRICKS_SRC`, `HTB_SCRIPTS_SRC`.
 
 > **These are read by `ingest.py` on your machine — not by Docker.**
 > Ingestion runs on the host and bakes its results into `content/`; the
@@ -280,7 +279,7 @@ normalization, attribution, and re-sync all apply to whatever is in scope.
 
 ## Where content comes from
 
-Opcode reads four source trees at ingest time. By default it looks for
+Opcode reads three source trees at ingest time. By default it looks for
 them as siblings of this repo:
 
 | Path | Contributes | Override with |
@@ -288,21 +287,17 @@ them as siblings of this repo:
 | `../PayloadsAllTheThings` | Payloads (129) | `PAYLOADS_SRC` |
 | `../hacktricks` | Commands (260) | `HACKTRICKS_SRC` |
 | `../HTB-Scripts` | Tools and Commands (46) | `HTB_SCRIPTS_SRC` |
-| `../interviewprep` | nothing — *superseded, see below* | `INTERVIEWPREP_SRC` |
 
 Or point `HACKING_ROOT` at the directory holding them all. A source that
 is not on disk is skipped with a warning.
 
-`authored/` is the fifth source — content written for Opcode itself,
+`authored/` is the fourth source — content written for Opcode itself,
 which lives in this repo and needs no clone.
 
 **HTB-Scripts** is ingested whole: every file under `Cloud`, `Exploits`,
 `Scanning`, `Shells`, `Utils`, and `Web` is web-app material, so no scope
 filter applies. Markdown cheat sheets land in **Commands**; scripts land
-in **Tools**. It supersedes the Interview Prep notes trees, which hold
-re-wrapped copies of the same repository — ingesting both put identical
-bodies in the corpus twice, so those trees now contribute nothing and are
-listed in `TODO.md` instead.
+in **Tools**.
 
 ## Writing your own content
 
@@ -486,6 +481,12 @@ make fmt      # isort + black
 make audit    # pip-audit on pinned runtime deps
 pre-commit install
 ```
+
+Changes are developed on the `dev` branch and reach `main` only through
+a CI-gated merge request on GitLab — see
+[`documentation/git-workflow.md`](documentation/git-workflow.md) for the
+day-to-day loop, the merge checklist, and the GitLab settings that
+enforce it.
 
 See [`AGENTS.md`](AGENTS.md) for architecture, data contracts, and the
 footguns worth knowing before changing the pipeline.

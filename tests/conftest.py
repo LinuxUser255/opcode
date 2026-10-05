@@ -27,7 +27,6 @@ os.environ["DATA_PATH"] = str(_TMP / "data")
 os.environ["CONTENT_PATH"] = str(_TMP / "content")
 os.environ["PAYLOADS_SRC"] = str(_TMP / "src-payloads")
 os.environ["HACKTRICKS_SRC"] = str(_TMP / "src-hacktricks")
-os.environ["INTERVIEWPREP_SRC"] = str(_TMP / "src-notes")
 os.environ["HTB_SCRIPTS_SRC"] = str(_TMP / "src-htb")
 os.environ["AUTHORED_PATH"] = str(_TMP / "authored")
 
@@ -96,25 +95,10 @@ HACKTRICKS_BODY_TOOL_PAGE = (
 
 WEB_SERVER_PAGE = "# Tomcat\n\nTomcat notes.\n"
 
-CODE_ARTIFACT = """id: HTB-Scripts/Exploits/blind-sqli.py
-title: blind-sqli.py
-category: Exploits
-language: bash
-description: ''
-tags: Exploits,bash
-relpath: HTB-Scripts/Exploits/blind-sqli.py
-body: |
-  #!/usr/bin/env bash
-  echo hi
-"""
-
-WEB_CHECKLIST = "# Web App Pentest Checklist\n\n- [ ] map the app\n"
-
 # --- out-of-scope (deferred) source pages -------------------------------
 
 DEFERRED_PAYLOAD = "# Java RMI\n\nNot web.\n"
 DEFERRED_HACKTRICKS = "# Kerberoast\n\nActive Directory, not web.\n"
-DEFERRED_NOTES_DOC = "# LLM direct prompt injection\n\nNot classic web.\n"
 
 HTB_SHELL_SCRIPT = "#!/usr/bin/env bash\n# scan helper\nnmap -sV target   \n"
 HTB_NO_EXTENSION = "#!/bin/bash\necho model\n"
@@ -172,10 +156,6 @@ def build_sources() -> None:
         DEFERRED_HACKTRICKS,
     )
 
-    code = sources.NOTES_CODE.content_root
-    _write(code / "Exploits" / "Unrested" / "blind-sqli.py.yaml", CODE_ARTIFACT)
-    _write(code / "Utils" / "codesearch.sh.yaml", CODE_ARTIFACT)
-
     authored = sources.AUTHORED.content_root
     _write(authored / "Tools" / "ffuf-cheatsheet.md", AUTHORED_FFUF)
     _write(authored / "Commands" / "plain.md", AUTHORED_NO_FRONTMATTER)
@@ -191,11 +171,6 @@ def build_sources() -> None:
     # Outside the six admitted directories: never reaches the corpus.
     _write(htb / "Windows" / "smb.sh", HTB_SHELL_SCRIPT)
     _write(htb / "README.md", "# repo readme\n")
-
-    library = sources.NOTES_LIBRARY.content_root
-    _write(library / "HTB-Scripts" / "Web" / "checklist.md", WEB_CHECKLIST)
-    _write(library / "Vuln-Reference" / "LLM" / "01-direct.md", DEFERRED_NOTES_DOC)
-    _write(library / "00-job-and-process" / "jd.md", "# job\nnever ingested\n")
 
 
 @pytest.fixture(scope="session", autouse=True)
