@@ -482,5 +482,11 @@ make audit    # pip-audit on pinned runtime deps
 pre-commit install
 ```
 
+Changes are developed on the `dev` branch and reach `main` only through
+a CI-gated merge request on GitLab — see
+[`documentation/git-workflow.md`](documentation/git-workflow.md) for the
+day-to-day loop, the merge checklist, and the GitLab settings that
+enforce it.
+
 See [`AGENTS.md`](AGENTS.md) for architecture, data contracts, and the
 footguns worth knowing before changing the pipeline.
