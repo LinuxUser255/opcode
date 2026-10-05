@@ -403,6 +403,32 @@ Two things are easy to break:
 commercial use, which the GPL otherwise permits. `NOTICE` section 4 spells
 this out. Do not relicense `content/` or describe the repo as wholly GPLv3.
 
+## Branching workflow — not optional
+
+**Never commit to `main`.** New features and changes are developed on
+`dev` and reach `main` only as a merge, once they work.
+
+```bash
+git checkout dev          # create it from main if it does not exist
+# ... commit the work here, run the tests ...
+git checkout main
+git merge --no-ff dev     # only after the suite passes
+```
+
+- `main` is the known-good branch. A commit landing on it directly, even
+  a one-line fix, breaks that guarantee — there is then no revision of
+  `main` that was not also the first place the change was tried.
+- The merge is `--no-ff`, so the history records which commits arrived
+  together as one unit of work. A fast-forward loses that grouping.
+- Merge only after `pytest` passes on `dev`. "It works" is the condition
+  for the merge, not something to discover on `main` afterwards.
+- `git log` is not evidence of the intended workflow. Early history
+  predates this rule and sits on `main`; do not read it as licence to
+  add more.
+
+The remote is `origin` (`gitlab.com:LinuxUser255/opcode.git`). Push `dev`
+for work in progress and `main` after a merge.
+
 ## Code standards
 
 - Pre-commit: Black, isort, flake8, mypy (`disallow_untyped_defs`),
