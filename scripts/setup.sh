@@ -146,6 +146,11 @@ find_existing() {
   return 1
 }
 
+# Lowercase a string. `${var,,}` is bash 4 only and macOS ships bash 3.2.
+lower() {
+  printf '%s' "$1" | tr '[:upper:]' '[:lower:]'
+}
+
 # Warn when a directory exists under the expected name but is a checkout
 # of something else — cloning over it is not an option, so say so rather
 # than silently ingesting the wrong tree.
@@ -155,7 +160,7 @@ verify_remote() {
   origin=$(git -C "${path}" remote get-url origin 2>/dev/null) || return 0
   expected=${url##*/}; expected=${expected%.git}
   actual=${origin##*[:/]}; actual=${actual%.git}
-  if [[ "${actual,,}" != "${expected,,}" ]]; then
+  if [[ "$(lower "${actual}")" != "$(lower "${expected}")" ]]; then
     warn "${dir}: existing checkout's origin is '${origin}', expected ${expected}"
   fi
 }
