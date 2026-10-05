@@ -1,10 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Markdown → HTML for stored entry bodies.
 
-Adapted from the Interview Prep renderer: the Markdown configuration,
-Pygments highlighting, copy-button wrapping, heading-anchor aliasing, and
-the GFM list/checkbox preprocessing fix are carried over. Branding
-placeholders, honesty badges, and quiz formatting are not part of Opcode.
+Adapted from an earlier project of the author's: the Markdown
+configuration, Pygments highlighting, copy-button wrapping,
+heading-anchor aliasing, and the GFM list/checkbox preprocessing fix are
+carried over. Branding placeholders and quiz formatting are not part of
+Opcode.
 """
 
 from __future__ import annotations

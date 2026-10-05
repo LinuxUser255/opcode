@@ -16,8 +16,8 @@ literally:
 * **Never deletes.** An entry whose upstream file disappeared is reported
   as stale, not removed. Deciding to drop content is the operator's call.
 * **Upsert by stable id**, so re-running can never produce duplicate rows.
-  This is the lesson from Interview Prep's empty-table seed gating, built
-  in from the start rather than retrofitted.
+  This is the lesson from an earlier project's empty-table seed gating,
+  built in from the start rather than retrofitted.
 """
 
 from __future__ import annotations
@@ -27,14 +27,10 @@ import logging
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
-
-import yaml
 
 from app import store
 from app.config import CONTENT_PATH
 from app.contract import Entry, content_hash
-from app.errors import IngestError
 from ingestion import markdown_clean, sources, todo, webscope, zshnorm
 from ingestion.sources import Source
 from ingestion.todo import DeferredKey
@@ -112,9 +108,6 @@ def _title_fallback(rel: str) -> str:
 
 def _category_for(source: Source, rel: str) -> str:
     """Return the category for one file, honoring per-source overrides."""
-    if source is sources.NOTES_LIBRARY:
-        top = Path(rel).parts[0]
-        return sources.NOTES_LIBRARY_CATEGORY.get(top, source.default_category)
     if source is sources.HTB_SCRIPTS:
         # A markdown cheat sheet is a command reference; an executable is
         # tooling. The brief puts "your own notes" under Commands, and
@@ -174,58 +167,6 @@ def _markdown_entry(
     return entry.with_ingest_hash(), changed
 
 
-def _code_entry(source: Source, rel: str, raw: str, upstream: str) -> tuple[Entry, int]:
-    """Build an entry from a locally authored code artifact.
-
-    The artifact's own folder becomes the entry's tool tag, so the
-    carried-over scripts stay filterable the way they were organized. Any
-    tool the script actually mentions is added to ``tags`` instead of
-    displacing that.
-
-    Args:
-        source: Owning source.
-        rel: ``content_root``-relative POSIX path.
-        raw: Raw artifact YAML.
-        upstream: Precomputed hash of ``raw``.
-
-    Returns:
-        ``(entry, shell_blocks_normalized)``.
-
-    Raises:
-        IngestError: If the artifact YAML is not a mapping.
-    """
-    data: Any = yaml.safe_load(raw)
-    if not isinstance(data, dict):
-        raise IngestError(f"{rel}: expected a YAML mapping")
-    title = str(data.get("title") or Path(rel).stem)
-    language = str(data.get("language") or "text")
-    # The top-level directory under content/code, not the artifact's own
-    # ``category`` field: the directory names are consistently cased
-    # ("LLM-Attacks", "Cloud"), while the stored field is not.
-    parts = Path(rel).parts
-    folder = parts[0] if len(parts) > 1 else str(data.get("category") or "Scripts")
-    code = str(data.get("body") or "").rstrip()
-    body, changed = zshnorm.normalize_markdown(
-        f"# {title}\n\n```{language}\n{code}\n```"
-    )
-    detected = sources.detect_tool(rel, title, body)
-    entry = Entry(
-        id=f"{source.key}/{rel}",
-        title=title,
-        category=source.default_category,
-        source_repo=source.repo,
-        source_path=str(data.get("relpath") or rel),
-        source_license=source.license,
-        body_md=body,
-        tool=folder,
-        vuln_class=None,
-        tags=sources.tags_for(source, None, folder, [language, detected or ""]),
-        source_url="",
-        upstream_hash=upstream,
-    )
-    return entry.with_ingest_hash(), changed
-
-
 def _script_entry(
     source: Source, rel: str, raw: str, upstream: str
 ) -> tuple[Entry, int]:
@@ -273,8 +214,6 @@ def _script_entry(
 
 def _build(source: Source, rel: str, raw: str, upstream: str) -> tuple[Entry, int]:
     """Dispatch to the builder for this source's file shape."""
-    if source is sources.NOTES_CODE:
-        return _code_entry(source, rel, raw, upstream)
     if Path(rel).suffix.lower() not in sources.DOC_SUFFIXES:
         return _script_entry(source, rel, raw, upstream)
     return _markdown_entry(source, rel, raw, upstream)

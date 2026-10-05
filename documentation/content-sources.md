@@ -22,8 +22,8 @@ Content moves in one direction, and it crosses from "your machine" to
    ../PayloadsAllTheThings   ┐
    ../hacktricks             │
    ../HTB-Scripts            ├─▶ ingest.py ─▶ content/entries/*.yaml
-   ../interviewprep          │                │   git-tracked
-   authored/                 ┘                │
+   authored/                 ┘                │   git-tracked
+                                              │
                                               │   COPY, at image build
                                               ▼
                                             SQLite (a cache) ─▶ Flask routes
@@ -64,8 +64,7 @@ Hacking/                        <- HACKING_ROOT (Opcode's parent)
 ├── Opcode/                     <- you are here
 ├── PayloadsAllTheThings/
 ├── hacktricks/
-├── HTB-Scripts/
-└── interviewprep/
+└── HTB-Scripts/
 ```
 
 Each default name is **exactly what a plain `git clone` of that
@@ -77,20 +76,19 @@ configuration.
 | PayloadsAllTheThings | `../PayloadsAllTheThings` | `PAYLOADS_SRC` |
 | HackTricks | `../hacktricks` | `HACKTRICKS_SRC` |
 | HTB-Scripts | `../HTB-Scripts` | `HTB_SCRIPTS_SRC` |
-| interviewprep | `../interviewprep` | `INTERVIEWPREP_SRC` |
 | Opcode's own pages | `authored/` *(inside this repo)* | `AUTHORED_PATH` |
 
 ### Names are case-sensitive
 
 On Linux these are matched **exactly**. `hacktricks` is lowercase
-upstream; `interviewprep` is lowercase upstream. A directory named
-`InterviewPrep` or `HackTricks` will **not** be found by the defaults.
-The source is then skipped — with a warning naming the path it looked
-for, so the miss is visible in the ingest output rather than silent.
+upstream, so a directory named `HackTricks` will **not** be found by the
+defaults. The source is then skipped — with a warning naming the path it
+looked for, so the miss is visible in the ingest output rather than
+silent.
 
 `scripts/setup.sh` works around this for you: it searches
 case-insensitively, and when it finds a differently-capitalised checkout
-it passes the real path through as `INTERVIEWPREP_SRC=...` rather than
+it passes the real path through as `HACKTRICKS_SRC=...` rather than
 cloning a second copy beside it. If you run `ingest.py` directly, you
 have to set the variable yourself.
 
@@ -107,15 +105,16 @@ Counts are from the snapshot currently committed to this repo
 | HackTricks | `hacktricks` | Commands | 260 | CC BY-NC 4.0 |
 | HTB-Scripts | `htb` | Tools | 46 | GPL-3.0-or-later |
 | Opcode authored | `opcode` | Tools | 5 | GPL-3.0-or-later |
-| interviewprep | `notes`, `notes-docs` | Tools | **0** | Local notes |
 
-**interviewprep contributes zero entries on purpose.** Its
-`content/code` and `content/library/HTB-Scripts` directories are *copies*
-of the HTB-Scripts repository, and ingesting both produced two
-byte-identical pages under different ids — a real defect in a search
-tool. Its allowlists are therefore empty. The source stays registered so
-its unique material is still inventoried in `TODO.md` and can be admitted
-deliberately later. Cloning it is optional and changes nothing today.
+Only the first two are public. Without HTB-Scripts you get 394 entries;
+`authored/` always works, because it ships inside this repo.
+
+**No two entries may share a body.** A tree that duplicates another
+source's material would put byte-identical pages in the corpus under
+different ids, which is a real defect in a search tool — so it is not
+ingested, and `tests/test_webscope.py::test_no_two_entries_share_a_body`
+fails the build if it ever happens again. Check this before registering a
+new source that overlaps an existing one.
 
 ### What is read inside each repo
 
@@ -123,8 +122,8 @@ Ingestion does not take whole trees blindly. Each source
 (`ingestion/sources.py`) declares:
 
 - a **content root** — the subdirectory that actually holds pages.
-  HackTricks is `hacktricks/src`, not the repo root; interviewprep is
-  `content/code` and `content/library`; the other two are the repo root.
+  HackTricks is `hacktricks/src`, not the repo root; the others are the
+  repo root.
 - **skipped directories** — `Images`, `.github`, `banners`, `files`,
   `.git`, and so on. Binary attachments and CI config are not reference
   material.
@@ -293,7 +292,7 @@ sync.
 ```bash
 # how many entries, and from where
 find content/entries -name '*.yaml' | wc -l
-for k in patt hacktricks htb opcode notes notes-docs; do
+for k in patt hacktricks htb opcode; do
   printf '%-12s %s\n' "$k" "$(find content/entries/$k -name '*.yaml' 2>/dev/null | wc -l)"
 done
 
@@ -311,8 +310,8 @@ curl -s localhost:8775/health
 ## 9. Summary
 
 - Source repos are expected as **siblings of the Opcode repo**; override
-  with `PAYLOADS_SRC`, `HACKTRICKS_SRC`, `HTB_SCRIPTS_SRC`,
-  `INTERVIEWPREP_SRC`, or move the lot with `HACKING_ROOT`.
+  with `PAYLOADS_SRC`, `HACKTRICKS_SRC`, `HTB_SCRIPTS_SRC`, or move the
+  lot with `HACKING_ROOT`.
 - They are read **only by `ingest.py` / `resync.py`, on your host, when
   you ask**. The `app` package never imports `ingestion` and never opens
   a source repo.

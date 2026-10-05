@@ -57,9 +57,10 @@ to one side only, and do not introduce a second entry shape.
 
 ## The seed is not gated — on purpose
 
-Interview Prep seeded only when a table was empty, which meant a content
-edit silently did nothing on an existing volume until someone remembered a
-separate `--refresh`. That footgun is designed out here:
+An earlier project of the author's seeded only when a table was empty,
+which meant a content edit silently did nothing on an existing volume
+until someone remembered a separate `--refresh`. That footgun is designed
+out here:
 
 - `seed_content()` runs on **every** boot and is an unconditional upsert by
   stable id. There is no `--refresh` flag because there is no gate.
@@ -138,8 +139,8 @@ Widening scope = moving a name into an allowlist. Nothing else changes.
 
 ## Sources and overlap
 
-Six sources are registered (`ingestion/sources.ALL_SOURCES`), two of which
-deliberately contribute nothing right now.
+Four sources are registered (`ingestion/sources.ALL_SOURCES`):
+PayloadsAllTheThings, HackTricks, HTB-Scripts, and `authored/`.
 
 **`authored/` is ingestion input, not output.** Content written for Opcode
 lives there and is walked like any other source. It must **never** move
@@ -168,15 +169,14 @@ filter*: the tree holds an executable shell script with no extension and a
 the extension and then the shebang. A file that is not valid UTF-8 is
 reported as `unreadable`, never dropped quietly.
 
-**Watch for duplicate content between sources.** Interview Prep's
-`content/code` and `content/library/HTB-Scripts` are *copies* of the
-HTB-Scripts repository. Ingesting both produced two byte-identical bodies
-under different ids, which is a real defect in a search tool. Both notes
-allowlists in `webscope.WEB_NOTES_PREFIXES` are therefore empty, and
+**Watch for duplicate content between sources.** Two sources once
+overlapped: one held *copies* of another's tree, and ingesting both
+produced two byte-identical bodies under different ids — a real defect in
+a search tool. The duplicate source was removed, and
 `tests/test_webscope.py::test_no_two_entries_share_a_body` guards the
-regression. The sources stay registered so their unique material (the LLM
-notes) is still inventoried. **Before admitting a prefix there, check it
-is not already reachable through HTB-Scripts.**
+regression. **Before registering a source or widening an allowlist,
+check the material is not already reachable through an existing
+source.**
 
 ## Taxonomy
 
@@ -258,7 +258,7 @@ context.
 
 ## Rendering
 
-`render.py` carries over Interview Prep's pipeline, including
+`render.py` carries over an earlier project's pipeline, including
 `_ensure_gfm_list_interrupt` — Python-Markdown will not start a list that
 interrupts a paragraph without a blank line, but GFM does, and upstream
 pages rely on it. Without that preprocessing, bullet and checkbox lists

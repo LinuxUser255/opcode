@@ -21,7 +21,6 @@ from app.config import (
     AUTHORED_PATH,
     HACKTRICKS_SRC,
     HTB_SCRIPTS_SRC,
-    INTERVIEWPREP_SRC,
     PAYLOADS_SRC,
 )
 
@@ -133,33 +132,6 @@ HACKTRICKS = Source(
     skip_rel=frozenset({"SUMMARY.md", "README.md", "LICENSE.md"}),
 )
 
-#: Locally authored carryover. ``only_dirs`` keeps interview-prep meta
-#: (job description, session summaries, study plan) out of Opcode while
-#: admitting the two directories that are genuine reference material.
-NOTES_CODE = Source(
-    key="notes",
-    repo="Opcode notes",
-    license=LOCAL_LICENSE,
-    url_base="",
-    root=INTERVIEWPREP_SRC,
-    content_root=INTERVIEWPREP_SRC / "content" / "code",
-    default_category="Tools",
-    suffixes=frozenset({".yaml"}),
-    report_name="Opcode notes (code artifacts)",
-)
-
-NOTES_LIBRARY = Source(
-    key="notes-docs",
-    repo="Opcode notes",
-    license=LOCAL_LICENSE,
-    url_base="",
-    root=INTERVIEWPREP_SRC,
-    content_root=INTERVIEWPREP_SRC / "content" / "library",
-    default_category="Tools",
-    only_dirs=frozenset({"HTB-Scripts", "Vuln-Reference"}),
-    report_name="Opcode notes (library docs)",
-)
-
 #: The author's own HTB script and cheat-sheet repository. Ingested whole:
 #: every file under the six listed directories is web-app material, so no
 #: web-scope filter and no TODO deferral apply to it (see
@@ -201,10 +173,6 @@ AUTHORED = Source(
     # guidance for authors, not reference content, so it is not ingested.
     skip_rel=frozenset({"README.md"}),
 )
-
-#: Categories for locally authored library directories that differ from
-#: the source default.
-NOTES_LIBRARY_CATEGORY = {"Vuln-Reference": "Payloads"}
 
 #: Suffixes rendered as markdown documents. Everything else from a
 #: script source is wrapped in a fenced code block.
@@ -273,8 +241,6 @@ ALL_SOURCES = (
     PAYLOADS,
     HACKTRICKS,
     HTB_SCRIPTS,
-    NOTES_CODE,
-    NOTES_LIBRARY,
 )
 
 

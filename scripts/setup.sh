@@ -33,7 +33,6 @@ PUBLIC_SOURCES=(
 # not an error, Opcode builds fine without them.
 PRIVATE_SOURCES=(
   "HTB_SCRIPTS_SRC|HTB-Scripts|https://github.com/LinuxUser255/HTB-Scripts.git"
-  "INTERVIEWPREP_SRC|interviewprep|https://gitlab.com/LinuxUser255/interviewprep.git"
 )
 
 PORT=${PORT:-8775}
@@ -71,7 +70,7 @@ Options:
 Environment:
   HACKING_ROOT   Where source repositories live. Default: this repo's
                  parent directory.
-  PAYLOADS_SRC, HACKTRICKS_SRC, HTB_SCRIPTS_SRC, INTERVIEWPREP_SRC
+  PAYLOADS_SRC, HACKTRICKS_SRC, HTB_SCRIPTS_SRC
                  Point at an individual repository that lives elsewhere.
                  A source set this way is never cloned.
   PORT           Host port to publish. Default: 8775.
@@ -129,8 +128,8 @@ RESOLVED_ENV=()
 # find_existing <dir> -> prints the path of a usable existing checkout
 #
 # Looks for the exact name first, then for any case variant. Case matters
-# here: `interviewprep` is the upstream slug, but a checkout named
-# `InterviewPrep` is the same repository and must not be cloned again.
+# here: `hacktricks` is the upstream slug, but a checkout named
+# `HackTricks` is the same repository and must not be cloned again.
 find_existing() {
   local dir=$1 candidate
   if [[ -d "${SOURCE_ROOT}/${dir}" ]]; then

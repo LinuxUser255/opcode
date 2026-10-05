@@ -82,9 +82,9 @@ def test_htb_scripts_is_never_deferred(content_root: Path) -> None:
 
 
 def test_no_two_entries_share_a_body(content_root: Path) -> None:
-    """HTB-Scripts is the upstream original of the Interview Prep notes
-    copies. Ingesting both put identical bodies in the corpus twice, so
-    the notes allowlists were emptied; this guards the regression."""
+    """Two sources once carried copies of the same tree, which put
+    identical bodies in the corpus under different ids. The duplicate
+    source is gone; this guards the regression."""
     sync(content_root)
     bodies: dict[str, list[str]] = {}
     for entry in store.iter_entries(content_root):
@@ -93,27 +93,12 @@ def test_no_two_entries_share_a_body(content_root: Path) -> None:
     assert not dupes, f"duplicate entry bodies: {list(dupes.values())[:3]}"
 
 
-def test_notes_sources_are_superseded_but_still_inventoried(
-    content_root: Path,
-) -> None:
-    """They contribute no entries, yet remain visible in TODO.md so the
-    material they alone hold is not forgotten."""
-    report = sync(content_root)
-    ids = set(store.load_index(content_root))
-    assert not any(i.startswith(("notes/", "notes-docs/")) for i in ids)
-    deferred = {src for src, _area in report.deferred}
-    assert sources.NOTES_CODE.label() in deferred
-    assert sources.NOTES_LIBRARY.label() in deferred
-
-
 def test_sync_defers_out_of_scope_files(content_root: Path) -> None:
     report = sync(content_root)
     ids = set(store.load_index(content_root))
     assert "patt/Java RMI/README.md" not in ids
     assert not any("active-directory" in i for i in ids)
-    assert not any("Vuln-Reference" in i for i in ids)
-    assert not any(i.startswith("notes/") for i in ids)
-    assert sum(report.deferred.values()) >= 4
+    assert sum(report.deferred.values()) >= 2
 
 
 def test_deferred_inventory_is_grouped_and_counted(content_root: Path) -> None:
@@ -125,8 +110,6 @@ def test_deferred_inventory_is_grouped_and_counted(content_root: Path) -> None:
         ]
         == 1
     )
-    assert report.deferred[("Opcode notes (library docs)", "Vuln-Reference")] == 1
-    assert report.deferred[("Opcode notes (code artifacts)", "Utils")] == 1
 
 
 def test_excluded_assets_are_not_reported_as_deferred(content_root: Path) -> None:

@@ -1,13 +1,13 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Load the ``content/`` snapshot into SQLite.
 
-Deliberately **not** gated on an empty table. Interview Prep seeded only
-when ``sessions`` was empty, which meant a content edit silently did
-nothing on an existing volume until someone remembered a separate
-``--refresh``. Opcode has no personal state in SQLite — the database is a
-read cache of ``content/`` — so every boot upserts by stable id. Running
-it twice with no content change writes the same rows and creates no
-duplicates.
+Deliberately **not** gated on an empty table. An earlier project of the
+author's seeded only when its first table was empty, which meant a
+content edit silently did nothing on an existing volume until someone
+remembered a separate ``--refresh``. Opcode has no personal state in
+SQLite — the database is a read cache of ``content/`` — so every boot
+upserts by stable id. Running it twice with no content change writes the
+same rows and creates no duplicates.
 
 Rows whose entry no longer exists in ``content/`` are deleted. That is
 safe precisely because nothing user-authored lives here; leaving them
