@@ -12,7 +12,6 @@ from app.render import (
     CODE_STYLE,
     _ensure_gfm_list_interrupt,
     pygments_css,
-    render_code,
     render_markdown,
 )
 
@@ -176,15 +175,8 @@ def test_heading_anchor_aliases_are_added() -> None:
     assert len(set(ids)) == len(ids), "duplicate anchor id"
 
 
-def test_render_code_falls_back_to_plain_text_for_unknown_lexer() -> None:
-    html = render_code("some text", "not-a-real-language")
-    assert "code-block" in html
-    assert "some text" in html
-
-
 def test_empty_input_is_safe() -> None:
     assert render_markdown("") == ""
-    assert "code-block" in render_code("", "bash")
 
 
 def test_html_in_source_is_preserved() -> None:

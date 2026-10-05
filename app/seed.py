@@ -53,6 +53,7 @@ ON CONFLICT(id) DO UPDATE SET
 
 
 def _now() -> str:
+    """Return the current UTC time as a compact ISO-8601 string."""
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 

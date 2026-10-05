@@ -103,6 +103,7 @@ _COPY_BUTTON = (
 
 
 def _wrap_code(match: re.Match[str]) -> str:
+    """Wrap one highlight block, unless it is already wrapped."""
     block = match.group(0)
     if 'class="code-block"' in block:
         return block
@@ -196,9 +197,10 @@ def _add_heading_anchor_aliases(
     """
     if not toc_tokens:
         return html_out
+    flat = _flatten_toc(toc_tokens)
     alt_by_id = {}
-    used_ids = {tok["id"] for tok in _flatten_toc(toc_tokens)}
-    for token in _flatten_toc(toc_tokens):
+    used_ids = {tok["id"] for tok in flat}
+    for token in flat:
         alt = _github_slugify(str(token["name"]))
         if alt and alt != token["id"] and alt not in used_ids:
             alt_by_id[token["id"]] = alt
@@ -308,28 +310,3 @@ def render_markdown(text: str) -> str:
     toc_tokens = getattr(MD, "toc_tokens", [])
     html_out = _add_heading_anchor_aliases(html_out, toc_tokens)
     return wrap_code_blocks(html_out)
-
-
-def render_code(source: str, language: str) -> str:
-    """Syntax-highlighted, numbered block for a raw code body.
-
-    Args:
-        source: Raw file text.
-        language: Pygments lexer name (``bash``, ``python``, …). An
-            unknown name falls back to the plain-text lexer, which is a
-            display choice, not a data decision.
-
-    Returns:
-        HTML with line numbers and a copy button.
-    """
-    from pygments import highlight
-    from pygments.lexers import TextLexer, get_lexer_by_name
-    from pygments.util import ClassNotFound
-
-    try:
-        lexer = get_lexer_by_name(language or "text", stripall=False)
-    except ClassNotFound:
-        lexer = TextLexer()
-    formatter = HtmlFormatter(cssclass="highlight", nowrap=False)
-    inner = highlight(source or "", lexer, formatter)
-    return wrap_code_blocks(inner)
