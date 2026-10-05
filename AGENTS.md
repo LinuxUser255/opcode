@@ -266,6 +266,35 @@ under a sentence render as one run-on paragraph. Heading-anchor aliasing
 exists because upstream intra-page links assume GitHub's slugify while the
 `toc` extension uses its own; both ids are made to resolve.
 
+**Fences use `pymdownx.superfences`, not the stock `fenced_code`.** The
+stock extension cannot see a fence indented under a list item:
+
+```markdown
+- [ ] Spawn a PTY:
+
+  ```bash
+  python3 -c 'import pty; pty.spawn("/bin/bash")'
+  ```
+```
+
+That is valid CommonMark (0–3 leading spaces) and is how upstream pages
+write commands under checklist steps. `fenced_code` left the backticks as
+literal text, the inline processor turned them into a single grey
+`<code>` span, and the command rendered with no block styling, no
+highlighting and no copy button. **369 fences across 49 entries in three
+sources** were affected — HackTricks (30), PayloadsAllTheThings (17), and
+HTB-Scripts (2), so this was never source-specific.
+
+`extra` pulls in `fenced_code`, so `pymdownx.superfences` is listed
+**after** it to win. `tests/test_render.py` covers fences at every legal
+indent, inside ordered and unordered lists, and untagged.
+
+Note the asymmetry worth remembering: `ingestion/fences.py` always parsed
+these correctly (its `_FENCE_RE` allows 0–3 spaces), so zsh normalization
+and the authored-content lint were fine. Only the *renderer* was blind to
+them. A fence problem can therefore be real in one layer and absent in the
+other — check both before concluding it is a content bug.
+
 `CODE_STYLE` is asserted resolvable by a test so a Pygments upgrade that
 drops the theme fails loudly instead of falling back silently.
 

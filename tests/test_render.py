@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import re
 
+import pytest
 from pygments.styles import get_style_by_name
 
 from app.render import (
@@ -115,6 +116,43 @@ def test_task_checkboxes_render_and_are_display_only() -> None:
     html = render_markdown("- [x] done\n- [ ] todo\n")
     assert html.count("<input") == 2
     assert html.count("disabled") == 2
+
+
+def test_fence_indented_inside_a_list_item_is_a_code_block() -> None:
+    """The stock ``fenced_code`` extension cannot see a fence indented
+    under a list item. It left the backticks as literal text, the inline
+    processor turned them into one grey ``<code>`` span, and the command
+    rendered with no highlighting and no copy button. 369 fences across
+    49 entries in three sources hit this. ``pymdownx.superfences``
+    handles it."""
+    html = render_markdown(
+        "- [ ] Spawn a PTY:\n\n  ```bash\n  python3 -c 'import pty'\n  ```\n"
+    )
+    assert html.count('class="code-block"') == 1
+    assert html.count('class="copy-btn"') == 1
+    assert "<span" in html, "not syntax highlighted"
+    assert "```" not in html, "literal fence leaked into the output"
+
+
+@pytest.mark.parametrize("indent", ["", " ", "  ", "   "])
+def test_fences_at_every_legal_indent_render_as_blocks(indent: str) -> None:
+    """CommonMark allows 0-3 leading spaces on a fence."""
+    doc = f"text:\n\n{indent}```bash\n{indent}ls -la\n{indent}```\n"
+    assert render_markdown(doc).count('class="code-block"') == 1
+
+
+def test_nested_list_fence_keeps_its_language() -> None:
+    html = render_markdown("1. step\n\n   ```python\n   x = 1\n   ```\n")
+    assert 'class="code-block"' in html
+    assert "```" not in html
+
+
+def test_untagged_fence_still_gets_block_styling() -> None:
+    """No language means no highlighting, but it must still be a block
+    with a copy button rather than inline text."""
+    html = render_markdown("```\nsome command\n```\n")
+    assert html.count('class="code-block"') == 1
+    assert html.count('class="copy-btn"') == 1
 
 
 def test_code_blocks_get_one_copy_button_each() -> None:

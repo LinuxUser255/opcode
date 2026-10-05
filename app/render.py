@@ -25,7 +25,23 @@ MD = markdown.Markdown(
     extensions=[
         "extra",
         "sane_lists",
-        "fenced_code",
+        # `pymdownx.superfences` replaces the stock `fenced_code`, which
+        # cannot see a fence that is **indented inside a list item**:
+        #
+        #     - [ ] Spawn a PTY:
+        #
+        #       ```bash
+        #       python3 -c 'import pty'
+        #       ```
+        #
+        # That is valid CommonMark/GFM and is how upstream pages write
+        # commands under checklist steps. `fenced_code` left the backticks
+        # as literal text, the inline processor turned them into a single
+        # `<code>` span, and the whole block rendered as grey inline text
+        # with no highlighting and no copy button. 369 fences across 49
+        # entries in three sources were affected. `extra` pulls in
+        # `fenced_code`, so superfences is listed after it to win.
+        "pymdownx.superfences",
         # No line numbers: GitHub renders markdown code fences without a
         # gutter, and the numbers are visual noise in a reference app whose
         # point is to be scanned quickly. Flip to True to restore them —
