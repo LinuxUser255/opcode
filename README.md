@@ -73,15 +73,38 @@ git clone https://github.com/HackTricks-wiki/hacktricks.git
 cd Opcode
 ```
 
-Already have them elsewhere? Point Opcode at them instead of cloning:
+Already have them elsewhere? Point Opcode at them with environment
+variables **in your shell, from the project root, before you run
+`make ingest` in step 2**:
 
 ```bash
+# applies to just this one command
+PAYLOADS_SRC=/path/to/PayloadsAllTheThings make ingest
+
+# or for the rest of this terminal session
 export PAYLOADS_SRC=/path/to/PayloadsAllTheThings
 export HACKTRICKS_SRC=/path/to/hacktricks
+make ingest
+
+# or, if all the repos live in one directory, set the parent once
+HACKING_ROOT=/opt/sec make ingest
 ```
 
+`HACKING_ROOT` is where Opcode looks when the individual variables are
+unset; it defaults to this repo's parent directory. The full set is
+`PAYLOADS_SRC`, `HACKTRICKS_SRC`, `HTB_SCRIPTS_SRC`, `INTERVIEWPREP_SRC`.
+
+> **These are read by `ingest.py` on your machine — not by Docker.**
+> Ingestion runs on the host and bakes its results into `content/`; the
+> container never opens a source repository, which is what makes the image
+> self-contained. Setting these in the `Dockerfile`, in
+> `docker-compose.yml`, or in a `.env` file has **no effect** — `.env` is
+> read by Compose for its own `${PORT}` substitution, never by
+> `python ingest.py`.
+
 A source that isn't on disk is skipped with a warning — Opcode builds fine
-with only some of them.
+with only some of them (without HackTricks, for example, you get 179
+entries instead of 439).
 
 ### 2. Generate the content
 
