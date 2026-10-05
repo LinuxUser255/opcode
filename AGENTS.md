@@ -298,8 +298,12 @@ other — check both before concluding it is a content bug.
 `CODE_STYLE` is asserted resolvable by a test so a Pygments upgrade that
 drops the theme fails loudly instead of falling back silently.
 
-Images are stripped at ingest: the files are not ingested and the app makes
-no outbound requests, so a kept reference would render as a broken icon.
+Images are stripped at ingest **for upstream sources**: their image files
+are not ingested, so a kept reference would render as a broken icon.
+Authored pages set `strip_images=False` because they ship their own under
+`app/static/img/`, which resolves locally and still makes no outbound
+request. `tests/test_authored.py` fails on a reference to a file that was
+never shipped, so the exemption cannot produce a broken image.
 
 ## Typography
 

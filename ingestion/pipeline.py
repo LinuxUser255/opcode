@@ -140,7 +140,11 @@ def _markdown_entry(
         ``(entry, shell_blocks_normalized)``.
     """
     meta, text = markdown_clean.split_frontmatter(raw)
-    cleaned = markdown_clean.clean(text, mdbook=source.mdbook)
+    # Authored pages ship their own images under app/static/, so unlike
+    # upstream pages their references resolve and are kept.
+    cleaned = markdown_clean.clean(
+        text, mdbook=source.mdbook, strip_images=source is not sources.AUTHORED
+    )
     body, changed = zshnorm.normalize_markdown(cleaned)
     title = (
         str(meta.get("title") or "")

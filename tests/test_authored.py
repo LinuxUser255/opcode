@@ -198,6 +198,22 @@ def test_authored_shell_is_already_zsh_clean(page: Path) -> None:
     assert not dirty, f"{page.name} has {len(dirty)} block(s) needing zsh cleanup"
 
 
+@pytest.mark.parametrize("page", _authored_pages(), ids=lambda p: p.name)
+def test_authored_image_references_resolve(page: Path) -> None:
+    """Authored images are kept at ingest, so a reference to a file that
+    was never shipped would render as a broken icon in the app."""
+    import re
+
+    static = REPO_AUTHORED.parent / "app" / "static"
+    _meta, body = markdown_clean.split_frontmatter(page.read_text(encoding="utf-8"))
+    missing = []
+    for src in re.findall(r"!\[[^\]]*\]\(([^)]+)\)", body, re.S):
+        assert src.startswith("/static/"), f"{page.name}: {src} is not local"
+        if not (static / src[len("/static/") :]).is_file():
+            missing.append(src)
+    assert not missing, f"{page.name} references missing images: {missing}"
+
+
 def test_authored_tools_have_distinct_tool_tags() -> None:
     """Two pages sharing a tool tag would collapse in the tool filter."""
     tools = []

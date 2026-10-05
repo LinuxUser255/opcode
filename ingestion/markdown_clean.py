@@ -92,13 +92,13 @@ def _strip_images(text: str) -> str:
     return _MD_IMAGE_RE.sub("", out)
 
 
-def _clean_prose(text: str, *, mdbook: bool) -> str:
+def _clean_prose(text: str, *, mdbook: bool, strip_images: bool) -> str:
     """Apply the prose-only transforms."""
     out = _strip_mdbook(text) if mdbook else text
-    return _strip_images(out)
+    return _strip_images(out) if strip_images else out
 
 
-def clean(text: str, *, mdbook: bool) -> str:
+def clean(text: str, *, mdbook: bool, strip_images: bool = True) -> str:
     """Clean one upstream document.
 
     Args:
@@ -107,6 +107,11 @@ def clean(text: str, *, mdbook: bool) -> str:
             PayloadsAllTheThings has none, and its ``{{BaseURL}}`` /
             ``{% %}`` strings are payload content, so it is never run
             through the directive stripper.
+        strip_images: Remove image references. True for upstream sources,
+            whose image *files* are not ingested — a kept reference there
+            would render as a broken icon. Authored content sets this
+            False: its images ship in ``app/static/`` alongside the page,
+            so they resolve locally and need no outbound request.
 
     Returns:
         Cleaned markdown with runs of blank lines collapsed and no
@@ -116,7 +121,9 @@ def clean(text: str, *, mdbook: bool) -> str:
     for segment in segments:
         if segment.kind != fences.PROSE:
             continue
-        segment.replace_text(_clean_prose(segment.text, mdbook=mdbook))
+        segment.replace_text(
+            _clean_prose(segment.text, mdbook=mdbook, strip_images=strip_images)
+        )
     rendered = fences.render(segments)
     return _BLANK_RUN_RE.sub("\n\n", rendered).strip("\n")
 

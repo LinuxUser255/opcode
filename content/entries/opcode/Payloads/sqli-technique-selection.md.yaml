@@ -17,8 +17,8 @@ source_repo: Opcode (authored)
 source_path: Payloads/sqli-technique-selection.md
 source_url: ''
 source_license: GPL-3.0-or-later
-upstream_hash: 6dad28a12167f7b983bedafb74fb75d7d52fe980555232645fbc8627e8a27320
-ingest_hash: 920e0232a170de7bae06217b3bf9ef049bd18b04913ab3f6f58bb21bb7718809
+upstream_hash: 9c9d0bb51038748031c342e99406a8281bb8029415817d640c0a6afb64718971
+ingest_hash: bc2566c3c5abf0a4c7379a955b59b647642d2515567a862ea9ee076dbd0e4d20
 canonical: false
 flagged_for_review: false
 pending_upstream_hash: ''
@@ -89,6 +89,8 @@ body_md: |-
     async or background query), when everything in-band is blocked, or when
     even timing is unreliable.
 
+  ![Decision tree: confirm the injection, then escalate down by what you can observe — rendered output to UNION-based, verbose errors to error-based, a true/false difference to boolean blind, observable timing to time-based blind, and nothing in-band to out-of-band OAST. Cost and noise rise as you descend.](/static/img/sqli-decision-tree.png)
+
   ## Why not just always use the fastest
 
   **Why not always UNION?** It requires results rendered in the response
@@ -155,11 +157,3 @@ body_md: |-
   leaves making the database itself reach outward: a DNS or HTTP callback to
   a host you control, with the data in the hostname. It is the technique for
   injection points whose results never return to you by any in-band path.
-
-  ## Known gap
-
-  The original note embedded a rendered diagram of this tree
-  (`sqli-decsion-tree.png`). Opcode does not ingest images — the files are
-  not carried across and the app makes no outbound requests — so the tree is
-  transcribed as the table above, which carries the same branches, classes
-  and escalation ordering.

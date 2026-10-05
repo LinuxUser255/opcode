@@ -59,6 +59,16 @@ def test_fenced_payload_content_survives_byte_identical() -> None:
     assert code.text == "{{#include evil}}\n{{7*7}}\n![x](y)\n{% for x in y %}"
 
 
+def test_authored_images_are_kept() -> None:
+    """Upstream images are stripped because their files are not ingested.
+    Authored pages ship theirs under app/static/, so they resolve."""
+    doc = "text\n\n![a tree](/static/img/x.png)\n\nmore\n"
+    assert "/static/img/x.png" in markdown_clean.clean(
+        doc, mdbook=False, strip_images=False
+    )
+    assert "/static/img/x.png" not in markdown_clean.clean(doc, mdbook=False)
+
+
 def test_obsidian_wiki_embeds_are_stripped() -> None:
     """``![[file.png]]`` is Obsidian syntax, not CommonMark, so the plain
     image pattern misses it and it would survive as literal text."""

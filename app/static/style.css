@@ -344,7 +344,17 @@ table.sources th { font-weight: 600; }
 .md th { background: var(--canvas-subtle); font-size: var(--fs-body);
          font-weight: 600; }
 
-.md img { max-width: 100%; }
+/* Authored pages may ship a diagram under app/static/img/. Upstream
+   images are stripped at ingest, so these are the only ones that reach
+   the page. */
+.md img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 16px 0;
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius);
+}
 
 .md details { margin: 12px 0; padding: 8px 12px; background: var(--canvas-inset);
               border: 1px solid var(--border-muted); border-radius: var(--radius); }

@@ -69,8 +69,12 @@ filter with a **Reference** badge. Exactly one canonical page per tool.
   whitespace after it** (a trailing space silently ends the command), and
   no trailing whitespace generally.
 - Markdown tables, lists, and inline `code` all render.
-- Don't include images — they are stripped (the app makes no outbound
-  requests).
+- **Images are allowed, but only local ones.** Put the file in
+  `app/static/img/` and reference it as `![alt](/static/img/name.png)`.
+  Upstream pages have their images stripped because those files are not
+  ingested; an authored page ships its own, so the reference resolves and
+  still needs no outbound request. A reference to a file that was never
+  shipped fails the test suite.
 
 ## 4. Build and view
 

@@ -71,6 +71,8 @@ outbound. You never *prefer* a lower branch — you are forced down to it.
   async or background query), when everything in-band is blocked, or when
   even timing is unreliable.
 
+![Decision tree: confirm the injection, then escalate down by what you can observe — rendered output to UNION-based, verbose errors to error-based, a true/false difference to boolean blind, observable timing to time-based blind, and nothing in-band to out-of-band OAST. Cost and noise rise as you descend.](/static/img/sqli-decision-tree.png)
+
 ## Why not just always use the fastest
 
 **Why not always UNION?** It requires results rendered in the response
@@ -138,10 +140,3 @@ leaves making the database itself reach outward: a DNS or HTTP callback to
 a host you control, with the data in the hostname. It is the technique for
 injection points whose results never return to you by any in-band path.
 
-## Known gap
-
-The original note embedded a rendered diagram of this tree
-(`sqli-decsion-tree.png`). Opcode does not ingest images — the files are
-not carried across and the app makes no outbound requests — so the tree is
-transcribed as the table above, which carries the same branches, classes
-and escalation ordering.
