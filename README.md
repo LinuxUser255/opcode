@@ -155,7 +155,6 @@ sibling layout needs no configuration at all:
 ~/Projects/PayloadsAllTheThings
 ~/Projects/hacktricks
 ~/Projects/HTB-Scripts
-~/Projects/interviewprep
 ~/Projects/opcode          <- you are here
 ```
 
