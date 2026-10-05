@@ -1,15 +1,156 @@
 # Opcode
 
-A minimalist, fast, searchable reference for web-application payloads,
-commands, and tool cheat sheets. Local-only, fully containerized, no
-outbound requests.
+**A searchable offline cheat-sheet library for web-application pentesting.**
 
-Opcode has exactly two surfaces: **search** and **browse**. No modules, no
-drills, no gamification, no chat — content and a search bar.
+Opcode pulls the web-app material out of PayloadsAllTheThings, HackTricks,
+and your own notes, normalizes it, and serves it as one fast local site you
+can search during an engagement — instead of keeping six browser tabs open
+or grepping through cloned repos.
 
-Content is ingested from public security references into a git-tracked
-`content/` snapshot, then seeded into SQLite at boot. The running app reads
-SQLite only.
+It runs in a single Docker container on your machine. **It never touches
+the internet**: no scanning, no telemetry, no CDN assets, no outbound
+requests of any kind. It is a reference library, not a tool that does
+anything to a target.
+
+### What's in it
+
+**439 entries**, all web-app focused:
+
+| Category | Count | What it is |
+|---|---|---|
+| **Payloads** | 129 | Vulnerability classes — SQLi, XSS, SSRF, SSTI, XXE, CSRF, deserialization, file upload, IDOR … |
+| **Commands** | 268 | Web recon and exploitation steps, web servers and stacks (IIS, Tomcat, WordPress …) |
+| **Tools** | 42 | Per-tool cheat sheets and scripts — ffuf, gobuster, nmap, ripgrep, and more |
+
+Sourced from PayloadsAllTheThings (129), HackTricks (260), HTB-Scripts
+(46), and pages written for Opcode itself (4).
+
+### What you can do with it
+
+- **Search everything at once** — substring matching over titles, bodies,
+  tags and tool names. Punctuation-safe, so `'; DROP`, `${jndi:ldap://}`
+  and `{{7*7}}` all work as literal queries. Press `/` to jump to the box.
+- **Filter by category and tool**, combined with a query. The tool list is
+  built from what's actually in the corpus, never hardcoded.
+- **Browse** by category and vulnerability class.
+- **Copy any command** with one click — every code block has a copy button
+  and GitHub-style syntax highlighting.
+- **Add your own cheat sheets** — drop a markdown file in `authored/` and
+  re-ingest. See [`authored/README.md`](authored/README.md).
+
+Every entry shows where it came from: source repository, original file
+path, license, and a link upstream.
+
+Two surfaces only — **search** and **browse**. No drills, no flashcards,
+no quizzes, no chat, no progress tracking. Opcode stores nothing you type.
+
+### Contents
+
+- [Build and run with Docker](#build-and-run-with-docker) — start here
+- [Where content comes from](#where-content-comes-from)
+- [Writing your own content](#writing-your-own-content)
+- [How content flows](#how-content-flows)
+- [Re-sync](#re-sync) — pulling upstream changes
+- [Search](#search)
+- [License](#license) — GPLv3, and the non-commercial caveat on bundled content
+- [Development](#development)
+
+---
+
+## Build and run with Docker
+
+**Requirements:** Docker with Compose v2, and `git`.
+
+### 1. Get the source repositories
+
+Opcode reads these at build time to generate its content. Clone them as
+siblings of this repo:
+
+```bash
+cd ..
+git clone https://github.com/swisskyrepo/PayloadsAllTheThings.git
+git clone https://github.com/HackTricks-wiki/hacktricks.git
+cd Opcode
+```
+
+Already have them elsewhere? Point Opcode at them instead of cloning:
+
+```bash
+export PAYLOADS_SRC=/path/to/PayloadsAllTheThings
+export HACKTRICKS_SRC=/path/to/hacktricks
+```
+
+A source that isn't on disk is skipped with a warning — Opcode builds fine
+with only some of them.
+
+### 2. Generate the content
+
+```bash
+make venv      # one-time: create .venv and install dependencies
+make ingest    # walk the sources and write content/
+```
+
+No `make`? The equivalent:
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/python ingest.py
+```
+
+This writes `content/entries/**.yaml` and refreshes `TODO.md`. It takes a
+few seconds and is safe to re-run.
+
+### 3. Build the image and start it
+
+```bash
+docker compose up --build -d
+```
+
+Then open **<http://localhost:8775>**.
+
+### Everyday commands
+
+```bash
+docker compose up --build -d     # build and start  (make up)
+docker compose down              # stop, keep data  (make down)
+docker compose logs -f           # follow logs      (make logs)
+docker compose ps                # check status
+curl localhost:8775/health       # {"entries":439,"ok":true}
+```
+
+Change the port with `PORT=9000 docker compose up -d`.
+
+### After changing content
+
+`content/` is baked into the image, so a content change needs a rebuild:
+
+```bash
+make ingest                      # if the sources or authored/ changed
+docker compose up --build -d     # (make rebuild)
+```
+
+The rebuild does **not** touch your data volume, and the app reseeds
+itself on boot — there is no separate seed step to remember.
+
+### Starting over
+
+```bash
+docker compose down -v           # also deletes the app-data volume
+docker compose up --build -d     # rebuilds and reseeds from content/
+```
+
+Nothing is lost: the database is just a cache of `content/`.
+
+### Running without Docker
+
+```bash
+make ingest
+DATA_PATH=./data make seed
+DATA_PATH=./data make run
+```
+
+---
 
 ## Scope of this build
 
@@ -26,45 +167,31 @@ To widen scope, move an area's name into the matching allowlist in
 `ingestion/webscope.py` and re-run `python ingest.py`. Taxonomy, zsh
 normalization, attribution, and re-sync all apply to whatever is in scope.
 
-## Quickstart
+## Where content comes from
 
-The source repositories are read at ingest time only. By default Opcode
-looks for them as siblings of this repo:
+Opcode reads four source trees at ingest time. By default it looks for
+them as siblings of this repo:
 
-```
-<parent>/PayloadsAllTheThings
-<parent>/hacktricks
-<parent>/HTB-Scripts
-<parent>/InterviewPrep
-```
+| Path | Contributes | Override with |
+|---|---|---|
+| `../PayloadsAllTheThings` | Payloads | `PAYLOADS_SRC` |
+| `../hacktricks` | Commands | `HACKTRICKS_SRC` |
+| `../HTB-Scripts` | Tools, Commands | `HTB_SCRIPTS_SRC` |
+| `../InterviewPrep` | *(superseded — see below)* | `INTERVIEWPREP_SRC` |
 
-Override with `PAYLOADS_SRC`, `HACKTRICKS_SRC`, `HTB_SCRIPTS_SRC`,
-`INTERVIEWPREP_SRC`, or point `HACKING_ROOT` at the directory holding
-them. A source that is not present on disk is skipped with a warning.
+Or point `HACKING_ROOT` at the directory holding them all. A source that
+is not on disk is skipped with a warning.
 
-**HTB-Scripts** is ingested whole — every file under `Cloud`, `Exploits`,
+`authored/` is the fifth source — content written for Opcode itself,
+which lives in this repo and needs no clone.
+
+**HTB-Scripts** is ingested whole: every file under `Cloud`, `Exploits`,
 `Scanning`, `Shells`, `Utils`, and `Web` is web-app material, so no scope
-filter and no `TODO.md` deferral apply to it. Markdown cheat sheets land
-in **Commands**; scripts land in **Tools**. It supersedes the Interview
-Prep notes trees, which hold re-wrapped copies of the same repository —
-ingesting both put identical bodies in the corpus twice, so those trees
-now contribute nothing and are listed in `TODO.md` instead.
-
-```bash
-make venv          # create .venv, install dev dependencies
-make ingest        # build content/ from the sources, write TODO.md
-make up            # docker compose up --build -d
-```
-
-Then open <http://localhost:8775>.
-
-Without Docker:
-
-```bash
-make ingest
-DATA_PATH=./data make seed
-DATA_PATH=./data make run
-```
+filter applies. Markdown cheat sheets land in **Commands**; scripts land
+in **Tools**. It supersedes the Interview Prep notes trees, which hold
+re-wrapped copies of the same repository — ingesting both put identical
+bodies in the corpus twice, so those trees now contribute nothing and are
+listed in `TODO.md` instead.
 
 ## Writing your own content
 
@@ -135,17 +262,9 @@ authored/ ────┘             (generated, git-tracked)      (app-data vo
 Only `app/` and `content/` ship in the image. The ingestion package and the
 upstream repos stay on the host.
 
-### Editing content
-
-`content/` is COPYed into the image, not bind-mounted, so an edit becomes
-visible after a rebuild:
-
-```bash
-make rebuild       # docker compose up --build -d
-```
-
-The rebuild does not touch the `app-data` volume. Boot reseeds, and because
-the seed is an unconditional upsert, the edit lands with no extra command.
+`content/` is COPYed into the image rather than bind-mounted, which is why
+an edit needs a rebuild — see
+[After changing content](#after-changing-content).
 
 ## Re-sync
 
