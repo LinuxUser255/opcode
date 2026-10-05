@@ -359,6 +359,24 @@ Other contracts:
   click handler only toggles a class. Do not rewrite its `textContent` —
   that would delete the SVGs.
 
+## Favicon
+
+`app/static/favicon.svg` is the source of truth for the mark — a prompt
+chevron and cursor, drawn in the stylesheet's own tokens (`--canvas-inset`,
+`--accent`, `--fg`) rather than new colours.
+
+`favicon.ico` is **generated** from the same geometry by
+`scripts/make_favicon.py`, which restates it in Pillow because no SVG
+rasterizer is a dependency. Edit the SVG, mirror the change in that
+script's `MARK`, re-run. **Pillow is deliberately in neither requirements
+file**: it is needed only to regenerate the icon, never to run or test
+Opcode.
+
+`base.html` declares the ICO first and the typed SVG second, because a
+browser takes the last link whose type it supports — reversing them loses
+the SVG everywhere. The `/favicon.ico` route exists because bookmarking
+requests that bare path without reading the HTML.
+
 ## Licensing obligations
 
 Opcode's code is **GPL-3.0-or-later**. `LICENSE` is the verbatim GPLv3 and

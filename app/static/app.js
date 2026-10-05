@@ -1,5 +1,5 @@
-/* Opcode front-end: copy buttons, filter auto-submit, search focus.
-   No framework, no build step. */
+/* Opcode front-end: copy buttons, filter auto-submit, search focus and
+   caret placement. No framework, no build step. */
 
 (function () {
   "use strict";
@@ -97,6 +97,52 @@
       select.form.submit();
     }
   });
+
+  /* ---------- a prefilled search keeps the caret at the end ---------- */
+
+  /**
+   * Put the text entry cursor after the last character.
+   *
+   * Selection APIs are defined for type="search", but a UA that refuses
+   * must not take the rest of this script down with it.
+   */
+  function caretToEnd(field) {
+    var end = field.value.length;
+    try {
+      field.setSelectionRange(end, end);
+    } catch (err) {
+      /* nothing to do: the caret stays where the browser put it */
+    }
+  }
+
+  var caretPlaced = false;
+
+  /**
+   * Correct the caret that `autofocus` leaves at offset 0.
+   *
+   * Submitting a search navigates to /?q=... and the field is re-rendered
+   * with `value` from the markup. Chromium honours `autofocus` without
+   * moving the text entry cursor, so the field focuses with the caret
+   * before the first character and typing prepends to the old query. This
+   * only runs while the field is still the browser's own autofocus
+   * target, so a caret the user placed themselves is never moved.
+   */
+  function placeSearchCaret() {
+    if (caretPlaced) {
+      return;
+    }
+    var field = document.querySelector(".search-main");
+    if (!field || !field.value || document.activeElement !== field) {
+      return;
+    }
+    caretToEnd(field);
+    caretPlaced = true;
+  }
+
+  /* A deferred script can run either side of the autofocus flush
+     depending on the browser, so try now and again on the next frame. */
+  placeSearchCaret();
+  window.requestAnimationFrame(placeSearchCaret);
 
   /* ---------- "/" focuses search ---------- */
 

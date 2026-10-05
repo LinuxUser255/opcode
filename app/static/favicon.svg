@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Opcode favicon. A terminal prompt chevron and cursor: the app is a
+     reference for commands and payloads, read in a terminal-adjacent
+     context, and the mark says so at 16px where a wordmark cannot.
+
+     Colours are the page tokens from app/static/style.css, not new values:
+     #1c2128 is --canvas-inset, #539bf5 is --accent, #adbac7 is --fg.
+
+     This file is the source of truth for the mark. favicon.ico is
+     generated from the same geometry by scripts/make_favicon.py; edit
+     here, then re-run that script. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"
+     width="32" height="32" role="img" aria-label="Opcode">
+  <rect width="32" height="32" rx="6" fill="#1c2128"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="8.5,9 15,16 8.5,23" stroke="#539bf5" stroke-width="4"/>
+    <line x1="18.5" y1="23" x2="24" y2="23" stroke="#adbac7" stroke-width="3.5"/>
+  </g>
+</svg>
