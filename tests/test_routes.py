@@ -154,3 +154,20 @@ def test_favicon_assets_ship_with_the_app(client: FlaskClient) -> None:
     for filename in ("favicon.ico", "favicon.svg"):
         assert client.get(f"/static/{filename}").status_code == 200
 
+
+def test_every_page_titles_the_tab_with_the_app_name(client: FlaskClient) -> None:
+    """The tab and bookmark label is the app name on every page.
+
+    ``base.html`` carries no ``title`` block, so a page cannot prefix its
+    own context back in — a child ``{% block title %}`` would be ignored
+    silently, which is exactly the drift this asserts against.
+    """
+    paths = [
+        "/",
+        f"/?q={quote('nmap')}",
+        "/browse",
+        "/about",
+        f"/entry/{quote(PAYLOAD_ID)}",
+    ]
+    for path in paths:
+        assert "<title>Opcode</title>" in _body(client, path), path
