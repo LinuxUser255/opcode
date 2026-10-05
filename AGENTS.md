@@ -403,6 +403,252 @@ Two things are easy to break:
 commercial use, which the GPL otherwise permits. `NOTICE` section 4 spells
 this out. Do not relicense `content/` or describe the repo as wholly GPLv3.
 
+## Python best practices — the binding checklist
+
+This section is the project's coding standard, adapted from the author's
+*Exhaustive Procedural Checklist of Python Programming Best Practices*.
+It is reproduced here, in full, because an agent working in this
+repository may have no network access and must not have to fetch
+anything to know the rules. Rules are numbered so they can be cited in
+review ("this breaks Rule 64").
+
+**Read §"Where this repo deliberately differs" before changing code to
+match a rule.** Several rules conflict with decisions Opcode has already
+made on purpose. A rule is a default, not a licence to refactor working
+code; YAGNI (Rule 3) applies to the checklist itself.
+
+### 1. General principles
+
+1. **DRY.** Extract repeated logic into functions, classes, or modules.
+2. **KISS.** Simple and readable over clever; no over-engineering.
+3. **YAGNI.** Never add unrequested features, abstractions, or options.
+4. **SOLID.** One responsibility per unit; open to extension, closed to
+   modification; prefer composition; depend on abstractions.
+5. **Zen of Python.** Explicit, simple, flat, sparse, readable; errors
+   never pass silently unless silenced on purpose; one obvious way.
+6. **Practicality beats purity** when elegance fights a real need.
+7. **Refuse ambiguity.** Do not guess: validate inputs, document
+   assumptions.
+8. **Readability counts** more than density or cleverness.
+9. Special cases are not special enough to break the rules — but be
+   practical.
+10. **Namespaces.** Use modules and packages to prevent name conflicts.
+
+### 2. Style and formatting (PEP 8)
+
+11. **PEP 8.** Line length 79–99 (72 for docstrings/comments);
+    `snake_case` functions, `CamelCase` classes; sorted imports;
+    descriptive names.
+12. **Indentation.** 4 spaces, never mixed with tabs; align continuation
+    lines or use hanging indents.
+13. **Blank lines.** Two around top-level definitions, one between
+    methods, sparingly inside bodies.
+14. **Whitespace.** Single spaces around operators; none inside
+    brackets or before commas and colons.
+15. **Binary operators.** Break *before* the operator.
+16. **Trailing commas** in multi-line collections and argument lists.
+17. **String quotes.** Consistent; double for triple-quoted strings.
+18. **No trailing whitespace** anywhere.
+19. **Format automatically.** Black, and isort with the Black profile.
+20. **Lint and check.** flake8 for style, mypy (strict) for types,
+    bandit for security.
+21. **Pre-commit hooks** enforce 19 and 20 on every commit.
+22. **UTF-8 source**, ASCII-compatible identifiers.
+
+### 3. Imports
+
+23. **Top of file**, after the docstring; grouped stdlib / third-party /
+    local, separated by blank lines.
+24. **Absolute imports** by preference.
+25. **No wildcard imports.**
+26. **Module dunders** (`__all__`, `__version__`) after the docstring,
+    before imports other than `__future__`.
+
+### 4. Naming
+
+27. **Descriptive names**; verbs for functions; never `l`, `O`, `I`.
+28. Variables, functions, methods: `lowercase_with_underscores`.
+29. Classes: `CamelCase`.
+30. Constants: `UPPERCASE_WITH_UNDERSCORES`.
+31. Exceptions: `CamelCase`, `Error` suffix when it is an error.
+32. Type variables: short `CamelCase`; `_co`/`_contra` for variance.
+33. Non-public: one leading underscore.
+34. Name mangling: two leading underscores, for subclass conflicts only.
+35. Keyword clashes: trailing underscore (`class_`).
+36. Globals named like functions; `__all__` controls exports.
+
+### 5. Documentation and comments
+
+37. **Docstrings on every public module, function, class, and method**,
+    Google-style.
+38. **One-liners**: imperative phrase, period, quotes on one line.
+39. **Multi-line**: summary, blank line, details; document Args,
+    Returns, Raises, and side effects; closing quotes on their own line.
+40. **Comments** are complete sentences; inline comments are rare and
+    separated by two spaces.
+41. **Keep comments true.** A contradictory comment is worse than none.
+42. **Shared-directory ownership.** Any directory used to exchange data
+    between processes names its single authorized writer, the metadata
+    relied on, and the invariant that depends on it, in *every* reader
+    and writer. A second writer requires explicit review.
+43. **Attribute docstrings**: a string literal right after the
+    assignment.
+44. **Scripts**: the module docstring is the usage message.
+
+### 6. Type hints and static analysis
+
+45. **Annotate everything.** Avoid `Any`; run mypy strict.
+46. **One definition per shared contract.** Any dict, schema, or record
+    passed between modules is defined in exactly one place
+    (`TypedDict`, `dataclass`, or a constants module) and imported by
+    both producer and consumer. Rules 46 and 21 are co-dependent: the
+    contract is only enforced because the mypy hook runs.
+47. **PEP 484 spacing**: `def f(arg: int) -> str:`.
+
+### 7. Pythonic idioms
+
+48. Comprehensions, generators, context managers, f-strings; the walrus
+    operator only when it clarifies.
+49. `startswith`/`endswith` over slicing; `isinstance` over `type()`;
+    `if seq` over `len(seq)`.
+50. `if flag`, never `== True`.
+51. **Consistent returns** — all paths return a value, or all return
+    `None` explicitly.
+52. **Prefer `def` to `lambda`** for anything named (better tracebacks).
+53. `is`/`is not` for singletons; implement the full set of rich
+    comparisons if you implement any.
+
+### 8. Errors and exceptions
+
+54. **Catch specific exceptions.** No bare `except:`; log tracebacks.
+55. **No plausible-looking fallback for missing data.** Never let
+    `dict.get(key, default)` substitute a value that is indistinguishable
+    from a real one. Treat a missing key as a data error: index directly
+    and let `KeyError` raise, or log a high-visibility warning
+    **before** the substitution, never after.
+56. **Custom exceptions** for domain errors.
+57. **Raise explicitly**, `raise X from Y` for chaining.
+58. **Derive from `Exception`**, not `BaseException`.
+59. **Minimal `try` blocks** — wrap only what can fail.
+60. **`with` for every resource.**
+
+### 9. Testing and refactoring
+
+61. **Test first.** Every bug fix gets a test; every refactor keeps the
+    tests passing.
+62. **Integration-test every handoff.** Where module A writes data that
+    module B reads, one test runs both in sequence and asserts the
+    end-to-end result. Unit tests alone do not catch interface drift.
+63. **Unit-test functions and classes**, aiming for high coverage.
+64. **Refactor triggers**: more than two duplicates, a function over 30
+    lines, nesting deeper than 3.
+65. **pytest** (or unittest), with edge cases asserted.
+
+### 10. Structure and dependencies
+
+66. **Modular layout** with config and tests separated.
+67. **Virtual environment**, dependencies pinned in a requirements file.
+68. **Scan dependencies** for known vulnerabilities.
+69. **Config via environment or files** — never hardcode secrets.
+
+### 11. Performance and algorithmic efficiency
+
+70. **Profile before optimizing.** `cProfile`/`timeit` must confirm a
+    bottleneck first.
+71. **Log long operations**; track memory and CPU when it matters.
+72. **`''.join()`**, never `+=` in a loop.
+73. **Pick the right collection**: `list` for ordered sequences,
+    `set`/`dict` for membership and lookup (`O(1)`), `deque` for
+    both-ends work, `heapq` for repeated min/max, `bisect` for sorted
+    insertion.
+74. **Know the complexity** before choosing a structure or algorithm;
+    prefer `O(1)`/`O(log n)` to `O(n²)`.
+75. **Never order records by filesystem timestamps.** Embed a creation
+    timestamp in the data at generation time and sort on that field.
+    `mtime` survives neither copies nor overwrites.
+76. **Sets and dicts for membership**, never a list scan inside a loop.
+77. **Collapse nested loops** over large collections with a pre-built
+    index.
+78. **Sort once, query many** — then `bisect`, not repeated scans.
+79. **Generators for large data**, to keep memory flat.
+80. **Cache repeated work** (`functools.lru_cache` or an explicit dict);
+    never recompute inside a loop what can be computed before it.
+81. **Annotate non-obvious complexity** in a comment.
+82. **Treat unbounded data with suspicion** — history grows forever;
+    pre-index before iterating.
+
+### 12. Security and maintenance
+
+83. **No `eval`/`exec`.** Validate inputs; use `secrets` for anything
+    cryptographic.
+84. **Design for inheritance**: non-public attributes by default,
+    properties for access.
+85. **Public vs internal**: `__all__` for the API, underscore prefix for
+    the rest.
+
+### Tooling: prefer `rg` over `grep`
+
+**Check for ripgrep first, and use it when it is there.** `command -v rg`
+decides: if ripgrep is installed, search with `rg`; otherwise fall back
+to `grep`. Ripgrep is faster on a tree this size, honours `.gitignore`
+(so `.venv/`, `.mypy_cache/`, `__pycache__/` and `.pytest_cache/` stay
+out of every result), and takes type filters such as `-t py`.
+
+**`content/` is git-tracked, so `rg` searches it by default** — 440
+generated YAML files, 7.1 MB. A search for a code symbol drowns in corpus
+text: `rg -c canonical .` matches **458** files, 440 of them entries,
+against **8** real ones. Filter when you are looking at code:
+
+```bash
+rg -t py canonical .            # 8 files
+rg -g '!content/' canonical .   # or exclude the snapshot explicitly
+```
+
+**Always pass an explicit path.** With no path *and* a non-terminal
+stdin — which is how an agent's shell usually runs — ripgrep reads stdin
+instead of walking the tree, and the command hangs. `rg pattern .`, not
+`rg pattern`.
+
+Reach for `grep` deliberately where it is the better tool, for example:
+
+- POSIX portability matters, such as inside `scripts/setup.sh`, which
+  must run on a machine that has only `grep`.
+- You need files ripgrep skips because they *are* ignored — `rg -uu` (or
+  `--no-ignore`) is the explicit way to ask, and plain `grep -r` is
+  sometimes simpler.
+- A pipeline already depends on a `grep` flag with no ripgrep
+  equivalent.
+
+The same preference holds for an agent's own searching: prefer the
+purpose-built tools your harness provides over shelling out, and prefer
+`rg` to `grep` when you do shell out.
+
+### Where this repo deliberately differs
+
+These are settled decisions. Do **not** "fix" them to match the
+checklist; if you think one is wrong, raise it rather than changing it.
+
+| Rule | Checklist says | Opcode does | Why |
+|---|---|---|---|
+| 11 | 79–99 chars | **88** | Black's default, enforced by flake8 config. One number, no debate. |
+| 66 | `src/package` layout | `app/` + `ingestion/` at the root | Two packages with a one-way dependency, and the split *is* the architecture. See the module responsibility map. |
+| 67 | pin via `pip freeze` | hand-maintained `requirements.txt` / `requirements-dev.txt` | Runtime and dev dependencies are separate on purpose, and the runtime set is deliberately small. Pillow is in neither — see **Favicon**. |
+| 68 | `safety` | **pip-audit** and **bandit** | Already wired into pre-commit. |
+| 42 | ownership comments on shared directories | not used | No directory here is an inter-process exchange. `content/` has exactly one writer (`ingestion`) and one reader (`app.seed`), and that contract is stated in **Architecture / data flow** instead. |
+| 55 | warn-then-fallback is the minimum | **no fallback at all** | Opcode has no financial pipeline to stay compatible with, so it raises instead: a bad seed raises `SeedError`, malformed authored frontmatter raises `IngestError`, a re-sync conflict is flagged rather than resolved. Stricter than the rule, which is the intent of "no silent fallbacks". |
+| 75 | never sort on `mtime` | honoured, and tested | `tests/test_pipeline.py` asserts mtimes are unchanged by a no-op sync, but ordering comes from `upstream_hash` and stable ids, never from the filesystem. |
+
+Two rules deserve extra emphasis here because this codebase is built
+around them:
+
+- **Rule 46 (one shared contract)** is why `app/contract.py` exists.
+  Both the writer (`ingestion`) and the reader (`app.seed`) import the
+  same `Entry`. Do not add a field to one side only.
+- **Rule 62 (integration-test every handoff)** is why there are two
+  pipeline tests rather than only unit tests:
+  `tests/test_pipeline.py` for sources → `content/`, and
+  `tests/test_seed_and_search.py` for `content/` → SQLite → search.
+
 ## Branching workflow — not optional
 
 **Never commit to `main`.** New features and changes are developed on
@@ -429,21 +675,31 @@ git merge --no-ff dev     # only after the suite passes
 The remote is `origin` (`gitlab.com:LinuxUser255/opcode.git`). Push `dev`
 for work in progress and `main` after a merge.
 
-## Code standards
+## Code standards — how the checklist lands here
 
-- Pre-commit: Black, isort, flake8, mypy (`disallow_untyped_defs`),
-  pip-audit, bandit. `content/` is excluded everywhere — it is data.
-- No `eval`/`exec`. No wildcard imports.
-- No silent fallbacks. Applied concretely: re-sync flags conflicts rather
-  than picking a winner; a bad seed raises; a non-UTF-8 source file is
-  skipped **and reported** in the run summary, not swallowed; an unmapped
-  HackTricks chapter is logged.
-- Functions stay small (~30 lines, ≤3 nesting levels).
-- Google-style docstrings with Args/Returns/Raises.
-- Integration tests cover both pipelines: `tests/test_pipeline.py` for
-  sources → `content/`, `tests/test_seed_and_search.py` for `content/` →
-  SQLite → search, `tests/test_routes.py` end-to-end.
-- Tests build **synthetic source trees** (`tests/conftest.py`) and never
+The general rules live in **Python best practices** above; this section is
+only what is specific to Opcode. Where a bullet restates a rule, the rule
+number is given so there is one source of truth, not two.
+
+- **Pre-commit** (Rules 19–21): Black, isort, flake8, mypy
+  (`disallow_untyped_defs`), pip-audit, bandit. `content/` is excluded
+  everywhere — it is data, not source.
+- **No `eval`/`exec`, no wildcard imports** (Rules 25, 83).
+- **No silent fallbacks** (Rules 5, 54–55), applied concretely: a
+  re-sync conflict is flagged rather than resolved; a bad seed raises
+  `SeedError`; a non-UTF-8 source file is skipped **and reported** in the
+  run summary, not swallowed; an unmapped HackTricks chapter is logged.
+  Malformed authored frontmatter raises `IngestError` instead of being
+  guessed past.
+- **Functions stay small** (Rule 64): ~30 lines, ≤3 nesting levels.
+- **Google-style docstrings with Args/Returns/Raises** (Rules 37–39).
+- **Both pipelines are integration-tested** (Rule 62), because each is a
+  handoff between modules: `tests/test_pipeline.py` for sources →
+  `content/`, `tests/test_seed_and_search.py` for `content/` → SQLite →
+  search, `tests/test_routes.py` end-to-end.
+- **Tests build synthetic source trees** (`tests/conftest.py`) and never
   read the real clones, so results do not depend on what is checked out.
   `conftest` redirects env paths at module scope before importing `app`,
   which is why it carries `# noqa: E402`.
+- **One shared contract** (Rule 46): `app/contract.py` defines `Entry`
+  for both the writer and the reader. See **Architecture**.
