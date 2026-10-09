@@ -1,5 +1,7 @@
 # Opcode
 
+[![Latest Release](https://img.shields.io/gitlab/v/release/LinuxUser255%2Fopcode?sort=semver&label=release&color=blue)](https://gitlab.com/LinuxUser255/opcode/-/releases)
+
 ---
 
 
