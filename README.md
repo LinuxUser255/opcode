@@ -5,11 +5,17 @@
 ---
 
 
-## Combines [PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings), [HackTricks](https://github.com/HackTricks-wiki/hacktricks), [HTB-Scripts](https://github.com/LinuxUser255/HTB-Scripts), and [Web-Security-Academy-Series](https://github.com/LinuxUser255/Web-Security-Academy-Series) - All in one 
+### combines:
+
+- [PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings)
+- [HackTricks](https://github.com/HackTricks-wiki/hacktricks)
+- [HTB-Scripts](https://github.com/LinuxUser255/HTB-Scripts)
+- [Web-Security-Academy-Series](https://github.com/LinuxUser255/Web-Security-Academy-Series)
 
 ### Runs locally on your machine, in Docker
 
-### Some Features
+### Features
+
 **- A searchable offline resource library for web-app pentesting.**
 
 **- Find payloads, code, tips n tricks fast**
@@ -21,7 +27,7 @@
 ---
 
 Opcode pulls the web-app material out of PayloadsAllTheThings, HackTricks,
-and your own notes, normalizes it, and serves it as one fast local site you
+HTB-Scripts, and Web-Security-Academy plus your own notes, normalizes it, and serves it as one fast local site you
 can search during an engagement — instead of keeping six browser tabs open
 or grepping through cloned repos.
 
