@@ -1,0 +1,25 @@
+id: wsa/business-logic-vulnerabilities/lab-05/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Business Logic Vulnerabilities
+tags:
+- wsa
+- business-logic-vulnerabilities
+source_repo: Web-Security-Academy-Series
+source_path: business-logic-vulnerabilities/lab-05/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/business-logic-vulnerabilities/lab-05/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: 7a4ec02aa4ddecddd8d2495a803f250cd059970070d8d1f3588caa05a6912814
+ingest_hash: dee0f40c53b5a255082e92d99d5c2fde397175f6084dd25e8f1b64e68f91c9e7
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #5 - Low-level logic flaw
+
+  Target Goal - Exploit logic flaw to buy the Lightweight l33t leather jacket.
+
+  Creds - wiener:peter
+
+  Analysis:

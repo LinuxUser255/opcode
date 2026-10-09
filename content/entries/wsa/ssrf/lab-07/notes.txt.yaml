@@ -1,0 +1,18 @@
+id: wsa/ssrf/lab-07/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Ssrf
+tags:
+- wsa
+- ssrf
+source_repo: Web-Security-Academy-Series
+source_path: ssrf/lab-07/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/ssrf/lab-07/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: 9735e180ca0caf86daf4ee87fc5eea82fbb3dea79c6077597f4e92480edf634d
+ingest_hash: 9735e180ca0caf86daf4ee87fc5eea82fbb3dea79c6077597f4e92480edf634d
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: "Lab #7 - Blind SSRF with Shellshock exploitation\n\nVulnerable parameter - Referer header\n\nGoal - use this functionality to perform a blind SSRF attack against an internal server in the 192.168.0.X range on port 8080. In the blind attack, use a Shellshock payload against the internal server to exfiltrate the name of the OS user. \n\nAnalysis:\neew1khb8ubn388j60vcjqlc36uck09.burpcollaborator.net"

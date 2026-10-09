@@ -1,0 +1,18 @@
+id: wsa/ssrf/lab-06/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Ssrf
+tags:
+- wsa
+- ssrf
+source_repo: Web-Security-Academy-Series
+source_path: ssrf/lab-06/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/ssrf/lab-06/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: ae8fd973327d34a273027f57bf274237be5c50748a08d92567434d2059551d1c
+ingest_hash: ae8fd973327d34a273027f57bf274237be5c50748a08d92567434d2059551d1c
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: "Lab #6 - Blind SSRF with out-of-band detection\n\nVulnerable parameter - Referer header when a product page is loaded\n\nGoal - use this functionality to cause an HTTP request to the public Burp Collaborator server. \n\n4difycaumkuwmm1y2f6vxj15uw0mob.burpcollaborator.net"

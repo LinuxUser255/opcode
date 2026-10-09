@@ -1,0 +1,19 @@
+id: wsa/scripts/urlencode.go
+title: urlencode.go
+category: Payloads
+tool: null
+vuln_class: Scripts
+tags:
+- wsa
+- scripts
+- go
+source_repo: Web-Security-Academy-Series
+source_path: scripts/urlencode.go
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/scripts/urlencode.go
+source_license: GPL-3.0-or-later
+upstream_hash: 1e2b39a53df82865938174a4bb165b9cc7e08b84c8c0cf989daea3a1cefc57a6
+ingest_hash: db504d41763ef870aa85fa4c99194a2b0f216b80c7129cf59f3e42a706f41b66
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: "# urlencode.go\n\n```go\npackage main\n\nimport (\n    \"fmt\"\n    \"net/url\"\n    \"os\"\n    \"bufio\"\n)\n\nfunc main() {\n    reader := bufio.NewReader(os.Stdin)\n    fmt.Print(\"Enter the string you want to URL encode: \")\n    inputString, _ := reader.ReadString('\\n')\n    \n    encodedString := urlencode(inputString)\n    fmt.Println(encodedString)\n}\n\nfunc urlencode(str string) string {\n    encoded := \"\"\n    for _, char := range str {\n        switch {\n        case (char >= 'a' && char <= 'z') || (char >= 'A' && char <= 'Z') || (char >= '0' && char <= '9') || char == '.' || char == '~' || char == '-' || char == '_':\n            encoded += string(char)\n        default:\n            encoded += fmt.Sprintf(\"%%%02X\", char)\n        }\n    }\n    return encoded\n}\n```"

@@ -33,6 +33,7 @@ PUBLIC_SOURCES=(
 # not an error, Opcode builds fine without them.
 PRIVATE_SOURCES=(
   "HTB_SCRIPTS_SRC|HTB-Scripts|https://github.com/LinuxUser255/HTB-Scripts.git"
+  "WSA_SRC|Web-Security-Academy-Series|https://github.com/LinuxUser255/Web-Security-Academy-Series.git"
 )
 
 PORT=${PORT:-8775}
@@ -70,7 +71,7 @@ Options:
 Environment:
   HACKING_ROOT   Where source repositories live. Default: this repo's
                  parent directory.
-  PAYLOADS_SRC, HACKTRICKS_SRC, HTB_SCRIPTS_SRC
+  PAYLOADS_SRC, HACKTRICKS_SRC, HTB_SCRIPTS_SRC, WSA_SRC
                  Point at an individual repository that lives elsewhere.
                  A source set this way is never cloned.
   PORT           Host port to publish. Default: 8775.

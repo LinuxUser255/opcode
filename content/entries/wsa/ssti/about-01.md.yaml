@@ -1,0 +1,21 @@
+id: wsa/ssti/about-01.md
+title: Server Side Template Injection
+category: Payloads
+tool: null
+vuln_class: Ssti
+tags:
+- wsa
+- ssti
+source_repo: Web-Security-Academy-Series
+source_path: ssti/about-01.md
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/ssti/about-01.md
+source_license: GPL-3.0-or-later
+upstream_hash: 20c73a9291c04d9730616b0ea6e85ca1be71fcdcf4d89ff0cb56adc753a10889
+ingest_hash: ed515bdf96e51eaf7008ea88e1bccda38e37be9e602e29368ead2d8905bf6cb4
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  # Server Side Template Injection
+
+  Template injection allows an attacker to include template code into an existing (or not) template. A template engine makes designing HTML pages easier by using static template files which at runtime replaces variables/placeholders with actual values in the HTML pages

@@ -1,0 +1,25 @@
+id: wsa/xss/lab-08/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Xss
+tags:
+- wsa
+- xss
+source_repo: Web-Security-Academy-Series
+source_path: xss/lab-08/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/xss/lab-08/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: 5b2279a79b25f4a9e4b7b0f4f7ebb5b601503adb325d2ad0d2fe3bddf5809d29
+ingest_hash: 5b2279a79b25f4a9e4b7b0f4f7ebb5b601503adb325d2ad0d2fe3bddf5809d29
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #8 - Stored XSS into anchor href attribute with double quotes HTML-encoded
+
+  Target Goal - Exploit stored XSS vulnerability to call the alert function
+
+  Analysis:
+
+  href="javascript:alert(1)">

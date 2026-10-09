@@ -1,0 +1,25 @@
+id: wsa/business-logic-vulnerabilities/lab-11/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Business Logic Vulnerabilities
+tags:
+- wsa
+- business-logic-vulnerabilities
+source_repo: Web-Security-Academy-Series
+source_path: business-logic-vulnerabilities/lab-11/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/business-logic-vulnerabilities/lab-11/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: 69ab73f2aef92f2adf4927d372be70a04d4049621cf70d24fe3c933b0fe8e41e
+ingest_hash: 69ab73f2aef92f2adf4927d372be70a04d4049621cf70d24fe3c933b0fe8e41e
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #11 - Authentication bypass via encryption oracle
+
+  Target Goal - Exploit logic flaw to access the admin panel and delete Carlos.
+
+  Creds - wiener:peter
+
+  Analysis:

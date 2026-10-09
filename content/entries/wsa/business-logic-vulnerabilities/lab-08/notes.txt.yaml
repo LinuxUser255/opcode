@@ -1,0 +1,25 @@
+id: wsa/business-logic-vulnerabilities/lab-08/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Business Logic Vulnerabilities
+tags:
+- wsa
+- business-logic-vulnerabilities
+source_repo: Web-Security-Academy-Series
+source_path: business-logic-vulnerabilities/lab-08/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/business-logic-vulnerabilities/lab-08/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: d4f826dde2e238f0a29cf62106a713f71ec2bd8d701578ce0c09a98ce66672ad
+ingest_hash: 8e190104f4a15f840d0d95a521d469ef18034e3b0daf022ae345f672f5f81a16
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #8 - Insufficient workflow validation
+
+  Target Goal - Exploit logic flaw to purchase the "Lightweight l33t leather jacket".
+
+  Creds - wiener:peter
+
+  Analysis:

@@ -1,0 +1,31 @@
+id: wsa/cors/lab-03/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Cors
+tags:
+- wsa
+- cors
+source_repo: Web-Security-Academy-Series
+source_path: cors/lab-03/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/cors/lab-03/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: afed672afa4282f122b2fe595c475f6319dea70b029ca586e26bfa24a9742f25
+ingest_hash: afed672afa4282f122b2fe595c475f6319dea70b029ca586e26bfa24a9742f25
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #3 - CORS vulnerability with trusted insecure protocols
+
+  Target Goal - exploit the CORS misconfiguration to retrieve the administrator's API key
+
+  Creds - wiener:peter
+
+  Analysis:
+
+  Testing for CORS misconfigurations:
+  1. Change the origin header to an arbitrary value
+  2. Change the origin header to the null value
+  3. Change the origin header to one that begins with the origin of the site.
+  4. Change the origin header to one that ends with the origin of the site.

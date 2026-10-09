@@ -1,0 +1,23 @@
+id: wsa/business-logic-vulnerabilities/lab-03/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Business Logic Vulnerabilities
+tags:
+- wsa
+- business-logic-vulnerabilities
+source_repo: Web-Security-Academy-Series
+source_path: business-logic-vulnerabilities/lab-03/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/business-logic-vulnerabilities/lab-03/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: 6ddf865eba624dbdaf20ff201bf58fb00f8d7d7364f4d1283fd4326ffeca36be
+ingest_hash: 01336d8735f7ad990fd0994aa5189040e7f756b8583c3fa5f59bddeb570f1040
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #3 - Inconsistent security controls
+
+  Target Goal - Exploit logic flaw to access the admin panel and delete Carlos
+
+  Analysis:

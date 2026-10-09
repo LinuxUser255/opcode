@@ -1,0 +1,50 @@
+id: wsa/scripts/urlencode.sh
+title: urlencode.sh
+category: Payloads
+tool: null
+vuln_class: Scripts
+tags:
+- wsa
+- scripts
+- bash
+source_repo: Web-Security-Academy-Series
+source_path: scripts/urlencode.sh
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/scripts/urlencode.sh
+source_license: GPL-3.0-or-later
+upstream_hash: c72944384d4b610b85dabd244bbfcf844427d5c45f1f3d462c755dae5daefb8f
+ingest_hash: 2aed4e49a989c15877dfab6dfdeb65e2eb7dd9742ce418dbde54c926753755a3
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  # urlencode.sh
+
+  ```bash
+  #!/usr/bin/env bash
+
+  # URL-encode a user-supplied string of text
+  # Usage: ./urlencode_script.sh
+  # Enter the string you want to URL encode: https://github.com/
+  # https%3A%2F%2Fgithub.com%2F
+  urlencode() {
+      local LC_ALL=C
+      local str="$1"
+      local encoded=""
+      for (( i = 0; i < ${#str}; i++ )); do
+          local char="${str:i:1}"
+          case "$char" in
+              [a-zA-Z0-9.~_-])
+                  encoded+="$char"
+              ;;
+
+              *)
+                  encoded+="$(printf '%%%02X' "'$char")"
+              ;;
+          esac
+      done
+      echo "$encoded"
+  }
+
+  read -p "Enter the string you want to URL encode: " input_string
+  urlencode "$input_string"
+  ```

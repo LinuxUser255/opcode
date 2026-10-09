@@ -1,0 +1,25 @@
+id: wsa/xss/lab-22/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Xss
+tags:
+- wsa
+- xss
+source_repo: Web-Security-Academy-Series
+source_path: xss/lab-22/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/xss/lab-22/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: 6180f35ebcdb5aed5c6591c3f8ccc25b3cd71cc546ca9a8b0c16019912181d39
+ingest_hash: 6180f35ebcdb5aed5c6591c3f8ccc25b3cd71cc546ca9a8b0c16019912181d39
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #22 - Reflected XSS into a JavaScript string with angle brackets and double quotes HTML-encoded and single quotes escaped
+
+  Target Goal - Perform an XSS attack that calls the alert function.
+
+  Analysis:
+
+  test\'; alert(1);//

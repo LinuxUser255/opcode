@@ -1,0 +1,25 @@
+id: wsa/broken-authentication/lab-05/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Broken Authentication
+tags:
+- wsa
+- broken-authentication
+source_repo: Web-Security-Academy-Series
+source_path: broken-authentication/lab-05/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/broken-authentication/lab-05/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: 4194aa5a6df0c5a3134906dfe82201bfbb4b89999eb6eefaf1f60b413e073061
+ingest_hash: 4194aa5a6df0c5a3134906dfe82201bfbb4b89999eb6eefaf1f60b413e073061
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #5 - Username enumeration via response timing
+
+  Target Goal - Enumerate a valid username and then brute-force the user's password.
+
+  Your credentials: wiener:peter
+
+  Analysis:

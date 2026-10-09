@@ -1,0 +1,36 @@
+id: wsa/broken-authentication/lab-06/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Broken Authentication
+tags:
+- wsa
+- broken-authentication
+source_repo: Web-Security-Academy-Series
+source_path: broken-authentication/lab-06/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/broken-authentication/lab-06/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: 0367cb98827b869726fe30bfaed368ce15742090eaeca554cc71b12a2ccaa273
+ingest_hash: aa816b763d1fff9b160cb27db8705a536fa8b318d064c6710d2fd21fb0db2f74
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #6 - Broken brute-force protection, IP block
+
+  Target Goal - Brute force the victim's password
+
+  Your credentials: wiener:peter
+  Victim's username: carlos
+
+  carlos
+  carlos
+  wiener
+  carlos
+  carlos
+
+  123456
+  password
+  peter
+  12345678
+  qwerty

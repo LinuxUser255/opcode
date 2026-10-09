@@ -4,8 +4,9 @@
 
     python ingest.py
 
-Reads the clones named by ``PAYLOADS_SRC``, ``HACKTRICKS_SRC``, and
-``HTB_SCRIPTS_SRC`` (see :mod:`app.config`) and writes one YAML entry
+Reads the clones named by ``PAYLOADS_SRC``, ``HACKTRICKS_SRC``,
+``HTB_SCRIPTS_SRC``, and ``WSA_SRC`` (see :mod:`app.config`) and writes
+one YAML entry
 per page under ``content/entries/``. Safe to re-run; identical to
 ``resync.py`` in mechanism, and kept as a separate name because the first
 build and a later refresh are different intents.

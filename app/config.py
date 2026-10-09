@@ -58,3 +58,4 @@ def _source_path(env_key: str, default_name: str) -> Path:
 PAYLOADS_SRC = _source_path("PAYLOADS_SRC", "PayloadsAllTheThings")
 HACKTRICKS_SRC = _source_path("HACKTRICKS_SRC", "hacktricks")
 HTB_SCRIPTS_SRC = _source_path("HTB_SCRIPTS_SRC", "HTB-Scripts")
+WSA_SRC = _source_path("WSA_SRC", "Web-Security-Academy-Series")

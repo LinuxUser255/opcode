@@ -1,0 +1,25 @@
+id: wsa/websockets-vulnerabilities/lab-02/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Websockets Vulnerabilities
+tags:
+- wsa
+- websockets-vulnerabilities
+source_repo: Web-Security-Academy-Series
+source_path: websockets-vulnerabilities/lab-02/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/websockets-vulnerabilities/lab-02/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: 81fb5fca179426c915cd872c581c6644026a141833e652ba1507a32984ad26d5
+ingest_hash: 480b190e3c8c19540c924199155265fa85f3c615a5f619fcd017a0e98a2e25e8
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #2 – Manipulating the WebSocket handshake to exploit vulnerabilities
+
+  Target Goal - Bypass the XSS filter and exploit the XSS vulnerability to trigger the alert() popup
+
+  Analysis:
+
+  X-Forwarded-For: 1.1.1.1

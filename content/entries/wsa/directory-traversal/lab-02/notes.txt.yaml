@@ -1,0 +1,23 @@
+id: wsa/directory-traversal/lab-02/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Directory Traversal
+tags:
+- wsa
+- directory-traversal
+source_repo: Web-Security-Academy-Series
+source_path: directory-traversal/lab-02/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/directory-traversal/lab-02/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: 09a432079a62b875d27e73f7928b9a1eca166afad52b86153f3d50ace8237bc0
+ingest_hash: c039719c7b39564e11a5da08f288d67d3fcdc39fc91c49a3a246b800e89c380c
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #2 - File path traversal, traversal sequences blocked with absolute path bypass
+
+  Target Goal - Retrieve the contents of the /etc/passwd file.
+
+  Analysis:

@@ -1,0 +1,23 @@
+id: wsa/broken-authentication/lab-14/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Broken Authentication
+tags:
+- wsa
+- broken-authentication
+source_repo: Web-Security-Academy-Series
+source_path: broken-authentication/lab-14/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/broken-authentication/lab-14/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: 9d896eb87ee4b91b953e9904792b9ca3052476116f20dab94ff1497ab90e93d2
+ingest_hash: 38dfe555362345c10221c47850cd7bea00aa71f60fc26c57423e6f794c6da335
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #14 - 2FA bypass using a brute-force attack
+
+  Target Goal - Brute-force the 2FA code and access Carlos's account page.
+
+  Victim's credentials: carlos:montoya

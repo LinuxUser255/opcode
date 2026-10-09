@@ -28,6 +28,7 @@ os.environ["CONTENT_PATH"] = str(_TMP / "content")
 os.environ["PAYLOADS_SRC"] = str(_TMP / "src-payloads")
 os.environ["HACKTRICKS_SRC"] = str(_TMP / "src-hacktricks")
 os.environ["HTB_SCRIPTS_SRC"] = str(_TMP / "src-htb")
+os.environ["WSA_SRC"] = str(_TMP / "src-wsa")
 os.environ["AUTHORED_PATH"] = str(_TMP / "authored")
 
 import pytest  # noqa: E402
@@ -127,6 +128,10 @@ ffuf -u http://x/FUZZ \\
 
 AUTHORED_NO_FRONTMATTER = "# Plain Authored Page\n\nNo frontmatter here.\n"
 
+WSA_NOTES = "# SQLi lab 01\n\nUNION-based data extraction.\n"
+WSA_SOLVER = "#!/usr/bin/env python3\nimport requests\nprint('solve')\n"
+WSA_POC_HTML = "<html><body><form action='/x'></form></body></html>\n"
+
 
 def _write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -171,6 +176,16 @@ def build_sources() -> None:
     # Outside the six admitted directories: never reaches the corpus.
     _write(htb / "Windows" / "smb.sh", HTB_SHELL_SCRIPT)
     _write(htb / "README.md", "# repo readme\n")
+
+    wsa = sources.WSA.content_root
+    _write(wsa / "sql-injection" / "lab-01" / "notes.txt", WSA_NOTES)
+    _write(wsa / "sql-injection" / "lab-01" / "sqli_lab_01.py", WSA_SOLVER)
+    _write(wsa / "csrf" / "lab-01" / "csrf-lab01.html", WSA_POC_HTML)
+    # Binary slide deck in a per-topic theory directory: the suffix
+    # allowlist drops it without the directory having to be named.
+    _write(wsa / "sql-injection" / "theory" / "slides.pdf", "%PDF-1.4 binary\n")
+    # Root-level repo guidance: skipped like every source's README.
+    _write(wsa / "README.md", "# repo readme\n")
 
 
 @pytest.fixture(scope="session", autouse=True)

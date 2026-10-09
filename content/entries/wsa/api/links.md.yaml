@@ -1,0 +1,40 @@
+id: wsa/api/links.md
+title: Links to API resources
+category: Payloads
+tool: null
+vuln_class: Api
+tags:
+- wsa
+- api
+source_repo: Web-Security-Academy-Series
+source_path: api/links.md
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/api/links.md
+source_license: GPL-3.0-or-later
+upstream_hash: 9d57a788659a1bada95d0937082f64a740b47b3c320431bba12aed9161d1b1c9
+ingest_hash: d5bf3d5845cafd8d4dc7a3abdbd424d363ed1a79746d7a4c841222eaad4e633c
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  # Links to API resources
+
+  ## Articles & tutorials
+  - [API Testing - PortSwigger](https://portswigger.net/web-security/api-testing)
+  - [Enhanced API Scanning - PortSwigger](https://portswigger.net/blog/unlock-enhanced-api-scanning-with-burp-suite)
+  - <https://danaepp.com/how-to-detect-the-programming-language-of-an-api>
+  - <https://danaepp.com/the-bug-bounty-dilemma-when-to-give-up-on-an-api-target>
+  - <https://danaepp.com/beginners-guide-to-api-hacking>
+  - <https://attacker-codeninja.github.io/2021-08-28-Hacking-APIs-notes-from-bug-bounty-bootcamp/>
+  - <https://book.hacktricks.xyz/network-services-pentesting/pentesting-web/web-api-pentesting>
+  - <https://pentestbook.six2dez.com/enumeration/webservices/apis>
+  - <https://github.com/cyprosecurity/API-SecurityEmpire>
+  - <https://apimike.com/api-penetration-testing-checklist>
+  - <https://hackanythingfor.blogspot.com/2020/07/api-testing-checklist.html>
+  - <https://github.com/shieldfy/API-Security-Checklist>
+  - <https://danaepp.com/tracing-api-exploitability-through-code-review-and-taint-analysis>
+  - <http://crapi.apisec.ai/login>
+  - <https://github.com/OWASP/crAPI>
+  -
+  ## Videos
+  - [Video: Getting API Security Right -  Philippe De Ryck - NDC London 2023](https://youtu.be/7UBm8QFTaq0?si=WQXUPkNzQZYr7O1z)
+  - [Video series: Everything API Hacking - InsiderPhd](https://youtube.com/playlist?list=PLbyncTkpno5HqX1h2MnV6Qt4wvTb8Mpol&si=t1Jq2jU7zMQe1XOb)

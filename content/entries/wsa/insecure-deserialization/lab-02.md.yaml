@@ -1,0 +1,18 @@
+id: wsa/insecure-deserialization/lab-02.md
+title: Modifying serialized data types
+category: Payloads
+tool: null
+vuln_class: Insecure Deserialization
+tags:
+- wsa
+- insecure-deserialization
+source_repo: Web-Security-Academy-Series
+source_path: insecure-deserialization/lab-02.md
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/insecure-deserialization/lab-02.md
+source_license: GPL-3.0-or-later
+upstream_hash: 76cb8d18e72dbecc6d1cd26d545134a7a9385b5bc3332a5e48d1bb55b10097cd
+ingest_hash: d554a157f4aa7bcf4d7aebd6b96fc03437442ef67b3ba407db8df3ac28a81511
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: "# Modifying serialized data types\n\nserialization-based session mechanism and is vulnerable to authentication bypass\n\nSolving this lab is similar to the previous, except you are deleting the value of the access token\n- Highlight the session cookie in repeater, then go into the Inspector tab:\n1. Change username to administrator\n2. Change the `s:12` to `s:13` (13 chars in \"administrator\")\n3. Modify the access token to be an int of 0 `i:0`\n4. Send a request to `GET /admin` with the modified session cookie\n5. Then delete Carlos \n\n```php\n// unmodded session cookie\nO:4:\"User\":2:{s:8:\"username\";s:6:\"wiener\";s:12:\"access_token\";s:32:\"zq8h8ul1frtorajmvs1gi80nv2lelurw\";}\n```\n\n```php\n// modded session cookie\nO:4:\"User\":2:{s:8:\"username\";s:13:\"administrator\";s:12:\"access_token\";i:0;}\n```\n<br>\n\n**Serialized object break down / Explained**\n```php\nO:4:\"User\":2:{s:8:\"username\";s:6:\"wiener\";s:12:\"access_token\";s:32:\"p8j8hak0sfkox020c6iiqlym6l9ye2n0\";}\n```\n\n- `O:4:\"User\":2:{}`: This part indicates that the object is of type \"User\" and has 2 properties.\n- `s:8:\"username\";s:6:\"wiener\";`: This represents the username property with a value of \"wiener\". The `s:8` indicates that the string has a length of 8 characters.\n- `s:12:\"access_token\";s:32:\"p8j8hak0sfkox020c6iiqlym6l9ye2n0\";`: This represents the access_token property with a value of \"p8j8hak0sfkox020c6iiqlym6l9ye2n0\". The `s:12` indicates that the string has a length of 12 characters.\n\nSo, in plain language, this serialized PHP object represents a user with the username \"wiener\" and an access token \"p8j8hak0sfkox020c6iiqlym6l9ye2n0\"."

@@ -1,0 +1,19 @@
+id: wsa/scripts/urlencode.rs
+title: urlencode.rs
+category: Payloads
+tool: null
+vuln_class: Scripts
+tags:
+- wsa
+- scripts
+- rust
+source_repo: Web-Security-Academy-Series
+source_path: scripts/urlencode.rs
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/scripts/urlencode.rs
+source_license: GPL-3.0-or-later
+upstream_hash: 2bec8eae2b88769a5861b1c2e618d063b483a75b6c27cc7d1027c7b8ed7bb2e7
+ingest_hash: 8e236d018d56bbfec5bd483baef857c9fc22efa70445603b0f06def7e34a1a2e
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: "# urlencode.rs\n\n```rust\nuse std::io;\n\nfn urlencode(s: &str) -> String {\n    let mut encoded = String::new();\n    for c in s.chars() {\n        if c.is_ascii_alphanumeric() || \".~-_\".contains(c) {\n            encoded.push(c);\n        } else {\n            encoded.push_str(&format!(\"%{:02X}\", c as u8));\n        }\n    }\n    encoded\n}\n\nfn main() {\n    println!(\"Enter the string you want to URL encode:\");\n    let mut input_string = String::new();\n    io::stdin().read_line(&mut input_string).expect(\"Failed to read input\");\n    let input_string = input_string.trim_end(); // Remove trailing newline character\n    \n    let encoded_string = urlencode(input_string);\n    println!(\"{}\", encoded_string);\n}\n```"

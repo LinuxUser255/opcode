@@ -1,0 +1,25 @@
+id: wsa/file-upload-vulnerabilities/lab-03/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: File Upload Vulnerabilities
+tags:
+- wsa
+- file-upload-vulnerabilities
+source_repo: Web-Security-Academy-Series
+source_path: file-upload-vulnerabilities/lab-03/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/file-upload-vulnerabilities/lab-03/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: b403a28bb3f09c50c4953b86328051f43a2dacd3f6c9121df2a2688bfaebfd7c
+ingest_hash: 4ff7eb1e003505f63316c888ab1c9ba4574b953b16c2e17ea4ea1b2b25313c40
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #3 - Web shell upload via path traversal
+
+  Target Goal - Exploit file upload vulnerability to upload a PHP web shell and exfiltrate the contents of the /home/carlos/secret
+
+  Creds - wiener:peter
+
+  Analysis:

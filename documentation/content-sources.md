@@ -76,6 +76,7 @@ configuration.
 | PayloadsAllTheThings | `../PayloadsAllTheThings` | `PAYLOADS_SRC` |
 | HackTricks | `../hacktricks` | `HACKTRICKS_SRC` |
 | HTB-Scripts | `../HTB-Scripts` | `HTB_SCRIPTS_SRC` |
+| Web-Security-Academy-Series | `../Web-Security-Academy-Series` | `WSA_SRC` |
 | Opcode's own pages | `authored/` *(inside this repo)* | `AUTHORED_PATH` |
 
 ### Names are case-sensitive

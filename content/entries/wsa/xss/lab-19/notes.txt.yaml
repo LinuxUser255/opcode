@@ -1,0 +1,23 @@
+id: wsa/xss/lab-19/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Xss
+tags:
+- wsa
+- xss
+source_repo: Web-Security-Academy-Series
+source_path: xss/lab-19/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/xss/lab-19/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: 2cd8da333799046fcd78ab9055885a5446645e586b4ddc08e83df9bb314a4f60
+ingest_hash: e87721c049e51586a7a3a5b687c46548fce6457b37b1de604a624d679120570c
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #19 - Reflected XSS with some SVG markup allowed
+
+  Target Goal - Perform an XSS attack that calls the alert function.
+
+  Analysis:

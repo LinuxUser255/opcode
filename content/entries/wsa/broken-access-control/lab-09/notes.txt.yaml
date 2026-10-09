@@ -1,0 +1,25 @@
+id: wsa/broken-access-control/lab-09/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Broken Access Control
+tags:
+- wsa
+- broken-access-control
+source_repo: Web-Security-Academy-Series
+source_path: broken-access-control/lab-09/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/broken-access-control/lab-09/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: bde720a48fa1983dd6b20cdee0a509d5dc4090525b67fe3ef5dc5de0ad5b490b
+ingest_hash: bde720a48fa1983dd6b20cdee0a509d5dc4090525b67fe3ef5dc5de0ad5b490b
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #9 - User ID controlled by request parameter with data leakage in redirect
+
+  Target Goal - Obtain the API key for the carlos user.
+
+  creds: wiener:peter
+
+  Steps to exploit:

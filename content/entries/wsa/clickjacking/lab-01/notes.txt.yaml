@@ -1,0 +1,25 @@
+id: wsa/clickjacking/lab-01/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Clickjacking
+tags:
+- wsa
+- clickjacking
+source_repo: Web-Security-Academy-Series
+source_path: clickjacking/lab-01/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/clickjacking/lab-01/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: bfce5bd4d81695a9fc9d545b2fdef75596fbafc7279c8eab32d5438728bc3251
+ingest_hash: 16abe98c4f238396faf4f86372f8e6f8df96c364cf3b90a8c42ff7caeada2629
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #1 - Basic clickjacking with CSRF token protection
+
+  Target Goal - Perform a clickjacking attack that frames the account page and fools the user into deleting their account.
+
+  Creds - wiener:peter
+
+  Analysis:

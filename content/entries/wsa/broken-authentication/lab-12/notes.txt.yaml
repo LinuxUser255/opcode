@@ -1,0 +1,27 @@
+id: wsa/broken-authentication/lab-12/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Broken Authentication
+tags:
+- wsa
+- broken-authentication
+source_repo: Web-Security-Academy-Series
+source_path: broken-authentication/lab-12/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/broken-authentication/lab-12/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: c4c3e520dd1038774c243c9138ac22abf8f88f1898f88131c5313161f8b59643
+ingest_hash: 8a488d28b7649ad94c3e2c16c26d13d14041f25a0b202415f015f826b1602850
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #12 - Password brute-force via password change
+
+  Target Goal - Brute-force Carlos's password in the password change functionality.
+
+  Your credentials: wiener:peter
+  Victim's username: carlos
+
+  new passwords don't match && current password is incorrect -> Current password is incorrect
+  new passwords don't match && current password is correct -> New passwords do not match

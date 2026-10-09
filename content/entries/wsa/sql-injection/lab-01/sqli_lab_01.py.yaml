@@ -1,0 +1,26 @@
+id: wsa/sql-injection/lab-01/sqli_lab_01.py
+title: sqli_lab_01.py
+category: Payloads
+tool: null
+vuln_class: Sql Injection
+tags:
+- wsa
+- sql-injection
+- python
+source_repo: Web-Security-Academy-Series
+source_path: sql-injection/lab-01/sqli_lab_01.py
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/sql-injection/lab-01/sqli_lab_01.py
+source_license: GPL-3.0-or-later
+upstream_hash: 382ba2641d1130b3ee2ddead714d98ab806de9bba7bd42730885da2c6d65a82b
+ingest_hash: abc177905ceec469efd4e635666464789859202b9a95a4207ca7268be241799f
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  # sqli_lab_01.py
+
+  ```python
+  #!/usr/bin/env python3
+  import requests
+  print('solve')
+  ```

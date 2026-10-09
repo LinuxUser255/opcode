@@ -81,6 +81,32 @@ def test_htb_scripts_is_never_deferred(content_root: Path) -> None:
     assert sources.HTB_SCRIPTS.label() not in deferred_sources
 
 
+def test_wsa_is_ingested_whole(content_root: Path) -> None:
+    """The Web Security Academy series is a curated web-app corpus, so
+    every file it admits is in scope and nothing is deferred."""
+    for rel in (
+        "sql-injection/lab-01/notes.txt",
+        "sql-injection/lab-01/sqli_lab_01.py",
+        "csrf/lab-01/csrf-lab01.html",
+        "xxe-injection/lab-08/test.svg",
+    ):
+        assert webscope.in_scope(sources.WSA, rel), rel
+
+
+def test_wsa_is_never_deferred(content_root: Path) -> None:
+    report = sync(content_root)
+    deferred_sources = {src for src, _area in report.deferred}
+    assert sources.WSA.label() not in deferred_sources
+
+
+def test_wsa_drops_binaries_by_suffix(content_root: Path) -> None:
+    """Slide PDFs and other binaries never enter the corpus."""
+    sync(content_root)
+    ids = set(store.load_index(content_root))
+    assert not any(i.endswith(".pdf") for i in ids)
+    assert "wsa/README.md" not in ids
+
+
 def test_no_two_entries_share_a_body(content_root: Path) -> None:
     """Two sources once carried copies of the same tree, which put
     identical bodies in the corpus under different ids. The duplicate

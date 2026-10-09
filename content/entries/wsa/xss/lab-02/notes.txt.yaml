@@ -1,0 +1,23 @@
+id: wsa/xss/lab-02/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Xss
+tags:
+- wsa
+- xss
+source_repo: Web-Security-Academy-Series
+source_path: xss/lab-02/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/xss/lab-02/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: fcbc3da28576245f21c9fe234d2c04995ec403f932a1f4956d123bb3a09c288d
+ingest_hash: 6b34d50ec8d65113527e52fb7afbd842143abf8911cc26e3fc1ba1534907cdcd
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #2 - Stored XSS into HTML context with nothing encoded
+
+  Target Goal - Exploit the stored XSS vulnerability to call the alert function.
+
+  Analysis:

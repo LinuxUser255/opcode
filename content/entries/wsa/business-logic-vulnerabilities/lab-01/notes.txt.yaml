@@ -1,0 +1,29 @@
+id: wsa/business-logic-vulnerabilities/lab-01/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Business Logic Vulnerabilities
+tags:
+- wsa
+- business-logic-vulnerabilities
+source_repo: Web-Security-Academy-Series
+source_path: business-logic-vulnerabilities/lab-01/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/business-logic-vulnerabilities/lab-01/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: 34c562c21c858be6f2d7303b7e2535bc40b4204024da56304d035ac85782bada
+ingest_hash: 34c562c21c858be6f2d7303b7e2535bc40b4204024da56304d035ac85782bada
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #1 - Excessive trust in client-side controls
+
+  Target Goal - Exploit logic flaw to buy the Lightweight l33t leather jacket.
+
+  Creds - wiener:peter
+
+  Analysis:
+  1. Login as the user*
+  2. Add an item to the cart*
+  3. Purchase the item*
+  4. Confirm that we solved the lab

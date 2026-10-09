@@ -1,0 +1,21 @@
+id: wsa/information-disclosure/lab-01/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Information Disclosure
+tags:
+- wsa
+- information-disclosure
+source_repo: Web-Security-Academy-Series
+source_path: information-disclosure/lab-01/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/information-disclosure/lab-01/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: dbc8a1a6c5484de0aa77ecc4e205d1e9d403f1b94ea150017c6392eb0627b1a0
+ingest_hash: dbc8a1a6c5484de0aa77ecc4e205d1e9d403f1b94ea150017c6392eb0627b1a0
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #1 - Information disclosure in error messages
+
+  Target Goal - Exploit the vulnerability to obtain the version of the third-party framework.

@@ -140,11 +140,12 @@ git clone https://github.com/HackTricks-wiki/hacktricks.git
 cd opcode
 ```
 
-That gives you 394 entries. The third is a personal repository; add it
-if you have access:
+That gives you 394 entries. The last two are personal repositories; add
+them if you have access:
 
 ```bash
-git clone https://github.com/LinuxUser255/HTB-Scripts.git      # +46 entries
+git clone https://github.com/LinuxUser255/HTB-Scripts.git                 # +46 entries
+git clone https://github.com/LinuxUser255/Web-Security-Academy-Series.git # +331 entries
 ```
 
 Each default is the directory name a plain `git clone` produces, so a
@@ -154,6 +155,7 @@ sibling layout needs no configuration at all:
 ~/Projects/PayloadsAllTheThings
 ~/Projects/hacktricks
 ~/Projects/HTB-Scripts
+~/Projects/Web-Security-Academy-Series
 ~/Projects/opcode          <- you are here
 ```
 
@@ -179,7 +181,7 @@ HACKING_ROOT=/opt/sec make ingest
 
 `HACKING_ROOT` is where Opcode looks when the individual variables are
 unset; it defaults to this repo's parent directory. The full set is
-`PAYLOADS_SRC`, `HACKTRICKS_SRC`, `HTB_SCRIPTS_SRC`.
+`PAYLOADS_SRC`, `HACKTRICKS_SRC`, `HTB_SCRIPTS_SRC`, `WSA_SRC`.
 
 > **These are read by `ingest.py` on your machine — not by Docker.**
 > Ingestion runs on the host and bakes its results into `content/`; the
@@ -279,7 +281,7 @@ normalization, attribution, and re-sync all apply to whatever is in scope.
 
 ## Where content comes from
 
-Opcode reads three source trees at ingest time. By default it looks for
+Opcode reads four source trees at ingest time. By default it looks for
 them as siblings of this repo:
 
 | Path | Contributes | Override with |
@@ -287,6 +289,7 @@ them as siblings of this repo:
 | `../PayloadsAllTheThings` | Payloads (129) | `PAYLOADS_SRC` |
 | `../hacktricks` | Commands (260) | `HACKTRICKS_SRC` |
 | `../HTB-Scripts` | Tools and Commands (46) | `HTB_SCRIPTS_SRC` |
+| `../Web-Security-Academy-Series` | Payloads (331) | `WSA_SRC` |
 
 Or point `HACKING_ROOT` at the directory holding them all. A source that
 is not on disk is skipped with a warning.
@@ -454,6 +457,9 @@ upstream — on the entry page itself, not buried in a credits page.
 - **PayloadsAllTheThings** — MIT, © Swissky and contributors.
 - **HackTricks** — CC BY-NC 4.0, © Carlos Polop. Attribution required and
   **commercial use is not permitted**.
+- **Web-Security-Academy-Series** — GPLv3, the author's fork of
+  [rkhal101's series](https://github.com/rkhal101/Web-Security-Academy-Series),
+  with notes and lab scripts expanded.
 - **Local notes** — the author's own content, GPLv3 with the code.
 
 Ingested content is **modified** from upstream (mdBook directives
