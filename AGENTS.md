@@ -663,6 +663,43 @@ around them:
   `tests/test_pipeline.py` for sources → `content/`, and
   `tests/test_seed_and_search.py` for `content/` → SQLite → search.
 
+## Shell scripts — no avoidable subshells
+
+`scripts/setup.sh` is the one shell script here, and it follows
+[`documentation/no-subshell-reference-guide.md`](documentation/no-subshell-reference-guide.md).
+That guide is binding for any bash in this repo:
+
+- **Prefer parameter expansion to a `$(echo … | cut/sed/tr/…)` fork.**
+  `${v##*.}`, `${v%/*}`, `${v##*/}`, `${v//a/b}`, `${#v}`, and
+  `[[ $v == *word* ]]` / `[[ $v =~ re ]]` with `BASH_REMATCH` replace the
+  common one-line string-op subshells. The guide's quick-reference table is
+  the full list.
+- **Every function that can end on a `[[ ]]` or `&&` carries an explicit
+  `return 0`** (the guide's §2 `&&`-trap): under `set -euo pipefail` a
+  trailing false test exits non-zero and silently kills the whole script.
+- **Never `local x=$(cmd)`** — declare, then assign on the next line, so
+  `set -e` sees the command's exit code, not `local`'s always-zero one (§10).
+- **A genuinely unavoidable subshell stays.** `git`, `curl`, `docker`,
+  `find`, `tput`, and a `( cd … && … )` grouping for cwd isolation are not
+  forks to chase away — use them correctly, not fearfully, and quote the
+  substitution.
+- **Portability caveat, specific to this repo.** `setup.sh` must run on
+  macOS's stock **bash 3.2** (the same reason it stays POSIX-friendly for
+  `grep` — see the tooling note). So the guide's two bash-4-only patterns
+  are **not** used here: no `mapfile`/`readarray`, and no `${v^^}`/`${v,,}`
+  case modification. The 3.2-safe equivalents are a `read -r … < <(…)` (or
+  `while read`) loop instead of `mapfile`, and `shopt -s nocasematch`
+  (bash 3.1+) instead of lowercasing with `tr` to compare. Do not
+  "modernise" these into bash-4 features.
+
+Structure the work with **one responsibility per function**, and let `main`
+be the only orchestrator — it calls the job functions in order and holds no
+logic of its own beyond the top-level option branch.
+
+**Indent every function's body by 4 spaces** (and each nested block 4 more),
+for readability. The only exception is a one-line function whose whole body
+fits on the definition line (`ok() { printf …; }`) — those stay one line.
+
 ## Branching workflow — not optional
 
 **Never commit to `main`.** New features and changes are developed on
