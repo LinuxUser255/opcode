@@ -1,0 +1,25 @@
+id: wsa/file-upload-vulnerabilities/lab-05/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: File Upload Vulnerabilities
+tags:
+- wsa
+- file-upload-vulnerabilities
+source_repo: Web-Security-Academy-Series
+source_path: file-upload-vulnerabilities/lab-05/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/file-upload-vulnerabilities/lab-05/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: c4836d225245e2be33268acb786459c3a6021b787f4abaf88c6cad590db48bc7
+ingest_hash: 2663151b8423f442635fd1dc86492d90666a8e1261612434c8a6467bb418c901
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #5 - Web shell upload via obfuscated file extension
+
+  Target Goal - Exploit a file upload vulnerability to upload a web shell and exfiltrate the contents of the file /home/carlos/secret
+
+  Creds - wiener:peter
+
+  Analysis:

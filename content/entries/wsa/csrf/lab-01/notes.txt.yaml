@@ -1,0 +1,32 @@
+id: wsa/csrf/lab-01/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Csrf
+tags:
+- wsa
+- csrf
+source_repo: Web-Security-Academy-Series
+source_path: csrf/lab-01/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/csrf/lab-01/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: 8cb602eae735ef77b62010c56607188b3d8da430b0acda9c0553c8619c234325
+ingest_hash: ccc018172cbcf9d24a0ae3ff8257c0a1b1bb6be9eb817fb71c69a29af526cf45
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #1 - CSRF vulnerability with no defenses
+
+  Vulnerable parameter - email change functionality
+
+  Goal - exploit the CSRF vulnerability and change the email address
+
+  creds - wiener:peter
+
+  Analysis:
+
+  In order for a CSRF attack to be possible:
+  - A relevant action - email change functionality
+  - Cookie based session handling - session cookie
+  - No unpredictable request parameters - satisfied

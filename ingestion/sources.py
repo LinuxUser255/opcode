@@ -22,6 +22,7 @@ from app.config import (
     HACKTRICKS_SRC,
     HTB_SCRIPTS_SRC,
     PAYLOADS_SRC,
+    WSA_SRC,
 )
 
 logger = logging.getLogger(__name__)
@@ -152,6 +153,56 @@ HTB_SCRIPTS = Source(
     suffixes=frozenset(),
 )
 
+#: Suffixes ingested from the Web Security Academy series. Unlike
+#: HTB-Scripts (whose ``suffixes`` is empty, meaning no extension filter),
+#: this tree mixes notes and lab code with real binaries — the per-topic
+#: ``theory/`` directories carry slide PDFs and a ``.pptx``, and ``extra/``
+#: holds a ``.png``. An allowlist keeps those out without having to name
+#: each ``theory`` directory, while still admitting the text notes that
+#: sit beside them. Everything listed here is UTF-8 text: prose notes
+#: (``.md``/``.txt``), lab solvers and proof-of-concept payloads (Python,
+#: HTML, PHP, XML/SVG, JavaScript, shell, and the ``scripts/`` urlencode
+#: ports in C, Go, Java, and Rust).
+WSA_SUFFIXES = frozenset(
+    {
+        ".md",
+        ".txt",
+        ".py",
+        ".html",
+        ".php",
+        ".xml",
+        ".svg",
+        ".js",
+        ".sh",
+        ".c",
+        ".go",
+        ".java",
+        ".rs",
+    }
+)
+
+#: The author's fork of the PortSwigger Web Security Academy series:
+#: per-topic notes plus refactored lab-solver scripts and PoC payloads,
+#: organized one directory per vulnerability class. Curated for web-app
+#: work, so — like HTB-Scripts and ``authored/`` — it is ingested whole
+#: and never deferred to ``TODO.md`` (see :mod:`ingestion.webscope`). Its
+#: top-level directory is the vulnerability class, which lands these pages
+#: under the Payloads category alongside PayloadsAllTheThings.
+WSA = Source(
+    key="wsa",
+    repo="Web-Security-Academy-Series",
+    license="GPL-3.0-or-later",
+    url_base="https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/",
+    root=WSA_SRC,
+    content_root=WSA_SRC,
+    default_category="Payloads",
+    skip_dirs=frozenset({".git", ".idea"}),
+    # Root-level repo guidance and link lists, not reference content —
+    # excluded the same way each source's README is.
+    skip_rel=frozenset({"README.md", "AGENTS.md", "CLAUDE.md", "TODO.md"}),
+    suffixes=WSA_SUFFIXES,
+)
+
 #: Content written for Opcode itself, not ingested from anywhere. It lives
 #: in ``authored/`` — ingestion *input*, kept out of ``content/`` because
 #: that directory is generated and gets rebuilt from scratch.
@@ -196,6 +247,11 @@ LANGUAGE_BY_SUFFIX = {
     ".sql": "sql",
     ".c": "c",
     ".go": "go",
+    ".html": "html",
+    ".xml": "xml",
+    ".svg": "xml",
+    ".java": "java",
+    ".rs": "rust",
 }
 
 _SHEBANG_LANGUAGES = (
@@ -241,6 +297,7 @@ ALL_SOURCES = (
     PAYLOADS,
     HACKTRICKS,
     HTB_SCRIPTS,
+    WSA,
 )
 
 

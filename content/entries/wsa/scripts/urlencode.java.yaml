@@ -1,0 +1,48 @@
+id: wsa/scripts/urlencode.java
+title: urlencode.java
+category: Payloads
+tool: null
+vuln_class: Scripts
+tags:
+- wsa
+- scripts
+- java
+source_repo: Web-Security-Academy-Series
+source_path: scripts/urlencode.java
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/scripts/urlencode.java
+source_license: GPL-3.0-or-later
+upstream_hash: aa30e31bbb7466875455a35af2828014f57ce30b6d4c0c490db44f2159316332
+ingest_hash: 7513ce8f57e0938994010515f84d950d616618b2ffb6c8207068305dda378301
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  # urlencode.java
+
+  ```java
+  import java.util.Scanner;
+
+  public class URLEncoder {
+
+      public static String urlencode(String s) {
+          StringBuilder encoded = new StringBuilder();
+          for (char c : s.toCharArray()) {
+              if (Character.isLetterOrDigit(c) || ".~-_".indexOf(c) != -1) {
+                  encoded.append(c);
+              } else {
+                  encoded.append(String.format("%%%02X", (int) c));
+              }
+          }
+          return encoded.toString();
+      }
+
+      public static void main(String[] args) {
+          Scanner scanner = new Scanner(System.in);
+          System.out.println("Enter the string you want to URL encode:");
+          String inputString = scanner.nextLine();
+          String encodedString = urlencode(inputString);
+          System.out.println(encodedString);
+          scanner.close();
+      }
+  }
+  ```

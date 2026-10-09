@@ -1,0 +1,50 @@
+id: wsa/scripts/urlencode.js
+title: urlencode.js
+category: Payloads
+tool: null
+vuln_class: Scripts
+tags:
+- wsa
+- scripts
+- javascript
+source_repo: Web-Security-Academy-Series
+source_path: scripts/urlencode.js
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/scripts/urlencode.js
+source_license: GPL-3.0-or-later
+upstream_hash: 169c05eaab455b189de5dd8a43d06c64a790b413fa8e5f6d1ad8fdbd66f5f7e4
+ingest_hash: 528199ca77c73f8883f8ae776698499f46a015fcb339505e33b0d50319e78e2b
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  # urlencode.js
+
+  ```javascript
+  #!/usr/bin/env node
+
+  const readline = require('readline');
+
+  function urlencode(s) {
+      let encoded = '';
+      for (let i = 0; i < s.length; i++) {
+          let char = s.charAt(i);
+          if (/^[a-zA-Z0-9.~_-]$/.test(char)) {
+              encoded += char;
+          } else {
+              encoded += '%' + char.charCodeAt(0).toString(16).toUpperCase();
+          }
+      }
+      return encoded;
+  }
+
+  const rl = readline.createInterface({
+      input: process.stdin,
+      output: process.stdout
+  });
+
+  rl.question("Enter the string you want to URL encode: ", function(inputString) {
+      let encodedString = urlencode(inputString);
+      console.log(encodedString);
+      rl.close();
+  });
+  ```

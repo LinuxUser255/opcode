@@ -1,0 +1,35 @@
+id: wsa/csrf/lab-07/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Csrf
+tags:
+- wsa
+- csrf
+source_repo: Web-Security-Academy-Series
+source_path: csrf/lab-07/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/csrf/lab-07/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: de110df51f485ed64987106b218e86995ee304877ccb53b68cc44698b08abb9c
+ingest_hash: de110df51f485ed64987106b218e86995ee304877ccb53b68cc44698b08abb9c
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #7 - CSRF where Referer validation depends on header being present
+
+  Vulnerable parameter - email change functionality
+
+  Goal - exploit CSRF to change email address
+
+  Creds - wiener:peter
+
+  Analysis:
+
+  In order for a CSRF attack to be possible:
+  - A relevant action: change a users email
+  - Cookie-based session handling: session cookie
+  - No unpredictable request parameters: no csrf token
+
+  Testing Referer header for CSRF attacks:
+  1. Remove the Referer header

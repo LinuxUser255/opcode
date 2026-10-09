@@ -1,0 +1,25 @@
+id: wsa/xss/lab-13/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Xss
+tags:
+- wsa
+- xss
+source_repo: Web-Security-Academy-Series
+source_path: xss/lab-13/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/xss/lab-13/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: b7272a01d1f16a30e61a089c9352359d615a3f0e68b68e730877acbb62b4a895
+ingest_hash: 03fa6ef652a1df5d85e546d6af53c0d4f81a9076f995c7b5194453dcd3037c79
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #13 - Stored DOM XSS
+
+  Target Goal - Exploit the DOM XSS vulnerability to call the alert function.
+
+  Analysis:
+
+  <>

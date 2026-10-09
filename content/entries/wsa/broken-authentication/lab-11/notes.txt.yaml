@@ -1,0 +1,23 @@
+id: wsa/broken-authentication/lab-11/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Broken Authentication
+tags:
+- wsa
+- broken-authentication
+source_repo: Web-Security-Academy-Series
+source_path: broken-authentication/lab-11/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/broken-authentication/lab-11/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: 415dbd001762139f66bb4ee2f766fa2538a38f37293443959d2b7c6dd7509b7c
+ingest_hash: b9674dfa8724e67b1eebd2849008e7af96b9b2ae60ecb6f6b45dd9dc6a4c41da
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #11 - Password reset poisoning via middleware
+
+  Target Goal - Exploit the vulnerability in the password reset functionality and access Carlos's account.
+
+  Creds - wiener:peter

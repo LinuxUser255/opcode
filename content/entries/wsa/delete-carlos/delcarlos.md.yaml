@@ -1,0 +1,28 @@
+id: wsa/delete-carlos/delcarlos.md
+title: Delcarlos
+category: Payloads
+tool: null
+vuln_class: Delete Carlos
+tags:
+- wsa
+- delete-carlos
+source_repo: Web-Security-Academy-Series
+source_path: delete-carlos/delcarlos.md
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/delete-carlos/delcarlos.md
+source_license: GPL-3.0-or-later
+upstream_hash: b07b1a1ec181cea64577a13f32e3aebf161f3e906036a12151ce1b787e9482d8
+ingest_hash: 6d840c463ef93f6d74760177b6fac7b68a48641081b39472f7615667fd4a82ca
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  **Many of the labs require deleting carlos via a GET request so here's your shortcut**
+
+  ```http
+  GET /admin/delete?username=carlos HTTP/1.1
+  ```
+
+  **Access Admin Panel**
+  ```http
+  GET /admin HTTP/1.1
+  ```

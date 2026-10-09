@@ -1,0 +1,46 @@
+id: wsa/xxe-injection/lab-03/lab-03.md
+title: Lab 03
+category: Payloads
+tool: null
+vuln_class: Xxe Injection
+tags:
+- wsa
+- xxe-injection
+source_repo: Web-Security-Academy-Series
+source_path: xxe-injection/lab-03/lab-03.md
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/xxe-injection/lab-03/lab-03.md
+source_license: GPL-3.0-or-later
+upstream_hash: 614cb8dbb92c3c4a2b1a2b0af3027fd2aca05642bd8caa5a56b6a8c80514ed86
+ingest_hash: a938ae6ad53fab9432da8da42814f763ecea84a3091be8bb09f4e6a45e0967dc
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  ## Blind XXE with out-of-band interaction
+
+  This lab has a "Check stock" feature that parses XML input but does not display the result.
+  You can detect the blind XXE vulnerability by triggering out-of-band interactions with an external domain.
+  To solve the lab, use an external entity to make the XML parser issue a DNS lookup and HTTP request to Burp Collaborator.
+
+  ### Select a product from the home page, then click the check stock button
+
+  ### Check the HTTP history under the proxy tab
+  **and send the post stock check request:**
+
+  ```http
+  POST /product/stock HTTP/1.1
+  ```
+  **to the repeater**
+
+  You must follow the same logic as in the previous labs, and since the goal is to trigger an out-of-band interaction,
+  you're gonna have to refrence a declared external entity to a url you control: this would be the Burp Collaborator.
+  So go and copy the collaborator url/payload to clipboard and place it in the same location as in the classic
+  /etc/passwd attack.
+
+  Declare the doctype and assign it a name, I named mine foo, (though what you name it doesn't matter). Then paste the collaborator payload after the ENTITY SYSTEM call,(I named it bar,
+  but the name doesn't matter, so long as you reference it in the correct XML tags, prefix it with an ampersand `&` and suffix with a semicolon.
+
+  then send the request. the response will say "Invalid product ID". Ignore that, and go check the Collaborator
+  for the out-of-band interaction.
+
+  The lab is now solved.

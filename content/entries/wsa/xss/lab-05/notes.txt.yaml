@@ -1,0 +1,25 @@
+id: wsa/xss/lab-05/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Xss
+tags:
+- wsa
+- xss
+source_repo: Web-Security-Academy-Series
+source_path: xss/lab-05/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/xss/lab-05/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: 5348dc5d25a1b2e39de95f603f41cb907f519d5d87ed6f8d1e878603328bff1b
+ingest_hash: 5348dc5d25a1b2e39de95f603f41cb907f519d5d87ed6f8d1e878603328bff1b
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #5 – DOM XSS in jQuery anchor href attribute sink using location.search source
+
+  Target Goal - Exploit the DOM-based XSS vulnerability to make the "back" link alert document.cookie.
+
+  Analysis:
+
+  javascript:alert(document.cookie)

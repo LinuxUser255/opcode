@@ -1,0 +1,35 @@
+id: wsa/csrf/lab-02/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Csrf
+tags:
+- wsa
+- csrf
+source_repo: Web-Security-Academy-Series
+source_path: csrf/lab-02/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/csrf/lab-02/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: 8447f57d3b8ad768363ea53e444145a0faf0ef27397c668511340238fa1f6ddf
+ingest_hash: 6846baa81db207c12bd688f30ed984b5aa0e428bfd094529ea847b28c6fc1797
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #2 - CSRF where token validation depends on request method
+
+  Vulnerable parameter - email change functionality
+
+  Goal - exploit CSRF to change email address
+
+  Creds - wiener:peter
+
+  Analysis:
+
+  In order for a CSRF attack to be possible:
+  - A relevant action: change a users email
+  - Cookie-based session handling: session cookie
+  - No unpredictable request parameters: Request method can be changed to GET which does not require CSRF token
+
+  Testing CSRF Tokens:
+  1. Change the request method from POST to GET

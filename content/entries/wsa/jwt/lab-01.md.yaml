@@ -1,0 +1,18 @@
+id: wsa/jwt/lab-01.md
+title: 'Lab: JWT authentication bypass via unverified signature'
+category: Payloads
+tool: null
+vuln_class: Jwt
+tags:
+- wsa
+- jwt
+source_repo: Web-Security-Academy-Series
+source_path: jwt/lab-01.md
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/jwt/lab-01.md
+source_license: GPL-3.0-or-later
+upstream_hash: d1bb86da9e1493f462164ca39e3dd24d212fa3b21fbfae3d10ba1f80a96cbdd7
+ingest_hash: c221c33d69af19dfc4d44e837fafe015745c2e44dac2182877cef827c01a320b
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: "# [Lab: JWT authentication bypass via unverified signature](https://portswigger.net/web-security/jwt/lab-jwt-authentication-bypass-via-unverified-signature)\n\n- This lab uses a JWT-based mechanism for handling sessions.\n- Due to implementation flaws, the server doesn't verify the signature of any JWTs that it receives.\n- **To solve the lab, modify your session token to gain access to the admin panel at `/admin`.**\n- Then delete the user carlos. You can log in to your own account using the following credentials: `wiener:peter`.\n---\n\n  </br>\n\n  ## Must edit the user name in the JWT sub claim\n  - ### Login as peter, and send the request `GET /my-account?id=wiener` to the repeater\n  - ### Highlight the Payload Data section of the JWT\n     </br>\n \n\n </br>\n \n    \n  - ### In the inspector panel, change the username from `\"sub\":\"wiener\"`  to `\"sub\":\"administrator\"`\n\n </br>\n \n\n </br>\n\n  - ### Then save changes, change request path from `GET /my-account?id=wiener` to `GET /admin` , and send the request\n  - ### This lands you in the administrators panel, and from there, you can search for carlos in the response HTML to find\n\n    `<a href=\"/admin/delete?username=carlos\">`\n  - ### Then change the request to `GET /admin/delete?username=carlos `\n  - ### Lab solved!\n \n    "

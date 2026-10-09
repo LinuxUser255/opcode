@@ -1,0 +1,18 @@
+id: wsa/csrf/lab-06/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Csrf
+tags:
+- wsa
+- csrf
+source_repo: Web-Security-Academy-Series
+source_path: csrf/lab-06/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/csrf/lab-06/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: ed6a8e1da129c01c346386f813930006a3b978213cba2163e80baa0be24c6bfc
+ingest_hash: 6c9561b8992d438d9dc90418c56e71e01eaa5326eb10d4c897602baf3fb8fe2b
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: "Lab #6 - CSRF where token is duplicated in cookie\n\nVulnerable parameter - email change functionality\n\nGoal - exploit CSRF to change email address\n\nCreds - wiener:peter\n\nAnalysis:\n\nIn order for a CSRF attack to be possible:\n- A relevant action: change a users email\n- Cookie-based session handling: session cookie\n- No unpredictable request parameters \n\nTesting CSRF Tokens:\n1. Remove the CSRF token and see if application accepts request\n2. Change the request method from POST to GET\n3. See if csrf token is tied to user session\n\nTesting CSRF Tokens and CSRF cookies:\n1. Check if the CSRF token is tied to the CSRF cookie\n   - Submit an invalid CSRF token\n   - Submit a valid CSRF token from another user\n2. Submit valid CSRF token and cookie from another user\n\nIn order to exploit this vulnerability, we need to perform 2 things:\n1. Inject a csrf cookie in the user's session (HTTP Header injection) - satisfied\n2. Send a CSRF attack to the victim with a known csrf token"

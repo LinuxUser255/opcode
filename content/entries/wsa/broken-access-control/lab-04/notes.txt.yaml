@@ -1,0 +1,28 @@
+id: wsa/broken-access-control/lab-04/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Broken Access Control
+tags:
+- wsa
+- broken-access-control
+source_repo: Web-Security-Academy-Series
+source_path: broken-access-control/lab-04/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/broken-access-control/lab-04/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: a5eabf409acd1c779517f4bd2205eadbf07dcead286e18f27f231cf89701aa04
+ingest_hash: a5eabf409acd1c779517f4bd2205eadbf07dcead286e18f27f231cf89701aa04
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #4 - User role can be modified in user profile
+
+  Target Goal - Access admin panel and use it to delete the user carlos.
+
+  creds: wiener:peter
+
+  Steps to script:
+  1. Login as the wiener user
+  2. Change the role id of the user to 2
+  3. Access the admin panel and delete the user

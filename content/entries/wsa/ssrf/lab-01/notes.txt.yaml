@@ -1,0 +1,31 @@
+id: wsa/ssrf/lab-01/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Ssrf
+tags:
+- wsa
+- ssrf
+source_repo: Web-Security-Academy-Series
+source_path: ssrf/lab-01/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/ssrf/lab-01/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: a7a1d38e8b2584e7c24dc35a155efcdd5738ccfbfb73beac571ba25d3d92dc05
+ingest_hash: a7a1d38e8b2584e7c24dc35a155efcdd5738ccfbfb73beac571ba25d3d92dc05
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #1 - Basic SSRF against the local server
+
+  Vulnerable feature - stock check functionality
+
+  Goal - change the stock check URL to access the admin interface at http://localhost/admin and delete the user carlos.
+
+  Analysis:
+
+  localhost - http://localhost/
+  admin interface - http://localhost/admin
+  delete carlos - http://localhost/admin/delete?username=carlos
+
+  python3 lab-01.py www.example.com

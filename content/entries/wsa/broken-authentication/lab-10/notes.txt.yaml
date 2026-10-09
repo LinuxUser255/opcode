@@ -1,0 +1,24 @@
+id: wsa/broken-authentication/lab-10/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Broken Authentication
+tags:
+- wsa
+- broken-authentication
+source_repo: Web-Security-Academy-Series
+source_path: broken-authentication/lab-10/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/broken-authentication/lab-10/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: b3bfdd8fd01a520d7763b4aac488c5853cec21d446d48bbc3d76577886ff2403
+ingest_hash: 4d11fdd203937433e0988fa8ef998c06fbf0ac094ca1d0e3306cec81f0c648fe
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #10 - Offline password cracking
+
+  Target Goal - Exploit XSS vulnerability to obtain Carlos's hashed password, crack it and delete his account.
+
+  Your credentials: wiener:peter
+  Victim's username: carlos

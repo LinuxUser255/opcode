@@ -1,0 +1,23 @@
+id: wsa/xxe-injection/lab-03/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Xxe Injection
+tags:
+- wsa
+- xxe-injection
+source_repo: Web-Security-Academy-Series
+source_path: xxe-injection/lab-03/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/xxe-injection/lab-03/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: 0c16116ce5427c46201f7cd31a8ab79d5aac64afd13b2cbe2b8557b1226fb611
+ingest_hash: 0c16116ce5427c46201f7cd31a8ab79d5aac64afd13b2cbe2b8557b1226fb611
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab 3 - Blind XXE with out-of-band interaction
+
+  Target Goal - Exploit the blind XXE vulnerability and perform a DNS lookup and HTTP request to Burp Collaborator.
+
+  Analysis:

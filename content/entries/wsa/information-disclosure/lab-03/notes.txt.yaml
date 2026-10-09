@@ -1,0 +1,23 @@
+id: wsa/information-disclosure/lab-03/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Information Disclosure
+tags:
+- wsa
+- information-disclosure
+source_repo: Web-Security-Academy-Series
+source_path: information-disclosure/lab-03/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/information-disclosure/lab-03/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: db645313e04cd016cb0902f4ca05c5c4eb7190e78caa77f40344fd87a7647446
+ingest_hash: db645313e04cd016cb0902f4ca05c5c4eb7190e78caa77f40344fd87a7647446
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #3 - Source code disclosure via backup files
+
+  Target Goal - Find the hidden back up file and retrieve the database password.
+
+  lewpap0k8r0mnqyq6j2jwue9hl9gj90b

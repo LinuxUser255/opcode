@@ -1,0 +1,21 @@
+id: wsa/broken-authentication/lab-07/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Broken Authentication
+tags:
+- wsa
+- broken-authentication
+source_repo: Web-Security-Academy-Series
+source_path: broken-authentication/lab-07/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/broken-authentication/lab-07/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: 54ea48ca019c3f596e1e9c13a51a0374827c0f8786f7a9d795b18763c0594ff6
+ingest_hash: 98f1260b74c532606e6c86c298a4a79d315b45f054c13d898b7a54b6350a5f4a
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #7 - Username enumeration via account lock
+
+  Target Goal - Exploit logic flaw to enumerate valid username and then brute-force user's password.

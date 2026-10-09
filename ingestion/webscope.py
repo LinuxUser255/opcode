@@ -22,6 +22,7 @@ from ingestion.sources import (
     HACKTRICKS,
     HTB_SCRIPTS,
     PAYLOADS,
+    WSA,
     Source,
 )
 
@@ -109,10 +110,12 @@ def in_scope(source: Source, rel: str) -> bool:
     Returns:
         True to ingest, False to defer and inventory.
     """
-    if source in (AUTHORED, HTB_SCRIPTS):
-        # Both are ingested whole. Authored content was written for Opcode
-        # on purpose, and the six directories HTB-Scripts admits are all
-        # web-app material, so nothing from either is deferred.
+    if source in (AUTHORED, HTB_SCRIPTS, WSA):
+        # All three are ingested whole. Authored content was written for
+        # Opcode on purpose, the six directories HTB-Scripts admits are all
+        # web-app material, and the Web Security Academy series is a
+        # curated web-app corpus end to end, so nothing from any of them
+        # is deferred.
         return True
     if source is PAYLOADS:
         parts = Path(rel).parts

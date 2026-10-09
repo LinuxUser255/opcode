@@ -1,0 +1,23 @@
+id: wsa/broken-authentication/lab-01/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Broken Authentication
+tags:
+- wsa
+- broken-authentication
+source_repo: Web-Security-Academy-Series
+source_path: broken-authentication/lab-01/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/broken-authentication/lab-01/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: aab58d02c56a685da3e359f5980da00ac13c4250a0cdafb65d9349bc76688a15
+ingest_hash: aab58d02c56a685da3e359f5980da00ac13c4250a0cdafb65d9349bc76688a15
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab 1 - Username enumeration via different responses
+
+  Target goal: Enumerate a valid username and password to access the application.
+
+  username: arkansas

@@ -1,0 +1,25 @@
+id: wsa/broken-access-control/lab-07/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Broken Access Control
+tags:
+- wsa
+- broken-access-control
+source_repo: Web-Security-Academy-Series
+source_path: broken-access-control/lab-07/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/broken-access-control/lab-07/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: 75e76027df23c66f39984fa4fc27c53310b38a13ab7a48000b7f3f63dc8a90da
+ingest_hash: 75e76027df23c66f39984fa4fc27c53310b38a13ab7a48000b7f3f63dc8a90da
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #7 - User ID controlled by request parameter
+
+  Target Goal - Obtain API key for the user carlos and submit it as a olution
+
+  creds: wiener:peter
+
+  Steps to exploit:

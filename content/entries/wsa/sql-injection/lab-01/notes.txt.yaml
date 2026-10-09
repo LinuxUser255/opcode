@@ -1,0 +1,21 @@
+id: wsa/sql-injection/lab-01/notes.txt
+title: SQLi lab 01
+category: Payloads
+tool: null
+vuln_class: Sql Injection
+tags:
+- wsa
+- sql-injection
+source_repo: Web-Security-Academy-Series
+source_path: sql-injection/lab-01/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/sql-injection/lab-01/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: 4f1500369eeaaad39d684151e321b92b578a4cfae5c0a09c72fe2def19cb1878
+ingest_hash: 7c0db688013251d1eef74a24b01179b429f8a1485a98ac8fff3bd49394318c97
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  # SQLi lab 01
+
+  UNION-based data extraction.

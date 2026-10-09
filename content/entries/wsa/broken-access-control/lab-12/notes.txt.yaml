@@ -1,0 +1,25 @@
+id: wsa/broken-access-control/lab-12/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Broken Access Control
+tags:
+- wsa
+- broken-access-control
+source_repo: Web-Security-Academy-Series
+source_path: broken-access-control/lab-12/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/broken-access-control/lab-12/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: 6e4b987d34da766bca67b20fd4cb5fcd9c3883e34786ba09bd68d9c1c81dd9f9
+ingest_hash: 6e4b987d34da766bca67b20fd4cb5fcd9c3883e34786ba09bd68d9c1c81dd9f9
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #12 - Multi-step process with no access control on one step
+
+  Target Goal - Exploit the access control flaw to promote the wiener user to administrator
+
+  creds: administrator:admin, wiener:peter
+
+  Steps to exploit:

@@ -1,0 +1,18 @@
+id: wsa/information-disclosure/lab-02/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Information Disclosure
+tags:
+- wsa
+- information-disclosure
+source_repo: Web-Security-Academy-Series
+source_path: information-disclosure/lab-02/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/information-disclosure/lab-02/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: 24b81592ceaed42cbd7b6ea9afb980797f28b59b508aad87a8abcf29e335006d
+ingest_hash: 24b81592ceaed42cbd7b6ea9afb980797f28b59b508aad87a8abcf29e335006d
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: "Lab #2 - Information disclosure on debug page\n\nTarget Goal - Exploit vulnerability to obtain the SECRET_KEY environment variable.\n\nnofquxlwnia40cp4qclf0use8u9vcc47 "

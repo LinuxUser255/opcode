@@ -1,0 +1,41 @@
+id: wsa/scripts/urlencode.py
+title: urlencode.py
+category: Payloads
+tool: null
+vuln_class: Scripts
+tags:
+- wsa
+- scripts
+- python
+source_repo: Web-Security-Academy-Series
+source_path: scripts/urlencode.py
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/scripts/urlencode.py
+source_license: GPL-3.0-or-later
+upstream_hash: dfeb6720e29146b5fe6936c758a86c8f209f9ca334f43cda5a99d0050531888b
+ingest_hash: c4e8711bd61805f4ccf63c440d19a43292e9828f827691f47d8bcae815c31846
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  # urlencode.py
+
+  ```python
+  #!/usr/bin/env python3
+
+  def urlencode(s):
+      encoded = ''
+      for char in s:
+          if char.isalnum() or char in ['.', '~', '-', '_']:
+              encoded += char
+          else:
+              encoded += '%' + char.encode('utf-8').hex().upper()
+      return encoded
+
+  def main():
+      input_string = input("Enter the string you want to URL encode: ")
+      encoded_string = urlencode(input_string)
+      print(encoded_string)
+
+  if __name__ == "__main__":
+      main()
+  ```

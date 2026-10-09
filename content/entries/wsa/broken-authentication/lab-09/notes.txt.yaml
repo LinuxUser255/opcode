@@ -1,0 +1,28 @@
+id: wsa/broken-authentication/lab-09/notes.txt
+title: Notes
+category: Payloads
+tool: null
+vuln_class: Broken Authentication
+tags:
+- wsa
+- broken-authentication
+source_repo: Web-Security-Academy-Series
+source_path: broken-authentication/lab-09/notes.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/broken-authentication/lab-09/notes.txt
+source_license: GPL-3.0-or-later
+upstream_hash: f2ba42f93f71c9be6d22f1ba9d9a7430d7c0779dcf5ab4290b78df84914106ad
+ingest_hash: f2ba42f93f71c9be6d22f1ba9d9a7430d7c0779dcf5ab4290b78df84914106ad
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  Lab #9 - Brute-forcing a stay-logged-in cookie
+
+  Target Goal - Obtain and brute force Carlos's cookie to gain access to his account.
+
+  Your credentials: wiener:peter
+  Victim's username: carlos
+
+  base64(username:md5(password))
+
+  base64(carlos:md5(x))

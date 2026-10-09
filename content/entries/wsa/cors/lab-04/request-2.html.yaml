@@ -1,0 +1,19 @@
+id: wsa/cors/lab-04/request-2.html
+title: request-2.html
+category: Payloads
+tool: null
+vuln_class: Cors
+tags:
+- wsa
+- cors
+- html
+source_repo: Web-Security-Academy-Series
+source_path: cors/lab-04/request-2.html
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/cors/lab-04/request-2.html
+source_license: GPL-3.0-or-later
+upstream_hash: 1ece6b00900a34f2d124f67c3b2721b5e13d1503cd65493bc128efecf47b952d
+ingest_hash: 0498f65524fb7d3c3cb416abbc7c345ee2736d1c1040fb6589e1b52e7c35fce2
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: "# request-2.html\n\n```html\n\n            <script src=\"/resources/labheader/js/labHeader.js\"></script>\n            <div id=\"academyLabHeader\">\n    <section class=\"academyLabBanner\">\n        <div class=\"container\">\n            <div class=\"logo\"></div>\n                <div class=\"title-container\">\n                    <h2>CORS vulnerability with internal network pivot attack</h2>\n                    <a id=\"exploit-link\" class=\"button\" target=\"_blank\" href=\"http://exploit-acad1f321ef60728c187a91001690017.web-security-academy.net\">Go to exploit server</a>\n                    <a class=\"link-back\" href=\"https://portswigger.net/web-security/cors/lab-internal-network-pivot-attack\">\n                        Back&nbsp;to&nbsp;lab&nbsp;description&nbsp;\n                        <svg version=\"1.1\" id=\"Layer_1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\" viewBox=\"0 0 28 30\" enable-background=\"new 0 0 28 30\" xml:space=\"preserve\" title=\"back-arrow\">\n                            <g>\n                                <polygon points=\"1.4,0 0,1.2 12.6,15 0,28.8 1.4,30 15.1,15\"></polygon>\n                                <polygon points=\"14.3,0 12.9,1.2 25.6,15 12.9,28.8 14.3,30 28,15\"></polygon>\n                            </g>\n                        </svg>\n                    </a>\n                </div>\n                <div class=\"widgetcontainer-lab-status is-notsolved\">\n                    <span>LAB</span>\n                    <p>Not solved</p>\n                    <span class=\"lab-status-icon\"></span>\n                </div>\n            </div>\n        </section></div>\n    \n\n        <div theme=\"\">\n            <section class=\"maincontainer\">\n                <div class=\"container is-page\">\n                    <header class=\"navigation-header\">\n                        <section class=\"top-links\">\n                            <a href=\"/\">Home</a><p>|</p>\n                            <a href=\"/admin\">Admin panel</a><p>|</p>\n                            <a href=\"/my-account?id=administrator\">My account</a><p>|</p>\n                        </section>\n                    </header>\n                    <header class=\"notification-header\">\n                    </header>\n                    <form style=\"margin-top: 1em\" class=\"login-form\" action=\"/admin/delete\" method=\"POST\">\n                        <input required=\"\" type=\"hidden\" name=\"csrf\" value=\"oxEXStdn831Vw7zkWwx7rJFi29y4mrQP\">\n                        <label>Username</label>\n                        <input required=\"\" type=\"text\" name=\"username\">\n                        <button class=\"button\" type=\"submit\">Delete user</button>\n                    </form>\n                </div>\n            </section>\n        </div>\n```"

@@ -139,8 +139,22 @@ Widening scope = moving a name into an allowlist. Nothing else changes.
 
 ## Sources and overlap
 
-Four sources are registered (`ingestion/sources.ALL_SOURCES`):
-PayloadsAllTheThings, HackTricks, HTB-Scripts, and `authored/`.
+Five sources are registered (`ingestion/sources.ALL_SOURCES`):
+PayloadsAllTheThings, HackTricks, HTB-Scripts, Web-Security-Academy-Series,
+and `authored/`.
+
+**Web-Security-Academy-Series** is the author's fork of rkhal101's
+PortSwigger Web Security Academy series — per-topic notes plus refactored
+lab-solver scripts and PoC payloads, one directory per vulnerability
+class. Like HTB-Scripts and `authored/` it is a curated web-app corpus, so
+`webscope.in_scope` returns True for it unconditionally and it is never
+deferred to `TODO.md`. It lands under the **Payloads** category. Unlike
+HTB-Scripts, its `suffixes` is an **explicit allowlist** (`WSA_SUFFIXES`),
+not the empty set: the tree mixes text notes and lab code with real
+binaries — slide PDFs and a `.pptx` under each topic's `theory/`, a `.png`
+in `extra/` — and the allowlist drops those without naming each `theory`
+directory. A non-UTF-8 file (there is one `polygot.php`) is reported as
+`unreadable`, never dropped silently.
 
 **`authored/` is ingestion input, not output.** Content written for Opcode
 lives there and is walked like any other source. It must **never** move

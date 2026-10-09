@@ -1,0 +1,30 @@
+id: wsa/rce/basic_php_rce.php
+title: basic_php_rce.php
+category: Payloads
+tool: null
+vuln_class: Rce
+tags:
+- wsa
+- rce
+- php
+source_repo: Web-Security-Academy-Series
+source_path: rce/basic_php_rce.php
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/rce/basic_php_rce.php
+source_license: GPL-3.0-or-later
+upstream_hash: d073698f6b397efeb8969f4d438a26e7dcaf0342c2d7ff2a5eaabfbdeb5a8a06
+ingest_hash: 24bc9a2b8ecdb995e61daa360b26c19e7353d30b7968347be9227d86ee3e8525
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  # basic_php_rce.php
+
+  ```php
+  <?php
+    // Vulnerable code that dynamically includes a file based on user input
+    $page = $_GET['page']; // User-controlled input
+
+    // Vulnerable include statement
+    include($page . '.php');
+  ?>
+  ```

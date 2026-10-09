@@ -1,0 +1,19 @@
+id: wsa/scripts/urlencode.c
+title: urlencode.c
+category: Payloads
+tool: null
+vuln_class: Scripts
+tags:
+- wsa
+- scripts
+- c
+source_repo: Web-Security-Academy-Series
+source_path: scripts/urlencode.c
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/scripts/urlencode.c
+source_license: GPL-3.0-or-later
+upstream_hash: 21bb374a6278261beb1d902ae56af1b26339b5b897c8dc54137f418b14a9027f
+ingest_hash: 0e08cfd50b444307fcf0149a43750792b16a14c035c04c7d8f91f9c2509a070b
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: "# urlencode.c\n\n```c\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <ctype.h>\n\nchar* urlencode(const char* str) {\n    char* encoded = malloc(strlen(str) * 3 + 1); // Allocate memory for the encoded string\n    if (encoded == NULL) {\n        fprintf(stderr, \"Memory allocation failed\\n\");\n        exit(1);\n    }\n    int index = 0;\n    for (int i = 0; str[i] != '\\0'; i++) {\n        if (isalnum(str[i]) || strchr(\".~-_\", str[i]) != NULL) {\n            encoded[index++] = str[i];\n        } else {\n            sprintf(encoded + index, \"%%%02X\", (unsigned char)str[i]);\n            index += 3;\n        }\n    }\n    encoded[index] = '\\0'; // Null-terminate the string\n    return encoded;\n}\n\nint main() {\n    char input_string[1000];\n    printf(\"Enter the string you want to URL encode: \");\n    fgets(input_string, sizeof(input_string), stdin);\n    input_string[strcspn(input_string, \"\\n\")] = '\\0'; // Remove trailing newline character\n    \n    char* encoded_string = urlencode(input_string);\n    printf(\"%s\\n\", encoded_string);\n    free(encoded_string); // Free the dynamically allocated memory\n    return 0;\n}\n```"

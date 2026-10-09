@@ -1,0 +1,21 @@
+id: wsa/turbo-intruder-scripts/request.txt
+title: Request
+category: Payloads
+tool: null
+vuln_class: Turbo Intruder Scripts
+tags:
+- wsa
+- turbo-intruder-scripts
+source_repo: Web-Security-Academy-Series
+source_path: turbo-intruder-scripts/request.txt
+source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/turbo-intruder-scripts/request.txt
+source_license: GPL-3.0-or-later
+upstream_hash: e3dba1b5a83ecaae18809b0b3a3ca8b783eea8b126cca2c81c1072878ce6041e
+ingest_hash: 03f840290cff303ca2da99e3ddc2d2ddf104f9abfb6bea3482a1dd394d183286
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  GET /%s HTTP/1.1
+  Host: example.net
+  Connection: keep-alive
