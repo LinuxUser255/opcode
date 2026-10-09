@@ -1,16 +1,33 @@
 {% extends "base.html" %}
 {% block body %}
 <h1>About</h1>
+<p class="lede">
+  {{ app_name }} combines
+  <a href="https://github.com/swisskyrepo/PayloadsAllTheThings">PayloadsAllTheThings</a>,
+  <a href="https://github.com/HackTricks-wiki/hacktricks">HackTricks</a>,
+  <a href="https://github.com/LinuxUser255/HTB-Scripts">HTB-Scripts</a>, and the
+  <a href="https://github.com/LinuxUser255/Web-Security-Academy-Series">Web Security
+  Academy series</a> — all in one. It runs locally on your machine, in Docker,
+  and never touches the internet.
+</p>
+
+<h2>Features</h2>
+<ul class="features">
+  <li>A searchable offline resource library for web-app pentesting.</li>
+  <li>Find payloads, code, and tips &amp; tricks fast.</li>
+  <li>Runs entirely local in a single Docker container — no scanning, no
+    telemetry, no CDN assets, no outbound requests of any kind.</li>
+</ul>
+
 <p>
-  {{ app_name }} is a local, searchable index of public security reference
-  material. It makes no outbound requests and holds no personal state —
-  the database is a cache of the git-tracked <code>content/</code>
-  snapshot.
+  {{ app_name }} holds no personal state: the database is just a cache of
+  the git-tracked <code>content/</code> snapshot. It is a reference
+  library, not a tool that does anything to a target.
 </p>
 <p class="muted">{{ total_entries }} entries indexed. Last seeded: {{ last_seed }}.</p>
 
 <h2>Sources and licenses</h2>
-<p>
+<p class="sources-lead">
   Each entry also carries its own attribution on its page. Upstream
   licenses are reproduced per entry, not only here.
 </p>
@@ -28,18 +45,25 @@
 </table>
 <ul class="license-notes">
   <li>
-    <strong>PayloadsAllTheThings</strong> — MIT, © Swissky and contributors.
-    Attribution required.
+    <strong><a href="https://github.com/swisskyrepo/PayloadsAllTheThings">PayloadsAllTheThings</a></strong>
+    — MIT, © Swissky and contributors. Attribution required.
   </li>
   <li>
-    <strong>HackTricks</strong> — CC BY-NC 4.0, © Carlos Polop. Attribution
-    required and <strong>commercial use is not permitted</strong>. Keep this
-    instance personal and non-commercial.
+    <strong><a href="https://github.com/HackTricks-wiki/hacktricks">HackTricks</a></strong>
+    — CC BY-NC 4.0, © Carlos Polop. Attribution required and
+    <strong>commercial use is not permitted</strong>. Keep this instance
+    personal and non-commercial.
   </li>
   <li>
-    <strong>Web-Security-Academy-Series</strong> — GPLv3, the author's
-    fork of rkhal101's PortSwigger Web Security Academy series, with notes
-    and lab scripts expanded.
+    <strong><a href="https://github.com/LinuxUser255/HTB-Scripts">HTB-Scripts</a></strong>
+    — GPLv3, the author's own Hack The Box scripts and cheat sheets.
+  </li>
+  <li>
+    <strong><a href="https://github.com/LinuxUser255/Web-Security-Academy-Series">Web-Security-Academy-Series</a></strong>
+    — GPLv3, the author's fork of
+    <a href="https://github.com/rkhal101/Web-Security-Academy-Series">rkhal101's</a>
+    PortSwigger Web Security Academy series, with notes and lab scripts
+    expanded.
   </li>
   <li>
     <strong>Opcode's own code</strong> — GPLv3 (GPL-3.0-or-later), a

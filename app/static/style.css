@@ -93,8 +93,8 @@ code, pre, kbd { font-family: var(--mono); font-size: var(--fs-body); }
 }
 
 .brand {
-  font-weight: 600;
-  font-size: var(--fs-md);
+  font-weight: 700;
+  font-size: var(--fs-xl);
   color: var(--fg);
   letter-spacing: 0.2px;
   flex: none;
@@ -298,6 +298,31 @@ table.sources th, table.sources td {
 table.sources th { font-weight: 600; }
 .license-notes, .flagged-list { padding-left: 20px; }
 .license-notes li, .flagged-list li { margin: 6px 0; }
+
+/* ---------- about page ---------- */
+
+.lede {
+  font-size: var(--fs-input);
+  line-height: 1.55;
+  color: var(--fg);
+  margin: 10px 0 18px;
+}
+.features { list-style: none; padding-left: 0; margin: 10px 0 18px; }
+.features li {
+  position: relative;
+  padding: 7px 0 7px 26px;
+  font-size: var(--fs-md);
+  line-height: 1.5;
+  border-bottom: 1px solid var(--border-muted);
+}
+.features li::before {
+  content: "›";
+  position: absolute;
+  left: 4px;
+  color: var(--accent);
+  font-weight: 700;
+}
+.sources-lead { margin-bottom: 4px; }
 
 /* ---------- rendered markdown ---------- */
 
