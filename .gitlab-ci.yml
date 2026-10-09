@@ -45,6 +45,18 @@ lint:
     - mypy app ingestion
     - bandit -q -r app ingestion -c pyproject.toml
 
+shellcheck:
+  # Shell linting lives outside the Python toolchain, so this job uses the
+  # upstream shellcheck image (pinned to the version developers run
+  # locally, so green here means a clean local `shellcheck`) and skips the
+  # pip install and cache the Python jobs share. scripts/setup.sh is the
+  # only shell script in the repo.
+  image: koalaman/shellcheck-alpine:v0.9.0
+  before_script: []
+  cache: {}
+  script:
+    - shellcheck scripts/setup.sh
+
 audit:
   # pip-audit fails on any new advisory against a pinned dependency,
   # which is worth seeing on every pipeline — but an upstream CVE with
