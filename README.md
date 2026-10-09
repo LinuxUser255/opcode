@@ -5,7 +5,7 @@
 ---
 
 
-## Combines PayloadsAllTheThings, HackTricks, and HTB-Scripts - All in one 
+## Combines [PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings), [HackTricks](https://github.com/HackTricks-wiki/hacktricks), [HTB-Scripts](https://github.com/LinuxUser255/HTB-Scripts), and [Web-Security-Academy-Series](https://github.com/LinuxUser255/Web-Security-Academy-Series) - All in one 
 
 ### Runs locally on your machine, in Docker
 
