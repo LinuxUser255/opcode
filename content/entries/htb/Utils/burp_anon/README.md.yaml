@@ -1,0 +1,124 @@
+id: htb/Utils/burp_anon/README.md
+title: burp-anon
+category: Commands
+tool: burp
+vuln_class: Utils
+tags:
+- htb
+- utils
+- burp
+source_repo: HTB-Scripts
+source_path: Utils/burp_anon/README.md
+source_url: https://github.com/LinuxUser255/HTB-Scripts/blob/main/Utils/burp_anon/README.md
+source_license: GPL-3.0-or-later
+upstream_hash: 160520eb8254e9aab57c2aadf4665be25761a04108d04914d5569babf33681da
+ingest_hash: 862ad3558025d077a8488b164c24d6c5dec3c817aad18d8d9d31562f9447f0bd
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  # burp-anon
+
+  Pseudonymize Burp Suite requests and responses so you can paste them into an
+  LLM (or a report, or a ticket) without leaking client data. Pure Python 3.8+,
+  no third-party dependencies.
+
+  **Consistent**: the same host, token, email or ID always becomes the same
+  placeholder within a session, so the model can still reason about the traffic
+  (`user1@target1.example` logs in, gets `[COOKIE_3]`, then `[COOKIE_3]` is
+  replayed against `api.target1.example`).
+
+  **Reversible**: every replacement is stored in a mode-0600 map file. Paste the
+  LLM's answer back through `burp-anon restore` and the original hosts, cookies
+  and tokens are put back, ready for Repeater.
+
+  ## Quick start
+
+  ```bash
+  # make it available everywhere
+  ln -s "$PWD/burp-anon" /usr/local/bin/burp-anon   # or add Utils/ to PATH
+
+  # Copy a request (or request + response) in Burp, then:
+  burp-anon -c                      # clipboard in -> anonymized clipboard out
+  # ...paste into the LLM...
+  burp-anon restore -c              # LLM output on clipboard -> originals restored
+
+  # Hands-free: everything you copy gets anonymized in place
+  burp-anon watch -s clientA -t "Acme Corp" -t acme
+
+  # Files / pipes work too
+  burp-anon req.txt res.txt -o anon.txt
+  pbpaste | burp-anon -t acme | tee anon.txt
+
+  # Burp "Save items" XML export (Proxy history, Sitemap, Repeater tabs)
+  burp-anon xml history.xml -o history.txt --xml-out history.anon.xml
+  ```
+
+  Add `-s NAME` (session) on every call for one engagement so placeholders stay
+  consistent across days: `~/.burp-anon/sessions/NAME.json`. Default session is
+  `default`. `burp-anon map -s NAME` summarizes it; `--show` prints the secrets;
+  `--clear` deletes it when the engagement is over.
+
+  ## What gets replaced
+
+  | Source | Placeholder |
+  | --- | --- |
+  | Hostnames (Host, Origin, Referer, URLs, JSON, text) | `api.target1.example` (generic subdomains like `api`, `www`, `auth` kept; others -> `sub1`) |
+  | Public and private IPv4 / IPv6 | `192.0.2.1`, `2001:db8::1` (documentation ranges) |
+  | Emails | `user1@target1.example` |
+  | `Authorization` header | `Bearer [TOKEN_1]`, `Basic [BASIC_1]` |
+  | JWTs anywhere | synthetic JWT: header kept, claims anonymized with the same rules, signature replaced |
+  | `Cookie` / `Set-Cookie` values | `[COOKIE_1]` (names kept, attributes kept) |
+  | Sensitive headers (`X-Api-Key`, `*-Token`, `*-Secret`, `*Session*`, `*Signature*` ...) | `[X_API_KEY_1]` |
+  | JSON / form / query / cookie / XML / `<input>` fields with sensitive names (`password`, `email`, `first_name`, `ssn`, `card`, `account`, `company`, `name`, `sub`, `state`, `code` ...) | `[PASSWORD_1]`, `[FIRST_NAME_1]` ... |
+  | Known secret formats (AWS, GitHub, GitLab, Slack, Google, Stripe, OpenAI, Twilio, SendGrid, Vault, private key blocks ...) | `[SECRET_1]`, `[PRIVATE_KEY_1]` |
+  | UUIDs | `00000000-0000-4000-8000-000000000001` |
+  | Hex strings >= 32 chars (session ids, hashes) | `[HEX_1]` |
+  | Opaque high-entropy values in fields (`state`, `code`, nonces) | `[BLOB_1]` |
+  | Credit cards (Luhn-checked), SSNs, phone numbers | `[CARD_1]`, `[SSN_1]`, `[PHONE_1]` |
+  | Client terms you pass with `-t` / config | `[CLIENT_1]` |
+
+  Kept on purpose so the LLM has context: HTTP method, path, header names,
+  `Server`, `User-Agent`, `Content-Type`, status codes, non-sensitive JSON keys
+  and values, well-known third-party hosts (`cdnjs.cloudflare.com`, `w3.org`...).
+  `Content-Length` is recomputed when the body changed.
+
+  ## Configuration
+
+  `burp-anon config --init` writes `~/.config/burp-anon/config.json`. Lists in it
+  are merged with the defaults; prefix a key with `!` to replace instead:
+
+  ```json
+  {
+    "terms": ["Acme Corp", "acme", "project-falcon"],
+    "keep_hosts": ["my-vps.example.net"],
+    "keep_private_ips": true,
+    "sensitive_key_substrings": ["employeeid"],
+    "nonsensitive_keys": ["name"],
+    "keep_cookies": ["lang"],
+    "secret_patterns": ["ACME-[A-Z0-9]{20}"],
+    "detect": {"phone": false}
+  }
+  ```
+
+  Flags override per run: `-t WORD`, `-k HOST`, `--keep-private-ips`,
+  `--disable phone`, `--no-update-content-length`, `--no-save` (one-shot, not
+  restorable), `--show-map` (prints the new mappings to stderr).
+
+  ## Caveats
+
+  - Free-text names (a person's name in a paragraph of HTML) are not detected
+    unless they sit in a field with a sensitive name. Add them with `-t`.
+  - Hostnames in free text are only mapped when the TLD is known (so `jquery.min.js`
+    is left alone). Host headers and URLs are always mapped.
+  - Base64-encoded or compressed bodies are not decoded. Let Burp show you the
+    decoded body before copying, or add a `secret_patterns` entry.
+  - The map file holds the originals. Treat `~/.burp-anon/` like a credential store.
+  - Always eyeball the output before pasting. This reduces risk; it does not
+    replace judgement.
+
+  ## Tests
+
+  ```bash
+  python3 -m unittest discover -s Utils/burp_anon/tests -v
+  ```

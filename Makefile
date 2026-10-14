@@ -1,7 +1,14 @@
 PY := .venv/bin/python
 PIP := .venv/bin/pip
 
-.PHONY: help setup venv ingest resync seed run test lint fmt audit up down logs rebuild
+# Where host runs keep SQLite. The app's own default is the container
+# volume, /data, which does not exist on a host; make targets that touch
+# the database (resync, seed, run) use ./data instead, git-ignored. An
+# exported DATA_PATH in your shell still wins.
+DATA_PATH ?= ./data
+export DATA_PATH
+
+.PHONY: help setup venv ingest pull resync seed run test lint fmt audit up down logs rebuild
 
 help:
 	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | \
@@ -18,7 +25,10 @@ venv: ## Create .venv and install dev dependencies
 ingest: ## Build content/ from the source repositories
 	$(PY) ingest.py
 
-resync: ## Re-sync content/ from upstream, then reseed SQLite
+pull: ## Fast-forward the source clones from their remotes (no ingest)
+	$(PY) -m ingestion.upstream
+
+resync: ## Pull the source clones, re-sync content/, then reseed SQLite
 	$(PY) resync.py
 
 seed: ## Upsert content/ into SQLite

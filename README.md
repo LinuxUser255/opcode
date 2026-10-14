@@ -9,8 +9,8 @@
 
 - [PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings)
 - [HackTricks](https://github.com/HackTricks-wiki/hacktricks)
-- [HTB-Scripts](https://github.com/LinuxUser255/HTB-Scripts)
-- [Web-Security-Academy-Series](https://github.com/LinuxUser255/Web-Security-Academy-Series)
+- [HTB-Scripts](https://gitlab.com/LinuxUser255/HTB-Scripts)
+- [Web-Security-Academy-Series](https://gitlab.com/LinuxUser255/Web-Security-Academy-Series)
 
 ### Runs locally on your machine, in Docker
 
@@ -38,7 +38,7 @@ anything to a target.
 
 ## Screenshots
 
-**Search** — one box over all 440 entries. Punctuation-dense payload
+**Search** — one box over all 800 entries. Punctuation-dense payload
 queries work verbatim, and every hit carries its category and source.
 
 ![Searching for RCE across the whole corpus](images/search-feature-demo-rce-lookup.png)
@@ -65,16 +65,18 @@ of modification that ingestion requires.
 
 ### What's in it
 
-**440 entries**, all web-app focused:
+**800 entries**, all web-app focused:
 
 | Category | Count | What it is |
 |---|---|---|
-| **Payloads** | 130 | Vulnerability classes — SQLi, XSS, SSRF, SSTI, XXE, CSRF, deserialization, file upload, IDOR … |
-| **Commands** | 268 | Web recon and exploitation steps, web servers and stacks (IIS, Tomcat, WordPress …) |
-| **Tools** | 42 | Per-tool cheat sheets and scripts — ffuf, gobuster, nmap, ripgrep, and more |
+| **Payloads** | 461 | Vulnerability classes — SQLi, XSS, SSRF, SSTI, XXE, CSRF, deserialization, file upload, IDOR … — plus PortSwigger lab notes and solvers |
+| **Commands** | 275 | Web recon and exploitation steps, web servers and stacks (IIS, Tomcat, WordPress …) |
+| **Tools** | 64 | Per-tool cheat sheets and scripts — ffuf, gobuster, nmap, ripgrep, and more |
 
-Sourced from PayloadsAllTheThings (129), HackTricks (260), HTB-Scripts
-(46), and pages written for Opcode itself (5).
+Sourced from PayloadsAllTheThings (129), HackTricks (262), HTB-Scripts
+(72), Web-Security-Academy-Series (331), and pages written for Opcode
+itself (6). Counts are from the snapshot committed on 2026-10-14; they
+move whenever upstream is re-synced.
 
 ### What you can do with it
 
@@ -132,6 +134,10 @@ being fetched beside it. Finished steps are skipped.
 `--skip-clone` uses only what is already on disk; `--no-docker` stops
 after generating content. `./scripts/setup.sh --help` lists everything.
 
+Because it never pulls, the setup script is for the first build only.
+Bringing upstream changes into an existing setup is `make resync` —
+see [Re-sync](#re-sync).
+
 The rest of this section is what the script does, in case you want to run
 the steps yourself or something goes wrong.
 
@@ -148,13 +154,18 @@ git clone https://github.com/HackTricks-wiki/hacktricks.git
 cd opcode
 ```
 
-That gives you 394 entries. The last two are personal repositories; add
-them if you have access:
+That gives you 397 entries. The last two are personal repositories hosted
+on **GitLab**; add them if you have access:
 
 ```bash
-git clone https://github.com/LinuxUser255/HTB-Scripts.git                 # +46 entries
-git clone https://github.com/LinuxUser255/Web-Security-Academy-Series.git # +331 entries
+git clone https://gitlab.com/LinuxUser255/HTB-Scripts.git                 # +72 entries
+git clone https://gitlab.com/LinuxUser255/Web-Security-Academy-Series.git # +331 entries
 ```
+
+Clone these two from GitLab, not from their GitHub copies: GitLab is where
+they are developed, the GitHub repositories are mirrors, and the re-sync
+step refuses to pull a clone whose `origin` is not the registered
+repository (SSH or HTTPS, either is fine).
 
 Each default is the directory name a plain `git clone` produces, so a
 sibling layout needs no configuration at all:
@@ -200,8 +211,8 @@ unset; it defaults to this repo's parent directory. The full set is
 > `python ingest.py`.
 
 A source that isn't on disk is skipped with a warning — Opcode builds fine
-with only some of them (without HackTricks, for example, you get 180
-entries instead of 440).
+with only some of them (without HackTricks, for example, you get 538
+entries instead of 800).
 
 ### 2. Generate the content
 
@@ -236,7 +247,7 @@ docker compose up --build -d     # build and start  (make up)
 docker compose down              # stop, keep data  (make down)
 docker compose logs -f           # follow logs      (make logs)
 docker compose ps                # check status
-curl localhost:8775/health       # {"entries":440,"ok":true}
+curl localhost:8775/health       # {"entries":800,"ok":true}
 ```
 
 Change the port with `PORT=9000 docker compose up -d`.
@@ -246,7 +257,8 @@ Change the port with `PORT=9000 docker compose up -d`.
 `content/` is baked into the image, so a content change needs a rebuild:
 
 ```bash
-make ingest                      # if the sources or authored/ changed
+make resync                      # pull upstream and re-sync content/
+make ingest                      # or: re-read the clones and authored/ as they are
 docker compose up --build -d     # (make rebuild)
 ```
 
@@ -266,8 +278,8 @@ Nothing is lost: the database is just a cache of `content/`.
 
 ```bash
 make ingest
-DATA_PATH=./data make seed
-DATA_PATH=./data make run
+make seed        # SQLite goes under ./data (the Makefile sets DATA_PATH)
+make run
 ```
 
 ---
@@ -289,20 +301,20 @@ normalization, attribution, and re-sync all apply to whatever is in scope.
 
 ## Where content comes from
 
-Opcode reads four source trees at ingest time. By default it looks for
-them as siblings of this repo:
+Opcode reads four cloned repositories at ingest time. By default it looks
+for them as siblings of this repo:
 
-| Path | Contributes | Override with |
-|---|---|---|
-| `../PayloadsAllTheThings` | Payloads (129) | `PAYLOADS_SRC` |
-| `../hacktricks` | Commands (260) | `HACKTRICKS_SRC` |
-| `../HTB-Scripts` | Tools and Commands (46) | `HTB_SCRIPTS_SRC` |
-| `../Web-Security-Academy-Series` | Payloads (331) | `WSA_SRC` |
+| Path | Contributes | Pulled from | Override with |
+|---|---|---|---|
+| `../PayloadsAllTheThings` | Payloads (129) | GitHub | `PAYLOADS_SRC` |
+| `../hacktricks` | Commands (262) | GitHub | `HACKTRICKS_SRC` |
+| `../HTB-Scripts` | Tools and Commands (72) | **GitLab** | `HTB_SCRIPTS_SRC` |
+| `../Web-Security-Academy-Series` | Payloads (331) | **GitLab** | `WSA_SRC` |
 
 Or point `HACKING_ROOT` at the directory holding them all. A source that
 is not on disk is skipped with a warning.
 
-`authored/` is the fourth source — content written for Opcode itself,
+`authored/` is the fifth source — content written for Opcode itself,
 which lives in this repo and needs no clone.
 
 **HTB-Scripts** is ingested whole: every file under `Cloud`, `Exploits`,
@@ -385,15 +397,47 @@ an edit needs a rebuild — see
 
 ## Re-sync
 
-Manual only. Nothing pulls upstream on a schedule.
+Manual only. Nothing pulls upstream on a schedule. `resync.py` is the one
+script that brings upstream changes in, and it runs on your host:
 
 ```bash
-python resync.py              # update content/ and SQLite
-python resync.py --no-seed    # update content/ only
+make resync                   # pull the clones, update content/, reseed SQLite
+make rebuild                  # then bake the new content/ into the image
+
+python resync.py --no-seed    # pull and update content/ only
+python resync.py --no-pull    # re-sync from the clones as they are (offline)
+make pull                     # pull the clones only, no ingest
 ```
 
-Re-sync is idempotent: with nothing changed upstream it writes no files and
-no rows, and it does not re-run normalization over unchanged content.
+It does four things in order, printing a report for each:
+
+1. **Pull.** Every clone is fast-forwarded from its `origin` — GitHub for
+   PayloadsAllTheThings and HackTricks, **GitLab** for HTB-Scripts and
+   Web-Security-Academy-Series. It never pulls over uncommitted changes,
+   never merges or rebases a diverged branch, and never pulls from a
+   remote other than the registered one; each of those is reported and the
+   clone is left alone. A blocked clone does not stop the run, but the
+   exit status is 1 so it cannot be missed.
+2. **Sync.** Entries whose upstream file changed are rebuilt; everything
+   else is untouched. Idempotent: with nothing new upstream it writes no
+   files and does not re-run normalization over unchanged content.
+3. **Inventory.** `TODO.md` is regenerated.
+4. **Seed.** SQLite is upserted from `content/`. `make resync` keeps it
+   under `./data`; running the script directly needs `DATA_PATH=./data`
+   or `--no-seed`, and it checks that up front rather than failing after
+   the pull. In Docker the rebuild reseeds on boot anyway.
+
+Then review and commit the result on `dev` — `content/` is git-tracked:
+
+```bash
+git status --short content/
+git add content/ TODO.md && git commit -m "content: re-sync from upstream"
+```
+
+[`documentation/content-sources.md`](documentation/content-sources.md)
+§7 walks through every status the pull step can report, and
+[`documentation/resync-troubleshooting.md`](documentation/resync-troubleshooting.md)
+explains each error message and its fix.
 
 **Conflicts are never resolved silently.** Each entry records the hash of
 the upstream file it came from and the hash of the body ingest produced. If

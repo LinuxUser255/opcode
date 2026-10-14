@@ -42,6 +42,11 @@ class Source:
             require attribution, so this is surfaced per entry.
         url_base: Prefix for building a link to the original file. Empty
             for locally authored content.
+        clone_url: The URL ``git clone`` fetches this repository from, and
+            the only remote :mod:`ingestion.upstream` will pull from. Empty
+            for locally authored content, which has no upstream. The two
+            personal repositories are hosted on GitLab; their GitHub copies
+            are mirrors and are deliberately not named here.
         root: Repository root on disk.
         content_root: Directory under ``root`` holding ingestable files.
         default_category: Category assigned to this source's pages.
@@ -66,6 +71,7 @@ class Source:
     root: Path
     content_root: Path
     default_category: str
+    clone_url: str = ""
     mdbook: bool = False
     skip_dirs: frozenset[str] = frozenset()
     skip_rel: frozenset[str] = frozenset()
@@ -105,6 +111,7 @@ PAYLOADS = Source(
     root=PAYLOADS_SRC,
     content_root=PAYLOADS_SRC,
     default_category="Payloads",
+    clone_url="https://github.com/swisskyrepo/PayloadsAllTheThings.git",
     skip_dirs=frozenset({"Images", ".github", ".git", "Intruder", "Files"}),
     # "_template_vuln" is the contribution boilerplate, not content, so it
     # is excluded here rather than reported as deferred web scope.
@@ -127,6 +134,7 @@ HACKTRICKS = Source(
     root=HACKTRICKS_SRC,
     content_root=HACKTRICKS_SRC / "src",
     default_category="Commands",
+    clone_url="https://github.com/HackTricks-wiki/hacktricks.git",
     mdbook=True,
     # "files" holds binary attachments (zip/pdf/tarballs), not pages.
     skip_dirs=frozenset({"banners", "images", ".git", "welcome", "todo", "files"}),
@@ -140,6 +148,11 @@ HACKTRICKS = Source(
 #: filter — the tree holds shell scripts with no extension at all and a
 #: ``.pth`` file that is really Python, so the contents decide, not the
 #: filename.
+#:
+#: The repository lives on GitLab; that is where it is cloned from and
+#: pulled from. ``url_base`` still points at the GitHub mirror because the
+#: committed snapshot's ``source_url`` values were built with it, and a
+#: change here is only picked up by entries that are rebuilt.
 HTB_SCRIPTS = Source(
     key="htb",
     repo="HTB-Scripts",
@@ -148,6 +161,7 @@ HTB_SCRIPTS = Source(
     root=HTB_SCRIPTS_SRC,
     content_root=HTB_SCRIPTS_SRC,
     default_category="Tools",
+    clone_url="https://gitlab.com/LinuxUser255/HTB-Scripts.git",
     skip_dirs=frozenset({".git", ".idea"}),
     only_dirs=frozenset({"Cloud", "Exploits", "Scanning", "Shells", "Utils", "Web"}),
     suffixes=frozenset(),
@@ -187,7 +201,8 @@ WSA_SUFFIXES = frozenset(
 #: work, so — like HTB-Scripts and ``authored/`` — it is ingested whole
 #: and never deferred to ``TODO.md`` (see :mod:`ingestion.webscope`). Its
 #: top-level directory is the vulnerability class, which lands these pages
-#: under the Payloads category alongside PayloadsAllTheThings.
+#: under the Payloads category alongside PayloadsAllTheThings. Hosted on
+#: GitLab, like HTB-Scripts; see the note there about ``url_base``.
 WSA = Source(
     key="wsa",
     repo="Web-Security-Academy-Series",
@@ -196,6 +211,7 @@ WSA = Source(
     root=WSA_SRC,
     content_root=WSA_SRC,
     default_category="Payloads",
+    clone_url="https://gitlab.com/LinuxUser255/Web-Security-Academy-Series.git",
     skip_dirs=frozenset({".git", ".idea"}),
     # Root-level repo guidance and link lists, not reference content —
     # excluded the same way each source's README is.
