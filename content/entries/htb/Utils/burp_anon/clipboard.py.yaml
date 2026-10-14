@@ -1,0 +1,53 @@
+id: htb/Utils/burp_anon/clipboard.py
+title: clipboard.py
+category: Tools
+tool: null
+vuln_class: Utils
+tags:
+- htb
+- utils
+- python
+source_repo: HTB-Scripts
+source_path: Utils/burp_anon/clipboard.py
+source_url: https://github.com/LinuxUser255/HTB-Scripts/blob/main/Utils/burp_anon/clipboard.py
+source_license: GPL-3.0-or-later
+upstream_hash: e84f569ef199b930582e21df00da3790630f0d4bf086657eb12b4bf4fd3f5f1d
+ingest_hash: 7754797705686431071240090429dc0cd079ddf4622a3edd3c0ab600851f81a7
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  # clipboard.py
+
+  ```python
+  """Minimal cross-platform clipboard access (macOS, X11, Wayland, Windows)."""
+  import platform
+  import shutil
+  import subprocess
+
+  _SYS = platform.system()
+
+
+  def _cmds():
+      if _SYS == "Darwin":
+          return (["pbpaste"], ["pbcopy"])
+      if _SYS == "Windows":
+          return (["powershell", "-NoProfile", "-Command", "Get-Clipboard"], ["clip"])
+      if shutil.which("wl-paste") and shutil.which("wl-copy"):
+          return (["wl-paste", "--no-newline"], ["wl-copy"])
+      if shutil.which("xclip"):
+          return (["xclip", "-selection", "clipboard", "-o"], ["xclip", "-selection", "clipboard"])
+      if shutil.which("xsel"):
+          return (["xsel", "--clipboard", "--output"], ["xsel", "--clipboard", "--input"])
+      raise SystemExit("no clipboard tool found (install xclip, xsel or wl-clipboard)")
+
+
+  def read():
+      paste, _ = _cmds()
+      return subprocess.run(paste, capture_output=True, check=True).stdout.decode("utf-8", "replace")
+
+
+  def write(text):
+      _, copy = _cmds()
+      subprocess.run(copy, input=text.encode("utf-8"), check=True)
+  ```

@@ -1,0 +1,34 @@
+id: htb/Utils/burp_anon/__init__.py
+title: __init__.py
+category: Tools
+tool: null
+vuln_class: Utils
+tags:
+- htb
+- utils
+- python
+source_repo: HTB-Scripts
+source_path: Utils/burp_anon/__init__.py
+source_url: https://github.com/LinuxUser255/HTB-Scripts/blob/main/Utils/burp_anon/__init__.py
+source_license: GPL-3.0-or-later
+upstream_hash: 8d570de90eed98edd228ea382574e1627feb1cf019c0515aec5f856d212fa829
+ingest_hash: 1e0348e4dd2a7a36f1701351307eb87e06a9d03e0370a95bdd06803cd613b465
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  # __init__.py
+
+  ```python
+  """burp_anon - pseudonymize sensitive data in Burp Suite requests/responses.
+
+  Consistent, reversible redaction so HTTP traffic can be shared with an LLM
+  without leaking client data. See README.md for usage.
+  """
+  from .mapping import Mapping
+  from .config import load_config, DEFAULT_CONFIG
+  from .anonymizer import Anonymizer
+
+  __version__ = "0.1.0"
+  __all__ = ["Mapping", "Anonymizer", "load_config", "DEFAULT_CONFIG", "__version__"]
+  ```

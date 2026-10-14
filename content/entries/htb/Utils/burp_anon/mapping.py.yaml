@@ -1,0 +1,117 @@
+id: htb/Utils/burp_anon/mapping.py
+title: mapping.py
+category: Tools
+tool: null
+vuln_class: Utils
+tags:
+- htb
+- utils
+- python
+source_repo: HTB-Scripts
+source_path: Utils/burp_anon/mapping.py
+source_url: https://github.com/LinuxUser255/HTB-Scripts/blob/main/Utils/burp_anon/mapping.py
+source_license: GPL-3.0-or-later
+upstream_hash: 6efde3f571a237dd49fae83d6c058205a94543048d7b6931070a99ebbeb3db6a
+ingest_hash: f0a126a5ae4aa766e62638effdfb33dfa19b71506e77bc7dcf0ef113af0b9803
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  # mapping.py
+
+  ```python
+  """Persistent, consistent, reversible pseudonym store.
+
+  Every original value that gets redacted is mapped to exactly one placeholder
+  for the lifetime of a session (map file). The same host/token/email seen in
+  twenty requests always becomes the same placeholder, so an LLM can still
+  reason about relationships between values. The map file is the only place
+  the originals live, so guard it (it is written mode 0600).
+  """
+  import json
+  import os
+  import re
+  from pathlib import Path
+
+
+  class Mapping:
+      def __init__(self, path=None):
+          self.path = Path(path).expanduser() if path else None
+          self.forward = {}   # category -> {original: placeholder}
+          self.reverse = {}   # placeholder -> original
+          self.counters = {}  # category -> last counter used
+          self.dirty = False
+          self._restore_re = None
+          if self.path and self.path.exists():
+              self.load()
+
+      # ---- persistence -----------------------------------------------------
+      def load(self):
+          data = json.loads(self.path.read_text(encoding="utf-8"))
+          self.forward = data.get("forward", {})
+          self.counters = data.get("counters", {})
+          self.reverse = {ph: orig for cat in self.forward.values() for orig, ph in cat.items()}
+          self._restore_re = None
+
+      def save(self):
+          if not self.path or not self.dirty:
+              return
+          self.path.parent.mkdir(parents=True, exist_ok=True)
+          tmp = self.path.with_name(self.path.name + ".tmp")
+          payload = {"forward": self.forward, "counters": self.counters}
+          tmp.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+          os.chmod(tmp, 0o600)
+          tmp.replace(self.path)
+          self.dirty = False
+
+      def clear(self):
+          self.forward, self.reverse, self.counters = {}, {}, {}
+          self.dirty = True
+          self._restore_re = None
+
+      # ---- lookup ----------------------------------------------------------
+      def is_placeholder(self, value):
+          return value in self.reverse
+
+      def get(self, category, original, make):
+          """Return the placeholder for `original` in `category`, creating it if
+          needed. `make(n)` builds a placeholder from the per-category counter."""
+          if original in self.reverse:          # already a placeholder: leave it
+              return original
+          cat = self.forward.setdefault(category, {})
+          if original in cat:
+              return cat[original]
+          n = self.counters.get(category, 0) + 1
+          self.counters[category] = n
+          ph = make(n)
+          cat[original] = ph
+          self.reverse[ph] = original
+          self.dirty = True
+          self._restore_re = None
+          return ph
+
+      def __len__(self):
+          return len(self.reverse)
+
+      def entries(self):
+          for cat, pairs in sorted(self.forward.items()):
+              for orig, ph in pairs.items():
+                  yield cat, orig, ph
+
+      # ---- restore ---------------------------------------------------------
+      def restore(self, text):
+          """Replace every known placeholder in `text` with its original value."""
+          if not self.reverse:
+              return text
+          if self._restore_re is None:
+              parts = []
+              for ph in sorted(self.reverse, key=len, reverse=True):
+                  pat = re.escape(ph)
+                  if ph[0].isalnum():
+                      pat = r"(?<![A-Za-z0-9])" + pat
+                  if ph[-1].isalnum():
+                      pat = pat + r"(?![A-Za-z0-9])"
+                  parts.append(pat)
+              self._restore_re = re.compile("|".join(parts))
+          return self._restore_re.sub(lambda m: self.reverse.get(m.group(0), m.group(0)), text)
+  ```

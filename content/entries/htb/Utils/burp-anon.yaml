@@ -1,0 +1,34 @@
+id: htb/Utils/burp-anon
+title: burp-anon
+category: Tools
+tool: burp
+vuln_class: Utils
+tags:
+- htb
+- utils
+- burp
+- python
+source_repo: HTB-Scripts
+source_path: Utils/burp-anon
+source_url: https://github.com/LinuxUser255/HTB-Scripts/blob/main/Utils/burp-anon
+source_license: GPL-3.0-or-later
+upstream_hash: 4b6f2df0ca8f32400eafec1703a29a1937d13b38e85c44ffd125d7f64436e3dc
+ingest_hash: 32caa72b84b018cabac17021bff1ba3ab27649ca86decf349786b93ad84a4a17
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  # burp-anon
+
+  ```python
+  #!/usr/bin/env python3
+  """Launcher for the burp_anon package living next to this file."""
+  import os
+  import sys
+
+  sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+  from burp_anon.cli import main  # noqa: E402
+
+  if __name__ == "__main__":
+      sys.exit(main())
+  ```
