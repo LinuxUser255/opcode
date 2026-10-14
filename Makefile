@@ -1,6 +1,13 @@
 PY := .venv/bin/python
 PIP := .venv/bin/pip
 
+# Where host runs keep SQLite. The app's own default is the container
+# volume, /data, which does not exist on a host; make targets that touch
+# the database (resync, seed, run) use ./data instead, git-ignored. An
+# exported DATA_PATH in your shell still wins.
+DATA_PATH ?= ./data
+export DATA_PATH
+
 .PHONY: help setup venv ingest pull resync seed run test lint fmt audit up down logs rebuild
 
 help:

@@ -428,11 +428,15 @@ its counts, which is normal and is part of the commit in 7.5.
 `content/` is upserted into SQLite by stable id and rows whose entry no
 longer exists are pruned. This is the same unconditional seed the app
 runs on every boot, so in Docker it is redundant — the rebuild in 7.5
-reseeds. On the host it needs a writable database directory:
+reseeds. On the host it needs a writable database directory. The app's
+default, `/data`, is the container volume and does not exist on a host,
+so `resync.py` checks `DATA_PATH` **before** pulling anything and stops
+with the fix if the seed could not succeed:
 
 ```bash
-DATA_PATH=./data make resync      # ./data is git-ignored
-python resync.py --no-seed        # or skip it
+make resync                       # the Makefile sets DATA_PATH=./data (git-ignored)
+DATA_PATH=./data python resync.py # running the script directly
+python resync.py --no-seed        # or skip the seed
 ```
 
 ### 7.5 Review, commit, rebuild

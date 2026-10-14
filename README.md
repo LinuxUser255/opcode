@@ -278,8 +278,8 @@ Nothing is lost: the database is just a cache of `content/`.
 
 ```bash
 make ingest
-DATA_PATH=./data make seed
-DATA_PATH=./data make run
+make seed        # SQLite goes under ./data (the Makefile sets DATA_PATH)
+make run
 ```
 
 ---
@@ -422,8 +422,10 @@ It does four things in order, printing a report for each:
    else is untouched. Idempotent: with nothing new upstream it writes no
    files and does not re-run normalization over unchanged content.
 3. **Inventory.** `TODO.md` is regenerated.
-4. **Seed.** SQLite is upserted from `content/`. On the host, set
-   `DATA_PATH=./data`; in Docker the rebuild reseeds on boot anyway.
+4. **Seed.** SQLite is upserted from `content/`. `make resync` keeps it
+   under `./data`; running the script directly needs `DATA_PATH=./data`
+   or `--no-seed`, and it checks that up front rather than failing after
+   the pull. In Docker the rebuild reseeds on boot anyway.
 
 Then review and commit the result on `dev` — `content/` is git-tracked:
 

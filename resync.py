@@ -22,8 +22,11 @@ steps, in order:
    is idempotent — with nothing new upstream it writes no files.
 3. **Inventory.** ``TODO.md`` is regenerated with what was deferred.
 4. **Seed.** SQLite is upserted from ``content/`` unless ``--no-seed``
-   is given. On the host, point ``DATA_PATH`` at a writable directory
-   (``DATA_PATH=./data``); the default is the container's volume.
+   is given. ``DATA_PATH`` says where; its default is the container's
+   volume, ``/data``, which does not exist on a host, so the script
+   checks it is writable **before** doing any work and stops with the
+   fix (``DATA_PATH=./data``, which ``make`` sets for you, or
+   ``--no-seed``) rather than failing after the pull and sync.
 
 An entry whose upstream file changed *after* its body was edited locally
 is **flagged for manual review** and left untouched; it is listed at the
@@ -41,13 +44,55 @@ from __future__ import annotations
 
 import argparse
 import logging
+import os
 import sys
 from pathlib import Path
 
+from app.config import DATA_PATH
 from app.db import init_db
 from app.seed import seed_content
 from ingestion import todo, upstream
 from ingestion.pipeline import sync
+
+
+def unwritable_reason(data_path: Path) -> str | None:
+    """Explain why SQLite could not be created under ``data_path``, if so.
+
+    The directory need not exist yet — :func:`app.db.connect` creates it —
+    but its nearest existing ancestor must be writable by this process.
+
+    Args:
+        data_path: The directory the database file goes in.
+
+    Returns:
+        A message naming the obstacle, or None when seeding can proceed.
+    """
+    probe = data_path
+    while not probe.exists():
+        probe = probe.parent
+    if probe != data_path and not probe.is_dir():
+        return f"{probe} is not a directory"
+    if not os.access(probe, os.W_OK):
+        return f"{probe} is not writable by this user"
+    return None
+
+
+def _require_seed_target() -> None:
+    """Stop before any work if the seed step would fail at the end.
+
+    Raises:
+        SystemExit: With the obstacle and both ways around it.
+    """
+    reason = unwritable_reason(DATA_PATH)
+    if reason is None:
+        return
+    sys.exit(
+        f"error: cannot seed SQLite under DATA_PATH={DATA_PATH}: {reason}.\n"
+        "The default is the container's volume. On the host, either point\n"
+        "DATA_PATH at a writable directory or skip the seed step:\n"
+        "  DATA_PATH=./data python resync.py    (make resync does this)\n"
+        "  python resync.py --no-seed"
+    )
 
 
 def _parse_args() -> argparse.Namespace:
@@ -87,6 +132,8 @@ def main() -> None:
     """Pull, re-sync the snapshot and, unless told otherwise, reseed SQLite."""
     args = _parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    if not args.no_seed:
+        _require_seed_target()
 
     blocked = 0 if args.no_pull else _pull()
     report = sync(args.content)
