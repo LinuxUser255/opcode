@@ -103,7 +103,7 @@ class PullResult:
             )
         if self.status == "up-to-date":
             return f"  {self.source}: up to date at {self.after[:7]}"
-        return f"  {self.source}: {self.status} — {self.detail}"
+        return f"  {self.source}: {self.status} - {self.detail}"
 
 
 @dataclass
@@ -210,7 +210,7 @@ def _dirty_detail(status_lines: str) -> str:
     paths = [line.strip().split(None, 1)[-1] for line in status_lines.splitlines()]
     shown = ", ".join(paths[:5])
     if len(paths) > 5:
-        shown += f", … ({len(paths)} paths)"
+        shown += f", ... ({len(paths)} paths)"
     return f"uncommitted changes ({shown}); commit, stash, or discard them first"
 
 

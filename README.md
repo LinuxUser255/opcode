@@ -435,8 +435,9 @@ git add content/ TODO.md && git commit -m "content: re-sync from upstream"
 ```
 
 [`documentation/content-sources.md`](documentation/content-sources.md)
-§7 walks through every status the pull step can report and what to do
-about each.
+§7 walks through every status the pull step can report, and
+[`documentation/resync-troubleshooting.md`](documentation/resync-troubleshooting.md)
+explains each error message and its fix.
 
 **Conflicts are never resolved silently.** Each entry records the hash of
 the upstream file it came from and the hash of the body ingest produced. If

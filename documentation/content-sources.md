@@ -439,6 +439,9 @@ DATA_PATH=./data python resync.py # running the script directly
 python resync.py --no-seed        # or skip the seed
 ```
 
+If a run stops here, or any other message is unclear, see
+[`resync-troubleshooting.md`](resync-troubleshooting.md).
+
 ### 7.5 Review, commit, rebuild
 
 `content/` is git-tracked, so the result of a re-sync is an ordinary diff

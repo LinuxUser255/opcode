@@ -91,7 +91,8 @@ def _require_seed_target() -> None:
         "The default is the container's volume. On the host, either point\n"
         "DATA_PATH at a writable directory or skip the seed step:\n"
         "  DATA_PATH=./data python resync.py    (make resync does this)\n"
-        "  python resync.py --no-seed"
+        "  python resync.py --no-seed\n"
+        "See documentation/resync-troubleshooting.md"
     )
 
 
