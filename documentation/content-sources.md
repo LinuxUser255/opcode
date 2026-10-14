@@ -19,18 +19,19 @@ Content moves in one direction, and it crosses from "your machine" to
    HOST — only when you run it              CONTAINER — at runtime
    ───────────────────────────────          ──────────────────────────
 
-   ../PayloadsAllTheThings   ┐
-   ../hacktricks             │
-   ../HTB-Scripts            ├─▶ ingest.py ─▶ content/entries/*.yaml
-   authored/                 ┘                │   git-tracked
-                                              │
-                                              │   COPY, at image build
-                                              ▼
-                                            SQLite (a cache) ─▶ Flask routes
+   ../PayloadsAllTheThings        ┐
+   ../hacktricks                  │
+   ../HTB-Scripts                 ├─▶ ingest.py ─▶ content/entries/*.yaml
+   ../Web-Security-Academy-Series │   resync.py    │   git-tracked
+   authored/                      ┘                │
+         ▲                                         │   COPY, at image build
+         │ git pull (resync.py only)               ▼
+   GitHub / GitLab                               SQLite (a cache) ─▶ Flask routes
 ```
 
 - `ingest.py` runs **on your host**, by hand, and writes a snapshot of
-  YAML files into `content/`.
+  YAML files into `content/`. `resync.py` does the same after first
+  pulling the clones forward (§7).
 - `content/` is **committed to git**. It is the only content the app ever
   sees.
 - The Docker image `COPY`s `content/` in. The container has no access to
@@ -97,18 +98,25 @@ have to set the variable yourself.
 
 ## 3. What each source contributes
 
-Counts are from the snapshot currently committed to this repo
-(440 entries total).
+Counts are from the snapshot committed to this repo on 2026-10-14
+(800 entries total). They move whenever upstream is re-synced.
 
-| Source | Id prefix | Category | Entries | License |
-|---|---|---|---|---|
-| PayloadsAllTheThings | `patt` | Payloads | 129 | MIT |
-| HackTricks | `hacktricks` | Commands | 260 | CC BY-NC 4.0 |
-| HTB-Scripts | `htb` | Tools | 46 | GPL-3.0-or-later |
-| Opcode authored | `opcode` | Tools | 5 | GPL-3.0-or-later |
+| Source | Id prefix | Category | Entries | License | Hosted on |
+|---|---|---|---|---|---|
+| PayloadsAllTheThings | `patt` | Payloads | 129 | MIT | GitHub |
+| HackTricks | `hacktricks` | Commands | 262 | CC BY-NC 4.0 | GitHub |
+| HTB-Scripts | `htb` | Tools and Commands | 72 | GPL-3.0-or-later | **GitLab** |
+| Web-Security-Academy-Series | `wsa` | Payloads | 331 | GPL-3.0-or-later | **GitLab** |
+| Opcode authored | `opcode` | Tools | 6 | GPL-3.0-or-later | this repo |
 
-Only the first two are public. Without HTB-Scripts you get 394 entries;
-`authored/` always works, because it ships inside this repo.
+Only the first two are public. Without the two personal repositories you
+get 397 entries; `authored/` always works, because it ships inside this
+repo.
+
+The two personal repositories are **developed on GitLab**. Their GitHub
+repositories are mirrors, and the pull step in §7 refuses to update a
+clone whose `origin` is a mirror rather than the registered repository.
+Clone them from GitLab (SSH or HTTPS, either is accepted).
 
 **No two entries may share a body.** A tree that duplicates another
 source's material would put byte-identical pages in the corpus under
@@ -209,6 +217,12 @@ It is safe to re-run. It **never** pulls, overwrites or deletes an
 existing clone, and skips any step already done. `--skip-clone` uses only
 what is on disk; `--no-docker` stops after generating `content/`.
 
+That makes it a first-build tool. Once the clones exist, bringing new
+upstream commits in is the job of `resync.py` — see §7. The clone URLs in
+the script are a copy of each source's `clone_url` in
+`ingestion/sources.py` (bash cannot import it);
+`tests/test_upstream.py` fails if the two lists drift.
+
 By hand:
 
 ```bash
@@ -259,16 +273,119 @@ empty search page, because an app with no content must not look healthy.
 
 ## 7. Updating from upstream
 
-Nothing pulls on a schedule. You update when you choose:
+Nothing pulls on a schedule, and the running app never pulls at all. You
+update when you choose, on your host, with one command:
 
 ```bash
-cd ../hacktricks && git pull
-cd ../Opcode && make resync      # re-sync content/, then reseed SQLite
-make rebuild                      # if you run it in Docker
+make resync        # = .venv/bin/python resync.py
+make rebuild       # then, if you run Opcode in Docker
 ```
 
-`make resync` is idempotent and protects local edits. Four guarantees,
-each covered by a test in `tests/test_pipeline.py`:
+`resync.py` is **the** script responsible for bringing upstream changes
+into Opcode. It does four things, in this order, and prints a report for
+each. The rest of this section walks through them.
+
+| Step | Module | What it touches |
+|---|---|---|
+| 7.1 Pull | `ingestion/upstream.py` | the clones under `HACKING_ROOT` |
+| 7.2 Sync | `ingestion/pipeline.py` | `content/entries/**.yaml` |
+| 7.3 Inventory | `ingestion/todo.py` | `TODO.md` |
+| 7.4 Seed | `app/seed.py` | SQLite |
+
+Variants:
+
+```bash
+python resync.py --no-seed    # 7.1–7.3 only
+python resync.py --no-pull    # 7.2–7.4 only: offline, or you pulled by hand
+make pull                     # 7.1 only (python -m ingestion.upstream)
+```
+
+### 7.1 Pull the clones
+
+For every registered source, the clone on disk is brought up to date on
+its **current branch**, from its **`origin`**, by **fast-forward only**.
+Per clone it is exactly this, with safety checks around it:
+
+```bash
+git -C ../hacktricks fetch origin
+git -C ../hacktricks merge --ff-only @{u}
+```
+
+Where each one is pulled from:
+
+| Source | Clone on disk | `origin` must be |
+|---|---|---|
+| PayloadsAllTheThings | `../PayloadsAllTheThings` | `https://github.com/swisskyrepo/PayloadsAllTheThings.git` |
+| HackTricks | `../hacktricks` | `https://github.com/HackTricks-wiki/hacktricks.git` |
+| HTB-Scripts | `../HTB-Scripts` | `https://gitlab.com/LinuxUser255/HTB-Scripts.git` |
+| Web-Security-Academy-Series | `../Web-Security-Academy-Series` | `https://gitlab.com/LinuxUser255/Web-Security-Academy-Series.git` |
+| Opcode authored | `authored/` | never pulled — it lives in this repo |
+
+The registered URL is `Source.clone_url` in `ingestion/sources.py`. The
+check compares host and path only, so an SSH remote
+(`git@gitlab.com:LinuxUser255/HTB-Scripts.git`) matches the HTTPS URL
+above. A second remote named anything else (a `github` mirror remote,
+say) is ignored; only `origin` is consulted.
+
+**What the pull step will never do.** These rules mirror the re-sync
+guarantees in 7.2, and each has a test in `tests/test_upstream.py`:
+
+- **Never pull over local work.** A clone with uncommitted *or untracked*
+  files is skipped. Untracked files matter because ingestion reads the
+  clone directory exactly as it is: a stray file in a clone would enter
+  `content/` as if it were upstream material. (That has happened — a
+  test run once wrote fixture files into the real
+  Web-Security-Academy-Series checkout, and three corrupted entries sat in
+  the committed snapshot until the next re-sync. `tests/conftest.py` now
+  refuses to write outside its sandbox.)
+- **Never merge or rebase.** A branch that has diverged from its upstream
+  is reported and left alone. Only a fast-forward is accepted.
+- **Never pull from the wrong place.** A clone whose `origin` is not the
+  registered repository is skipped, even though the pull would succeed.
+  This is what keeps the two GitLab-hosted repositories from being
+  updated from their GitHub mirrors.
+- **Never hang on a password prompt.** Git is run with
+  `GIT_TERMINAL_PROMPT=0`, so a private repository you cannot reach is a
+  reported failure, not a stuck terminal.
+
+**Reading the report.** One line per source:
+
+```
+pull: local=1, up-to-date=2, updated=2
+  Opcode (authored): local — not a clone; nothing to pull
+  PayloadsAllTheThings: up to date at 3ac2790
+  HackTricks: updated f8ce187 -> c4db002 (606 commit(s) from origin/master)
+  HTB-Scripts: updated 99f1a2b -> 007c8b8 (5 commit(s) from origin/main)
+  Web-Security-Academy-Series: up to date at cad69c5
+```
+
+Every status, and what to do about it:
+
+| Status | Meaning | What to do |
+|---|---|---|
+| `updated` | Fast-forwarded; the line shows old → new commit and the count. | Nothing. |
+| `up-to-date` | Already at `origin`'s head. | Nothing. |
+| `local` | `authored/`; there is nothing to pull. | Nothing. |
+| `dirty` | Uncommitted or untracked files in the clone; the first few are listed. | Look: `git -C ../<repo> status`. Commit, stash, or discard them, then re-run. Do not ingest a dirty clone. |
+| `diverged` | Local commits that are not on `origin`. | For your own repositories, push them. Otherwise move them to a branch and reset the tracking branch to `origin`. Re-run. |
+| `wrong-remote` | `origin` is not the registered repository (the line shows both). | `git -C ../HTB-Scripts remote set-url origin https://gitlab.com/LinuxUser255/HTB-Scripts.git`, then re-run. |
+| `not-a-checkout` | The directory exists but has no `.git`. | It is a copy, not a clone. Replace it with a clone, or point the source's env var at a real one. |
+| `missing` | The directory does not exist. | Clone it (`./scripts/setup.sh` does), or set the env var (§2). |
+| `failed` | Git itself failed: no network, no access, no upstream branch configured. The git message is printed. | Fix the cause and re-run. For a private repository you do not have access to, this is expected and harmless. |
+
+A blocked clone does **not** stop the run. The other clones are still
+pulled, and 7.2 still syncs every source from the checkout as it is on
+disk — so an entry from a `dirty` or `failed` clone is simply not updated
+that run. The process exits with status 1 at the end whenever a clone was
+blocked, so `make resync` shows an error rather than a stale source
+passing for a clean run.
+
+### 7.2 Re-sync `content/`
+
+`ingestion.pipeline.sync` walks every clone and rebuilds exactly the
+entries whose upstream file changed. It is idempotent and protects local
+edits. Four guarantees, each covered by a test in
+`tests/test_pipeline.py`:
 
 1. **Idempotent.** If a file's upstream hash is unchanged it is skipped
    *before* any cleaning or normalization. A no-op sync rewrites nothing.
@@ -281,10 +398,78 @@ each covered by a test in `tests/test_pipeline.py`:
    kept.
 4. **Upsert by stable id**, so a re-run cannot duplicate entries.
 
-Flagged entries are listed at the end of the run and on `/about`. Resolve
-one by editing its file under `content/entries/` and clearing
-`flagged_for_review`, or delete the file to take upstream's version next
-sync.
+The report is one line of tallies followed by anything that needs you:
+
+```
+created=28, updated=60, unchanged=712, flagged=0, stale=0, unreadable=1, normalized_blocks=1, deferred=859
+
+1 unreadable (not valid UTF-8; skipped):
+  wsa/file-upload-vulnerabilities/lab-06/polygot.php
+```
+
+- **flagged** — upstream changed under a local edit. Listed here and on
+  `/about`. Resolve one by editing its file under `content/entries/` and
+  clearing `flagged_for_review` (set `ingest_hash` to empty to keep
+  protecting it), or delete the file to take upstream's version next sync.
+- **stale** — the upstream file is gone; the entry is kept. Delete the
+  YAML file yourself if you agree it should go.
+- **unreadable** — not valid UTF-8; skipped and named. The `polygot.php`
+  above is a known one and is expected on every run.
+- **deferred** — out of web scope; inventoried in `TODO.md` (§3).
+
+### 7.3 Regenerate `TODO.md`
+
+Rewritten on every run from what 7.2 deferred. It is generated; do not
+edit it by hand. A re-sync that pulls new upstream chapters usually moves
+its counts, which is normal and is part of the commit in 7.5.
+
+### 7.4 Seed SQLite
+
+`content/` is upserted into SQLite by stable id and rows whose entry no
+longer exists are pruned. This is the same unconditional seed the app
+runs on every boot, so in Docker it is redundant — the rebuild in 7.5
+reseeds. On the host it needs a writable database directory:
+
+```bash
+DATA_PATH=./data make resync      # ./data is git-ignored
+python resync.py --no-seed        # or skip it
+```
+
+### 7.5 Review, commit, rebuild
+
+`content/` is git-tracked, so the result of a re-sync is an ordinary diff
+to read before it is committed:
+
+```bash
+git status --short content/          # created (??) and updated (M) entries
+git diff --stat content/ TODO.md
+git diff content/entries/hacktricks/pentesting-web/some-page.md.yaml
+make test
+```
+
+Then, on `dev` (never `main` — see `git-workflow.md`):
+
+```bash
+git add content/ TODO.md
+git commit -m "content: re-sync from upstream (2026-10-14)"
+make rebuild                         # bake the new content/ into the image
+```
+
+The rebuild does not touch the `app-data` volume; the app reseeds from
+the new `content/` on boot.
+
+### 7.6 Updating by hand
+
+If you would rather drive git yourself — to inspect what is incoming
+first, say — the pull step is just git, and `--no-pull` lets resync take
+the clones as you left them:
+
+```bash
+git -C ../hacktricks fetch origin
+git -C ../hacktricks log --oneline HEAD..@{u}      # what is coming
+git -C ../hacktricks merge --ff-only @{u}
+python resync.py --no-pull
+```
 
 ---
 
@@ -293,8 +478,14 @@ sync.
 ```bash
 # how many entries, and from where
 find content/entries -name '*.yaml' | wc -l
-for k in patt hacktricks htb opcode; do
+for k in patt hacktricks htb wsa opcode; do
   printf '%-12s %s\n' "$k" "$(find content/entries/$k -name '*.yaml' 2>/dev/null | wc -l)"
+done
+
+# how far each clone is behind its remote, without pulling
+for d in ../PayloadsAllTheThings ../hacktricks ../HTB-Scripts ../Web-Security-Academy-Series; do
+  git -C "$d" fetch --quiet origin
+  printf '%-32s behind %s\n' "$d" "$(git -C "$d" rev-list --count HEAD..@{u})"
 done
 
 # what ingestion deliberately left out, and why
@@ -311,11 +502,15 @@ curl -s localhost:8775/health
 ## 9. Summary
 
 - Source repos are expected as **siblings of the Opcode repo**; override
-  with `PAYLOADS_SRC`, `HACKTRICKS_SRC`, `HTB_SCRIPTS_SRC`, or move the
-  lot with `HACKING_ROOT`.
+  with `PAYLOADS_SRC`, `HACKTRICKS_SRC`, `HTB_SCRIPTS_SRC`, `WSA_SRC`, or
+  move the lot with `HACKING_ROOT`.
 - They are read **only by `ingest.py` / `resync.py`, on your host, when
   you ask**. The `app` package never imports `ingestion` and never opens
   a source repo.
+- **`resync.py` is the update path**: it pulls each clone forward
+  (fast-forward only, never over local changes, only from the registered
+  remote — GitLab for the two personal repositories), re-syncs
+  `content/`, regenerates `TODO.md`, and reseeds. `setup.sh` never pulls.
 - The committed `content/` snapshot is the app's only content. SQLite is
   a disposable cache of it, re-seeded on every boot.
 - A missing source is skipped with a warning; an empty `content/` is a

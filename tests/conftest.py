@@ -139,7 +139,19 @@ def _write(path: Path, text: str) -> None:
 
 
 def build_sources() -> None:
-    """Create the synthetic upstream trees the ingestion tests read."""
+    """Create the synthetic upstream trees the ingestion tests read.
+
+    Raises:
+        AssertionError: If any source resolves outside the sandbox. That
+            means ``app.config`` was imported before the environment above
+            was set, and writing would overwrite the real clones — which
+            has happened once, and left fixture text in a real checkout.
+    """
+    sandbox = _TMP.resolve()
+    for source in sources.ALL_SOURCES:
+        assert source.root.is_relative_to(
+            sandbox
+        ), f"{source.repo} resolves outside the test sandbox: {source.root}"
     payloads = sources.PAYLOADS.content_root
     _write(payloads / "SQL Injection" / "MySQL Injection.md", PAYLOAD_PAGE)
     _write(payloads / "README.md", "# index\nskip me\n")

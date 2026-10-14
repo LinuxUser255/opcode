@@ -80,7 +80,7 @@ target. Green in CI means exactly what a clean local run means.
 
 | Job | Checks | Gates the merge |
 |---|---|---|
-| `test` | `pytest` (synthetic source trees; no clones needed) | yes |
+| `test` | `pytest` (synthetic source trees and throwaway git repositories; no clones and no network needed — `git` is installed into the slim image for the pull tests) | yes |
 | `lint` | `black --check`, `isort --check`, `flake8`, `mypy`, `bandit` | yes |
 | `audit` | `pip-audit` on the pinned runtime deps | no — `allow_failure: true`, so a new upstream advisory shows a visible warning on every pipeline without blocking an unrelated merge. Flip it to `false` in `.gitlab-ci.yml` for a hard gate. |
 

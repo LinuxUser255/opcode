@@ -14,9 +14,12 @@ out of scope: Opcode stores nothing the user types.
 - Python 3.12, Flask, Waitress, stdlib `sqlite3`, `markdown` +
   `pymdownx.tasklist`, Pygments, PyYAML
 - One container (`docker-compose.yml`), port **8775**
-- No auth, no telemetry, **no outbound HTTP at all**. There is no
-  intentional network exception; keep it that way. Templates load no CDN
-  assets (`tests/test_routes.py` asserts this).
+- No auth, no telemetry, **no outbound HTTP at all** from the app. There
+  is no network exception in the container; keep it that way. Templates
+  load no CDN assets (`tests/test_routes.py` asserts this). The only
+  network activity anywhere in the repo is `ingestion/upstream.py`
+  running `git fetch` on the **host**, by hand, through `resync.py`; the
+  container never runs it and `app` never imports it.
 - Templates in `app/templates/`, CSS/JS in `app/static/` (no frontend build)
 - Corpus in `content/` (git-tracked, generated); SQLite in the `app-data`
   volume
@@ -24,12 +27,14 @@ out of scope: Opcode stores nothing the user types.
 ### Data flow
 
 ```
-source repos ──ingestion/──▶ content/entries/**.yaml ──app/seed.py──▶ SQLite ──▶ routes
-  (host only)                 (git-tracked snapshot)      (upsert)
+GitHub/GitLab ──git pull──▶ source repos ──ingestion/──▶ content/entries/**.yaml ──app/seed.py──▶ SQLite ──▶ routes
+  (resync.py only)           (host only)                 (git-tracked snapshot)      (upsert)
 ```
 
 The direction is one-way. **Routes never open `content/` or a source
-repo**, and the `app` package never imports `ingestion`.
+repo**, and the `app` package never imports `ingestion`. The pull is a
+manual host step inside `resync.py`; `ingest.py` and `setup.sh` never
+pull.
 
 ### Module responsibility map
 
@@ -50,6 +55,7 @@ repo**, and the `app` package never imports `ingestion`.
 | `ingestion/webscope.py` | Web-only scope allowlists |
 | `ingestion/todo.py` | `TODO.md` deferred-content inventory |
 | `ingestion/pipeline.py` | The walk, the build, and re-sync conflict logic |
+| `ingestion/upstream.py` | `git pull` of the source clones: fast-forward only, never over local changes, only from `Source.clone_url` |
 
 `app/contract.py` is the single definition of an entry's shape. Both the
 writer (`ingestion`) and the reader (`app.seed`) use it. Do not add a field
@@ -93,6 +99,42 @@ Four properties, each covered by a test in `tests/test_pipeline.py`:
 An entry with an empty `ingest_hash` is treated as hand-edited and
 protected. That is the deliberate choice for unknown provenance — protect,
 do not guess.
+
+### The pull step (`ingestion/upstream.py`)
+
+`resync.py` runs the pull before the sync; `ingest.py` and `setup.sh`
+never pull. It fast-forwards each clone from `origin` on its current
+branch, under rules that mirror the four above, each tested in
+`tests/test_upstream.py`:
+
+1. **Never pulls over local work.** A clone with uncommitted *or
+   untracked* files is reported `dirty` and skipped. Untracked matters:
+   ingestion reads the clone directory as-is, so a stray file would enter
+   `content/` as upstream material. That is not hypothetical — a test run
+   once wrote fixture files into the real Web-Security-Academy-Series
+   checkout and three fixture bodies reached the committed snapshot.
+   `tests/conftest.py` now asserts every source resolves inside its
+   sandbox before writing.
+2. **Never merges or rebases.** A diverged branch is reported `diverged`
+   and left alone. Fast-forward only.
+3. **Only from the registered remote.** `Source.clone_url` names where a
+   source is pulled from, and `origin` must resolve to the same host and
+   path (transport-insensitive, so SSH and HTTPS both match). Otherwise
+   `wrong-remote`, skipped. **HTB-Scripts and Web-Security-Academy-Series
+   are hosted on GitLab**; their GitHub repositories are mirrors and must
+   never be the pull source. `url_base` (the per-entry attribution link)
+   still points at GitHub for those two, because the committed
+   `source_url` values were built with it and a change there is only
+   picked up by rebuilt entries.
+4. **Every outcome is reported**, blocked ones with a reason, and a
+   blocked clone makes `resync.py` exit 1 after it has still synced
+   everything from disk. No silent skip.
+
+`scripts/setup.sh` carries a copy of the clone URLs because bash cannot
+import `Source`; `test_setup_script_clones_from_the_registered_urls`
+fails if the two drift. `tests/test_upstream.py` builds throwaway git
+repositories, so `git` must exist in the CI image (`.gitlab-ci.yml`
+installs it).
 
 **Entry ids** are `{source.key}/{path relative to the source content root}`.
 Content files append `.yaml` to the full filename (`README.md.yaml`), not
@@ -608,9 +650,9 @@ to `grep`. Ripgrep is faster on a tree this size, honours `.gitignore`
 (so `.venv/`, `.mypy_cache/`, `__pycache__/` and `.pytest_cache/` stay
 out of every result), and takes type filters such as `-t py`.
 
-**`content/` is git-tracked, so `rg` searches it by default** — 440
-generated YAML files, 7.1 MB. A search for a code symbol drowns in corpus
-text: `rg -c canonical .` matches **458** files, 440 of them entries,
+**`content/` is git-tracked, so `rg` searches it by default** — 800
+generated YAML files, 9.9 MB. A search for a code symbol drowns in corpus
+text: `rg -l canonical .` matches **820** files, 800 of them entries,
 against **8** real ones. Filter when you are looking at code:
 
 ```bash
@@ -747,7 +789,8 @@ number is given so there is one source of truth, not two.
 - **Both pipelines are integration-tested** (Rule 62), because each is a
   handoff between modules: `tests/test_pipeline.py` for sources →
   `content/`, `tests/test_seed_and_search.py` for `content/` → SQLite →
-  search, `tests/test_routes.py` end-to-end.
+  search, `tests/test_routes.py` end-to-end, and `tests/test_upstream.py`
+  for remote → clone against real throwaway git repositories.
 - **Tests build synthetic source trees** (`tests/conftest.py`) and never
   read the real clones, so results do not depend on what is checked out.
   `conftest` redirects env paths at module scope before importing `app`,

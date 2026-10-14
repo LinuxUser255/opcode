@@ -7,7 +7,13 @@
 #   ./scripts/setup.sh
 #
 # Safe to re-run. It never overwrites or updates an existing clone, never
-# deletes anything, and skips any step that is already done.
+# deletes anything, and skips any step that is already done. Updating an
+# existing clone is resync.py's job (`make resync`), not this script's.
+#
+# The clone URLs below are a copy of each Source's clone_url in
+# ingestion/sources.py — bash cannot import it. tests/test_upstream.py
+# fails if the two lists drift. HTB-Scripts and the Web Security Academy
+# series are hosted on GitLab; their GitHub copies are mirrors.
 #
 # See README.md for what each step does and how to override source paths.
 #
@@ -33,8 +39,8 @@ PUBLIC_SOURCES=(
 # Personal repositories. Cloning these may fail without access; that is
 # not an error, Opcode builds fine without them.
 PRIVATE_SOURCES=(
-  "HTB_SCRIPTS_SRC|HTB-Scripts|https://github.com/LinuxUser255/HTB-Scripts.git"
-  "WSA_SRC|Web-Security-Academy-Series|https://github.com/LinuxUser255/Web-Security-Academy-Series.git"
+  "HTB_SCRIPTS_SRC|HTB-Scripts|https://gitlab.com/LinuxUser255/HTB-Scripts.git"
+  "WSA_SRC|Web-Security-Academy-Series|https://gitlab.com/LinuxUser255/Web-Security-Academy-Series.git"
 )
 
 PORT=${PORT:-8775}
@@ -93,7 +99,8 @@ Environment:
   PORT           Host port to publish. Default: 8775.
 
 Re-running is safe: existing clones are left untouched (never pulled or
-overwritten) and completed steps are skipped.
+overwritten) and completed steps are skipped. To pull the latest upstream
+changes into an existing setup, run `make resync` instead.
 EOF
 }
 
