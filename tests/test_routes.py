@@ -87,6 +87,21 @@ def test_source_filter_lists_only_that_source(client: FlaskClient) -> None:
     assert "MySQL Injection" not in body
 
 
+def test_entry_links_to_directory_siblings(client: FlaskClient) -> None:
+    """An entry page lists the other files in its source directory as
+    links — the way a directory README reaches every script beside it."""
+    body = _body(client, "/entry/" + quote("htb/Exploits/Blurry/evaluate_model"))
+    assert "In this directory" in body
+    assert "/entry/htb/Exploits/Blurry/malicious.pth" in body
+
+
+def test_entry_without_siblings_has_no_directory_section(
+    client: FlaskClient,
+) -> None:
+    body = _body(client, "/entry/" + quote("htb/Scanning/nmapscan.sh"))
+    assert "In this directory" not in body
+
+
 def test_combined_filters(client: FlaskClient) -> None:
     assert "MySQL Injection" in _body(client, "/?q=MySQL&category=Payloads")
     assert "No entries match" in _body(

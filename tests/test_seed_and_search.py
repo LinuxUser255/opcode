@@ -12,6 +12,7 @@ from app.db import db
 from app.errors import SeedError
 from app.search import (
     category_facets,
+    directory_siblings,
     like_pattern,
     search_entries,
     snippet,
@@ -185,6 +186,30 @@ def test_facets_come_from_the_corpus(seeded: Path) -> None:
     tools = {f["value"] for f in tool_facets()}
     assert "sqlmap" in tools and "wfuzz" in tools
     assert all(f["count"] > 0 for f in tool_facets())
+
+
+_BLURRY_A = "htb/Exploits/Blurry/evaluate_model"
+_BLURRY_B = "htb/Exploits/Blurry/malicious.pth"
+
+
+def test_directory_siblings_lists_the_same_folder(seeded: Path) -> None:
+    """Each file in a directory is a sibling of the others, itself
+    excluded, and nothing from another directory leaks in."""
+    sibs = directory_siblings(_BLURRY_A)
+    ids = {h["id"] for h in sibs}
+    assert _BLURRY_A not in ids
+    assert _BLURRY_B in ids
+    assert all(h["id"].startswith("htb/Exploits/Blurry/") for h in sibs)
+
+
+def test_directory_siblings_empty_when_alone(seeded: Path) -> None:
+    """An entry that is the only file in its directory has no siblings."""
+    assert directory_siblings("htb/Scanning/nmapscan.sh") == []
+
+
+def test_directory_siblings_ignores_a_bare_id(seeded: Path) -> None:
+    """An id with no directory part cannot have siblings."""
+    assert directory_siblings("toplevel") == []
 
 
 def test_source_facets_come_from_the_corpus(seeded: Path) -> None:

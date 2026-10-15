@@ -29,6 +29,24 @@
 
   <div class="md">{{ body_html|safe }}</div>
 
+  {% if siblings %}
+    <section class="in-directory">
+      <h2>In this directory</h2>
+      <ul class="dir-list">
+        {% for s in siblings %}
+          <li>
+            <a href="{{ url_for('entry_view', entry_id=s.id) }}">{{ s.title }}</a>
+            {% if s.canonical %}
+              <span class="chip chip-reference"
+                    title="The reference page for this tool">Reference</span>
+            {% endif %}
+            <span class="chip chip-{{ s.category|lower }}">{{ s.category }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
   <footer class="attribution">
     <h2>Source</h2>
     <dl>

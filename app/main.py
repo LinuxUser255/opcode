@@ -29,6 +29,7 @@ from app.paths import safe_relpath
 from app.render import pygments_css, render_markdown
 from app.search import (
     category_facets,
+    directory_siblings,
     search_entries,
     source_facets,
     tool_facets,
@@ -183,6 +184,7 @@ def create_app() -> Flask:
             body_html=render_markdown(entry["body_md"]),
             tags=[tag for tag in (entry["tags"] or "").split(",") if tag],
             related=related,
+            siblings=directory_siblings(entry_id),
         )
 
     @app.get("/about")
