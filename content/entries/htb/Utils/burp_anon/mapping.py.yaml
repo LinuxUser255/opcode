@@ -9,7 +9,7 @@ tags:
 - python
 source_repo: HTB-Scripts
 source_path: Utils/burp_anon/mapping.py
-source_url: https://github.com/LinuxUser255/HTB-Scripts/blob/main/Utils/burp_anon/mapping.py
+source_url: https://gitlab.com/LinuxUser255/HTB-Scripts/-/blob/main/Utils/burp_anon/mapping.py
 source_license: GPL-3.0-or-later
 upstream_hash: 6efde3f571a237dd49fae83d6c058205a94543048d7b6931070a99ebbeb3db6a
 ingest_hash: f0a126a5ae4aa766e62638effdfb33dfa19b71506e77bc7dcf0ef113af0b9803

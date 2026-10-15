@@ -9,7 +9,7 @@ tags:
 - python
 source_repo: Web-Security-Academy-Series
 source_path: broken-access-control/lab-08/access_control_lab_08.py
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/broken-access-control/lab-08/access_control_lab_08.py
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/broken-access-control/lab-08/access_control_lab_08.py
 source_license: GPL-3.0-or-later
 upstream_hash: 67bd464d6b580e1c1d9e83e3c7cdbd0698b378ffb5438aa83b8cf4fa37b612d2
 ingest_hash: 7b51612eed094d0537b294c426ab868a863b2567731339b669f67599aab22788

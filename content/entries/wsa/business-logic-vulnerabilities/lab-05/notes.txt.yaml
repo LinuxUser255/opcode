@@ -8,7 +8,7 @@ tags:
 - business-logic-vulnerabilities
 source_repo: Web-Security-Academy-Series
 source_path: business-logic-vulnerabilities/lab-05/notes.txt
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/business-logic-vulnerabilities/lab-05/notes.txt
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/business-logic-vulnerabilities/lab-05/notes.txt
 source_license: GPL-3.0-or-later
 upstream_hash: 7a4ec02aa4ddecddd8d2495a803f250cd059970070d8d1f3588caa05a6912814
 ingest_hash: dee0f40c53b5a255082e92d99d5c2fde397175f6084dd25e8f1b64e68f91c9e7

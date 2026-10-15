@@ -52,7 +52,7 @@ license, and displays them on its own page in the app.
   Web-Security-Academy-Series — GPL-3.0-or-later
     The author's fork of rkhal101's PortSwigger Web Security Academy
     series, with notes and lab scripts expanded.
-    https://github.com/LinuxUser255/Web-Security-Academy-Series
+    https://gitlab.com/LinuxUser255/Web-Security-Academy-Series
     https://github.com/rkhal101/Web-Security-Academy-Series (upstream)
 
   Local notes (entries whose source repository is "Opcode notes")

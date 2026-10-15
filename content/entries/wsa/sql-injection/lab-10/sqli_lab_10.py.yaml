@@ -9,7 +9,7 @@ tags:
 - python
 source_repo: Web-Security-Academy-Series
 source_path: sql-injection/lab-10/sqli_lab_10.py
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/sql-injection/lab-10/sqli_lab_10.py
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/sql-injection/lab-10/sqli_lab_10.py
 source_license: GPL-3.0-or-later
 upstream_hash: 4ec2972320fe221e8a1f2a896dec45297e65f5d47a297b92cd023e845f596e54
 ingest_hash: 40fb1aa50fac8048302f1e234205c46a4835f99025ce2b06e9883b9f8a12bcd2

@@ -8,7 +8,7 @@ tags:
 - csrf
 source_repo: Web-Security-Academy-Series
 source_path: csrf/lab-06/notes.txt
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/csrf/lab-06/notes.txt
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/csrf/lab-06/notes.txt
 source_license: GPL-3.0-or-later
 upstream_hash: ed6a8e1da129c01c346386f813930006a3b978213cba2163e80baa0be24c6bfc
 ingest_hash: 6c9561b8992d438d9dc90418c56e71e01eaa5326eb10d4c897602baf3fb8fe2b

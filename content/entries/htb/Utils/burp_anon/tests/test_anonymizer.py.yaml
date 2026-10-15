@@ -9,7 +9,7 @@ tags:
 - python
 source_repo: HTB-Scripts
 source_path: Utils/burp_anon/tests/test_anonymizer.py
-source_url: https://github.com/LinuxUser255/HTB-Scripts/blob/main/Utils/burp_anon/tests/test_anonymizer.py
+source_url: https://gitlab.com/LinuxUser255/HTB-Scripts/-/blob/main/Utils/burp_anon/tests/test_anonymizer.py
 source_license: GPL-3.0-or-later
 upstream_hash: 62377d0140e600012bcdf685bded007c8144f91379edd46779cf3d4655c2200d
 ingest_hash: bc240b697b2ba64a8b1fca5392f396f07046e954f486fe5a220a867b2c407d4c

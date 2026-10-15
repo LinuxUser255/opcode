@@ -122,10 +122,11 @@ branch, under rules that mirror the four above, each tested in
    path (transport-insensitive, so SSH and HTTPS both match). Otherwise
    `wrong-remote`, skipped. **HTB-Scripts and Web-Security-Academy-Series
    are hosted on GitLab**; their GitHub repositories are mirrors and must
-   never be the pull source. `url_base` (the per-entry attribution link)
-   still points at GitHub for those two, because the committed
-   `source_url` values were built with it and a change there is only
-   picked up by rebuilt entries.
+   never be the pull source. The rule is: **if it comes from LinuxUser255,
+   it comes from GitLab.** That covers `clone_url`, `url_base` (the
+   per-entry attribution link, which uses GitLab's `/-/blob/main/` form),
+   the committed `source_url` values, `NOTICE`, `/about`, and the docs.
+   `tests/test_upstream.py` asserts both URLs resolve to `gitlab.com`.
 4. **Every outcome is reported**, blocked ones with a reason, and a
    blocked clone makes `resync.py` exit 1 after it has still synced
    everything from disk. No silent skip.

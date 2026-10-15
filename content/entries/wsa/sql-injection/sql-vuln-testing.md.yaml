@@ -8,7 +8,7 @@ tags:
 - sql-injection
 source_repo: Web-Security-Academy-Series
 source_path: sql-injection/sql-vuln-testing.md
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/sql-injection/sql-vuln-testing.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/sql-injection/sql-vuln-testing.md
 source_license: GPL-3.0-or-later
 upstream_hash: 285ba85d020dc2080d28513ee1035c9710815fda5dcd0c1bf63f858adac246fb
 ingest_hash: a07d217f6bb65f65914b4a0621f910a59a97aea17f6f981a339c8aa51f40c032

@@ -8,7 +8,7 @@ tags:
 - websockets-vulnerabilities
 source_repo: Web-Security-Academy-Series
 source_path: websockets-vulnerabilities/lab-03/notes.txt
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/websockets-vulnerabilities/lab-03/notes.txt
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/websockets-vulnerabilities/lab-03/notes.txt
 source_license: GPL-3.0-or-later
 upstream_hash: b30c4b89f80b8d5f2c4bab2ef697272c9256674f83cd485c510bc3a7bbb9db75
 ingest_hash: ab29c68fe63c058255d2d8ebd33b5ed9e2836ce98de6850bf8409c40d50fdd77

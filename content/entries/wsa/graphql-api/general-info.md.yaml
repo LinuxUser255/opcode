@@ -8,7 +8,7 @@ tags:
 - graphql-api
 source_repo: Web-Security-Academy-Series
 source_path: graphql-api/general-info.md
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/graphql-api/general-info.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/graphql-api/general-info.md
 source_license: GPL-3.0-or-later
 upstream_hash: 61027ca0c07bdc257d4d04a9bb04bba245fd5eba611fc3391df97196e278818c
 ingest_hash: a3522d80c040836e882fb086772a218211ab301eb06ddbf703715a626f3717e4

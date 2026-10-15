@@ -8,7 +8,7 @@ tags:
 - various-vulns
 source_repo: Web-Security-Academy-Series
 source_path: various-vulns/open-redir.md
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/various-vulns/open-redir.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/various-vulns/open-redir.md
 source_license: GPL-3.0-or-later
 upstream_hash: 30db8a55ea50aa52a768f4a924fe7055f7dd92dafc969fdcfd224734e7d287a9
 ingest_hash: eb871fd28709402b34a64d5eec1c3737267cfa41321e35578867fb7264630c33

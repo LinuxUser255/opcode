@@ -8,7 +8,7 @@ tags:
 - shells
 source_repo: HTB-Scripts
 source_path: Shells/Post_Reverse_Shell_Privilege_Escalation_Checklist.md
-source_url: https://github.com/LinuxUser255/HTB-Scripts/blob/main/Shells/Post_Reverse_Shell_Privilege_Escalation_Checklist.md
+source_url: https://gitlab.com/LinuxUser255/HTB-Scripts/-/blob/main/Shells/Post_Reverse_Shell_Privilege_Escalation_Checklist.md
 source_license: GPL-3.0-or-later
 upstream_hash: 95f4577b942d59e55ae4c16a5b892d19b8c976fffd7a69132c8061c37d4d3cf2
 ingest_hash: 8937751419b9cae78f2c449852952da68e25e080066e282acceba40d08b7e0b1

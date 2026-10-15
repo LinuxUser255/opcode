@@ -9,7 +9,7 @@ tags:
 - php
 source_repo: Web-Security-Academy-Series
 source_path: file-upload-vulnerabilities/lab-01/system.php
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/file-upload-vulnerabilities/lab-01/system.php
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/file-upload-vulnerabilities/lab-01/system.php
 source_license: GPL-3.0-or-later
 upstream_hash: aae2d36df231b900711cc74918dd1d05b282a6191978943e16cbed07c3154462
 ingest_hash: adf5f920f302ec8fa13461c950f381dd811e9e3e745d3ac30098de8c9bb12bd9

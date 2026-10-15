@@ -8,7 +8,7 @@ tags:
 - command-injection
 source_repo: Web-Security-Academy-Series
 source_path: command-injection/lab-05/notes.txt
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/command-injection/lab-05/notes.txt
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/command-injection/lab-05/notes.txt
 source_license: GPL-3.0-or-later
 upstream_hash: 0ce65dc3b62f021bac9a6180f768cee1c6bc6dc314cbe0216a73e1913f1430d9
 ingest_hash: efacf91b5e594ff90ad37b5b1e080224acbd68ca3dfc9f77debfb39c37073bdc

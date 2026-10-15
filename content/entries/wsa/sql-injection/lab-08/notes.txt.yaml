@@ -8,7 +8,7 @@ tags:
 - sql-injection
 source_repo: Web-Security-Academy-Series
 source_path: sql-injection/lab-08/notes.txt
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/sql-injection/lab-08/notes.txt
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/sql-injection/lab-08/notes.txt
 source_license: GPL-3.0-or-later
 upstream_hash: 30f21674c4e5107a23253d732232b7f24fa7ca74a81bb8e7153030461a80db7e
 ingest_hash: 80d35ca5115acd235664f5b30e519aad67735ace3576c7d20fd45c8d6d2ff049

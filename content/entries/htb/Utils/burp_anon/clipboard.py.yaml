@@ -9,7 +9,7 @@ tags:
 - python
 source_repo: HTB-Scripts
 source_path: Utils/burp_anon/clipboard.py
-source_url: https://github.com/LinuxUser255/HTB-Scripts/blob/main/Utils/burp_anon/clipboard.py
+source_url: https://gitlab.com/LinuxUser255/HTB-Scripts/-/blob/main/Utils/burp_anon/clipboard.py
 source_license: GPL-3.0-or-later
 upstream_hash: e84f569ef199b930582e21df00da3790630f0d4bf086657eb12b4bf4fd3f5f1d
 ingest_hash: 7754797705686431071240090429dc0cd079ddf4622a3edd3c0ab600851f81a7

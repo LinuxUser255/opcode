@@ -8,7 +8,7 @@ tags:
 - cors
 source_repo: Web-Security-Academy-Series
 source_path: cors/lab-02/notes.txt
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/cors/lab-02/notes.txt
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/cors/lab-02/notes.txt
 source_license: GPL-3.0-or-later
 upstream_hash: a40d8e91e6dded76fb7ea7d99f027f6632da51b6e5df4d3567342d7a608bc737
 ingest_hash: a40d8e91e6dded76fb7ea7d99f027f6632da51b6e5df4d3567342d7a608bc737

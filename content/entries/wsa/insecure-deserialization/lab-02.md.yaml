@@ -8,7 +8,7 @@ tags:
 - insecure-deserialization
 source_repo: Web-Security-Academy-Series
 source_path: insecure-deserialization/lab-02.md
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/insecure-deserialization/lab-02.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/insecure-deserialization/lab-02.md
 source_license: GPL-3.0-or-later
 upstream_hash: 76cb8d18e72dbecc6d1cd26d545134a7a9385b5bc3332a5e48d1bb55b10097cd
 ingest_hash: d554a157f4aa7bcf4d7aebd6b96fc03437442ef67b3ba407db8df3ac28a81511

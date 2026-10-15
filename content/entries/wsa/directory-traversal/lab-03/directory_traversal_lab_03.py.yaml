@@ -9,7 +9,7 @@ tags:
 - python
 source_repo: Web-Security-Academy-Series
 source_path: directory-traversal/lab-03/directory_traversal_lab_03.py
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/directory-traversal/lab-03/directory_traversal_lab_03.py
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/directory-traversal/lab-03/directory_traversal_lab_03.py
 source_license: GPL-3.0-or-later
 upstream_hash: bdf8351d20a51994038e447d99205c42764595e293ef82eaf5359f048bc84a1e
 ingest_hash: 2198a36a4263b72762915a144bf631493ca4959054c33a53be3c781d6c2358b4

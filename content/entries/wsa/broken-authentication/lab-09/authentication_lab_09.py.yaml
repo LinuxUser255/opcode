@@ -9,7 +9,7 @@ tags:
 - python
 source_repo: Web-Security-Academy-Series
 source_path: broken-authentication/lab-09/authentication_lab_09.py
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/broken-authentication/lab-09/authentication_lab_09.py
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/broken-authentication/lab-09/authentication_lab_09.py
 source_license: GPL-3.0-or-later
 upstream_hash: b6a51672d79599f077bce46ccba7fa0bd8e49eeb42b451888b30ef4fb2a842de
 ingest_hash: 6056bea0ed2e93b5916a2902e30c334a65666b858c11bb49f6438f9a14ae748f

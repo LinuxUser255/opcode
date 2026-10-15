@@ -8,7 +8,7 @@ tags:
 - ssti
 source_repo: Web-Security-Academy-Series
 source_path: ssti/lab-02.md
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/ssti/lab-02.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/ssti/lab-02.md
 source_license: GPL-3.0-or-later
 upstream_hash: 2f139cb364b3d17442d289a34709e1aa38fe9a2bef261a5509ee3ad649e17a52
 ingest_hash: 9c5b5153f88ee18b4ea26abf4eed1824129f4a966675581099bb7d61d59f0849

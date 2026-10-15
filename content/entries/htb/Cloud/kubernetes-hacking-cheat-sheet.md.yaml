@@ -8,7 +8,7 @@ tags:
 - cloud
 source_repo: HTB-Scripts
 source_path: Cloud/kubernetes-hacking-cheat-sheet.md
-source_url: https://github.com/LinuxUser255/HTB-Scripts/blob/main/Cloud/kubernetes-hacking-cheat-sheet.md
+source_url: https://gitlab.com/LinuxUser255/HTB-Scripts/-/blob/main/Cloud/kubernetes-hacking-cheat-sheet.md
 source_license: GPL-3.0-or-later
 upstream_hash: 441ebb3d75a71dc4bcec67cfc8de87c8a43220329e2d586e057322bd8c9c2c6c
 ingest_hash: d3d164f64ca65ecc175d929cb02365789df3a36ba40208d54556646c6ac42cf7

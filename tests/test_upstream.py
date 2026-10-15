@@ -218,6 +218,17 @@ def test_personal_sources_are_pulled_from_gitlab() -> None:
         assert host == "gitlab.com", source.repo
 
 
+def test_personal_sources_link_to_gitlab() -> None:
+    """The rule is: if it comes from LinuxUser255, it comes from GitLab.
+    That covers the per-entry attribution link too, not only the pull."""
+    for source in (sources.HTB_SCRIPTS, sources.WSA):
+        assert source.url_base.startswith(
+            "https://gitlab.com/LinuxUser255/"
+        ), source.repo
+        assert "/-/blob/" in source.url_base, source.repo
+        assert "github.com" not in source.source_url("x.md"), source.repo
+
+
 def test_every_upstream_source_declares_a_clone_url() -> None:
     for source in sources.ALL_SOURCES:
         if source is sources.AUTHORED:

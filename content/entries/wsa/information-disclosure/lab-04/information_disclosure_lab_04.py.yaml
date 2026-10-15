@@ -9,7 +9,7 @@ tags:
 - python
 source_repo: Web-Security-Academy-Series
 source_path: information-disclosure/lab-04/information_disclosure_lab_04.py
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/information-disclosure/lab-04/information_disclosure_lab_04.py
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/information-disclosure/lab-04/information_disclosure_lab_04.py
 source_license: GPL-3.0-or-later
 upstream_hash: 40554e8abae3c5f8590aa5552b29012e2d6f69bfb01bdd49f4bdd40071d0700e
 ingest_hash: 4f3a7d8cf04a34a2327ae9713701013190a4d5fcb8bcb5b3bd81dc4dfe235fd1

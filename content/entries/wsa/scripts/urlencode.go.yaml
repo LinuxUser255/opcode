@@ -9,7 +9,7 @@ tags:
 - go
 source_repo: Web-Security-Academy-Series
 source_path: scripts/urlencode.go
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/scripts/urlencode.go
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/scripts/urlencode.go
 source_license: GPL-3.0-or-later
 upstream_hash: 1e2b39a53df82865938174a4bb165b9cc7e08b84c8c0cf989daea3a1cefc57a6
 ingest_hash: db504d41763ef870aa85fa4c99194a2b0f216b80c7129cf59f3e42a706f41b66

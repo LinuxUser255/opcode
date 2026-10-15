@@ -9,7 +9,7 @@ tags:
 - bash
 source_repo: HTB-Scripts
 source_path: Utils/codesearch.sh
-source_url: https://github.com/LinuxUser255/HTB-Scripts/blob/main/Utils/codesearch.sh
+source_url: https://gitlab.com/LinuxUser255/HTB-Scripts/-/blob/main/Utils/codesearch.sh
 source_license: GPL-3.0-or-later
 upstream_hash: 369c4d134f6a9f8919b495f1ef1b0937bae7a6285c88aad2eb3f015e5cdd17de
 ingest_hash: df86fddb96595b21c350fa0f9cf93e93dda900ca2bbbd2f021ea0a4a56cdd85a

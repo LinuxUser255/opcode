@@ -9,7 +9,7 @@ tags:
 - bash
 source_repo: HTB-Scripts
 source_path: Utils/check_clock_sync.sh
-source_url: https://github.com/LinuxUser255/HTB-Scripts/blob/main/Utils/check_clock_sync.sh
+source_url: https://gitlab.com/LinuxUser255/HTB-Scripts/-/blob/main/Utils/check_clock_sync.sh
 source_license: GPL-3.0-or-later
 upstream_hash: fc157605baa03837c90e483a3b95fdbd3bad0817d3275f6d0427b0f1cdd5c6ca
 ingest_hash: 88d14a139f29c0e356dcacf0e46f896acddf41dff074466201a70b993891d2ef

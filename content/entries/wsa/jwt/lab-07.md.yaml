@@ -8,7 +8,7 @@ tags:
 - jwt
 source_repo: Web-Security-Academy-Series
 source_path: jwt/lab-07.md
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/jwt/lab-07.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/jwt/lab-07.md
 source_license: GPL-3.0-or-later
 upstream_hash: 06164f5af2616c9e0ccdcba6cf5b0a44364157e0a4a1f866d88fa7369359f311
 ingest_hash: e2b69829db653f16d54c3b2d43040adddd85301f009978fdf65db9325a1c9df4

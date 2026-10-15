@@ -8,7 +8,7 @@ tags:
 - clickjacking
 source_repo: Web-Security-Academy-Series
 source_path: clickjacking/lab-02/notes.txt
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/clickjacking/lab-02/notes.txt
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/clickjacking/lab-02/notes.txt
 source_license: GPL-3.0-or-later
 upstream_hash: 5099a26dff1f45835ab3c98d671a96792b83ddd778e4187a08b8bc8b009dfe4e
 ingest_hash: 0dd25abd4138a439d6e877b4d83651e64c6bb882ecb7ae41601379989e1708a8

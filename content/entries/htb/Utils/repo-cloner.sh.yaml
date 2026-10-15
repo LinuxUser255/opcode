@@ -9,7 +9,7 @@ tags:
 - bash
 source_repo: HTB-Scripts
 source_path: Utils/repo-cloner.sh
-source_url: https://github.com/LinuxUser255/HTB-Scripts/blob/main/Utils/repo-cloner.sh
+source_url: https://gitlab.com/LinuxUser255/HTB-Scripts/-/blob/main/Utils/repo-cloner.sh
 source_license: GPL-3.0-or-later
 upstream_hash: 8fd7e0532d760ff9c7a18575b280236d8da9fc5291de8fd5970dcad9b4a41ff9
 ingest_hash: 51f0c9ba4e4c28cd530645090c4b744ea1cfc6479048dd5adec07eca76c5fda7

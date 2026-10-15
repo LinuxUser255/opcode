@@ -8,7 +8,7 @@ tags:
 - broken-access-control
 source_repo: Web-Security-Academy-Series
 source_path: broken-access-control/lab-10/notes.txt
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/broken-access-control/lab-10/notes.txt
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/broken-access-control/lab-10/notes.txt
 source_license: GPL-3.0-or-later
 upstream_hash: 6d009c78a6982ca626a4b69df0b6633fde2c47b809630da72035639a7f11d476
 ingest_hash: 83327bddb3d50608d5b579342245d56ed758a3f525cd0b74c0b0770822ee8010

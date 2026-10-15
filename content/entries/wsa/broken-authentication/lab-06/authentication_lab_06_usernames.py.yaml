@@ -9,7 +9,7 @@ tags:
 - python
 source_repo: Web-Security-Academy-Series
 source_path: broken-authentication/lab-06/authentication_lab_06_usernames.py
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/broken-authentication/lab-06/authentication_lab_06_usernames.py
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/broken-authentication/lab-06/authentication_lab_06_usernames.py
 source_license: GPL-3.0-or-later
 upstream_hash: b21a7ae8d51f586688b34149f39d4ec9494ee007617d3730da877da34bc81f78
 ingest_hash: ac11f7999aa9ea7cf6abc5db9a1947c13a059d8811be468c8523550cbddb20d2

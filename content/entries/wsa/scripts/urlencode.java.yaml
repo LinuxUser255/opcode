@@ -9,7 +9,7 @@ tags:
 - java
 source_repo: Web-Security-Academy-Series
 source_path: scripts/urlencode.java
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/scripts/urlencode.java
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/scripts/urlencode.java
 source_license: GPL-3.0-or-later
 upstream_hash: aa30e31bbb7466875455a35af2828014f57ce30b6d4c0c490db44f2159316332
 ingest_hash: 7513ce8f57e0938994010515f84d950d616618b2ffb6c8207068305dda378301

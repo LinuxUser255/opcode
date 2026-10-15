@@ -8,7 +8,7 @@ tags:
 - shells
 source_repo: HTB-Scripts
 source_path: Shells/reverse-shell-cheatsheet.md
-source_url: https://github.com/LinuxUser255/HTB-Scripts/blob/main/Shells/reverse-shell-cheatsheet.md
+source_url: https://gitlab.com/LinuxUser255/HTB-Scripts/-/blob/main/Shells/reverse-shell-cheatsheet.md
 source_license: GPL-3.0-or-later
 upstream_hash: 5849848517a342077ef83c5bd73966c71ae1de6e009745e59d3295bc910f04e4
 ingest_hash: 470160295a324fbee0fcc02c31cdf66bf63a44d65d3cf39dba683acf6af9b503

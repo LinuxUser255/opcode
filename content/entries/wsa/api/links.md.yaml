@@ -8,7 +8,7 @@ tags:
 - api
 source_repo: Web-Security-Academy-Series
 source_path: api/links.md
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/api/links.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/api/links.md
 source_license: GPL-3.0-or-later
 upstream_hash: 9d57a788659a1bada95d0937082f64a740b47b3c320431bba12aed9161d1b1c9
 ingest_hash: d5bf3d5845cafd8d4dc7a3abdbd424d363ed1a79746d7a4c841222eaad4e633c

@@ -8,7 +8,7 @@ tags:
 - sql-injection
 source_repo: Web-Security-Academy-Series
 source_path: sql-injection/lab-16/blind-sqli-with-out-of-band-data-exfiltration.md
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/sql-injection/lab-16/blind-sqli-with-out-of-band-data-exfiltration.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/sql-injection/lab-16/blind-sqli-with-out-of-band-data-exfiltration.md
 source_license: GPL-3.0-or-later
 upstream_hash: faa427b0669d194221769b30dde9f5984ac0df865b9f4c560bdb75146f10b4fd
 ingest_hash: acaa82987ede54c8db5f636893d61cad0960b96f9f79033b260fff39bd369d4b

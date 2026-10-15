@@ -9,7 +9,7 @@ tags:
 - python
 source_repo: Web-Security-Academy-Series
 source_path: turbo-intruder-scripts/special_wordlists.py
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/turbo-intruder-scripts/special_wordlists.py
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/turbo-intruder-scripts/special_wordlists.py
 source_license: GPL-3.0-or-later
 upstream_hash: 8d5ed41f324424f1e3223e3ee1997c14575a5cfc652e766bdbf32c91c74a8524
 ingest_hash: 677ce72be91b6b614656dfb84f7fc6d8b68e4d7be99efd9d859c1d75130ec430

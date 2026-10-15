@@ -9,7 +9,7 @@ tags:
 - bash
 source_repo: HTB-Scripts
 source_path: Utils/codeserch-refactor.sh
-source_url: https://github.com/LinuxUser255/HTB-Scripts/blob/main/Utils/codeserch-refactor.sh
+source_url: https://gitlab.com/LinuxUser255/HTB-Scripts/-/blob/main/Utils/codeserch-refactor.sh
 source_license: GPL-3.0-or-later
 upstream_hash: 32aee412d0394170fb8307e74766b311effc754c54636f3f160dda49a01ddc18
 ingest_hash: 0a3965e51a01bda805254631f44435ef068dd099572b3ca29d6864eabe703762
