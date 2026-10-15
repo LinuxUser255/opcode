@@ -117,6 +117,23 @@ no quizzes, no chat, no progress tracking. Opcode stores nothing you type.
 
 ### The short version
 
+The control menu is the one entry point for everything in this section.
+Run it and pick what you need:
+
+```bash
+./scripts/opcode.sh
+```
+
+On a fresh clone choose **First-time setup**. Day to day you will mostly
+use **Update** — which pulls upstream, re-syncs `content/`, rebuilds the
+image and restarts, all in one step — and **Status**, a one-line check of
+whether the running app is still in sync with `content/`. The menu also
+follows logs and stops the app. It does no work of its own: every item
+runs the matching script or `make` target documented below, so anything
+it does you can also do by hand.
+
+Prefer to run the first build directly?
+
 ```bash
 ./scripts/setup.sh        # or: make setup
 ```
@@ -263,7 +280,10 @@ docker compose up --build -d     # (make rebuild)
 ```
 
 The rebuild does **not** touch your data volume, and the app reseeds
-itself on boot — there is no separate seed step to remember.
+itself on boot — there is no separate seed step to remember. Forgetting
+the rebuild is the classic trap: `content/` updates but the running
+container keeps serving the old snapshot. The control menu's **Update**
+runs the re-sync and the rebuild together so the two cannot drift apart.
 
 ### Starting over
 
@@ -398,7 +418,17 @@ an edit needs a rebuild — see
 ## Re-sync
 
 Manual only. Nothing pulls upstream on a schedule. `resync.py` is the one
-script that brings upstream changes in, and it runs on your host:
+script that brings upstream changes in, and it runs on your host.
+
+The easiest way is the control menu's **Update**, which runs the pull, the
+re-sync, the image rebuild, and an offer to commit the result — in that
+order, so you never re-sync and then forget to rebuild:
+
+```bash
+./scripts/opcode.sh           # choose Update
+```
+
+To run the stages yourself:
 
 ```bash
 make resync                   # pull the clones, update content/, reseed SQLite
@@ -427,7 +457,9 @@ It does four things in order, printing a report for each:
    or `--no-seed`, and it checks that up front rather than failing after
    the pull. In Docker the rebuild reseeds on boot anyway.
 
-Then review and commit the result on `dev` — `content/` is git-tracked:
+Then review and commit the result on `dev` — `content/` is git-tracked.
+The menu's **Update** offers to do exactly this, on `dev` and never on
+`main`; by hand it is:
 
 ```bash
 git status --short content/

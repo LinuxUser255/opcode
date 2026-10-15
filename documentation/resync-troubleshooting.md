@@ -2,7 +2,9 @@
 
 What each message from `resync.py` means and what to do about it. The
 process itself is described in [`content-sources.md`](content-sources.md)
-§7; this page is only for when a run does not go cleanly.
+§7; this page is only for when a run does not go cleanly. The control
+menu's **Update** (`./scripts/opcode.sh`) runs `resync.py` under the hood,
+so these are the same messages it reports.
 
 Contents:
 

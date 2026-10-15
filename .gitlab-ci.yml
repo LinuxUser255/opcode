@@ -55,13 +55,14 @@ shellcheck:
   # Shell linting lives outside the Python toolchain, so this job uses the
   # upstream shellcheck image (pinned to the version developers run
   # locally, so green here means a clean local `shellcheck`) and skips the
-  # pip install and cache the Python jobs share. scripts/setup.sh is the
-  # only shell script in the repo.
+  # pip install and cache the Python jobs share. The repo's shell scripts
+  # are scripts/setup.sh (first-time setup) and scripts/opcode.sh (the
+  # control menu); both follow the no-subshell reference guide.
   image: koalaman/shellcheck-alpine:v0.9.0
   before_script: []
   cache: {}
   script:
-    - shellcheck scripts/setup.sh
+    - shellcheck scripts/setup.sh scripts/opcode.sh
 
 audit:
   # pip-audit fails on any new advisory against a pinned dependency,
