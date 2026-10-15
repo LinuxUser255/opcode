@@ -9,7 +9,7 @@ tags:
 - c
 source_repo: Web-Security-Academy-Series
 source_path: scripts/urlencode.c
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/scripts/urlencode.c
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/scripts/urlencode.c
 source_license: GPL-3.0-or-later
 upstream_hash: 21bb374a6278261beb1d902ae56af1b26339b5b897c8dc54137f418b14a9027f
 ingest_hash: 0e08cfd50b444307fcf0149a43750792b16a14c035c04c7d8f91f9c2509a070b

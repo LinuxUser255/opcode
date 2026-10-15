@@ -9,7 +9,7 @@ tags:
 - python
 source_repo: Web-Security-Academy-Series
 source_path: scripts/http_request.py
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/scripts/http_request.py
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/scripts/http_request.py
 source_license: GPL-3.0-or-later
 upstream_hash: 09dbb5cc04d14178de58251884b1bbf14b10cd02b6ac55344946dbc395734aae
 ingest_hash: eb6573221309d61ac909c91ea73b2447dae7f6f6690c0f0ff64a24931b580cfb

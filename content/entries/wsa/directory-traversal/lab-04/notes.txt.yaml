@@ -8,7 +8,7 @@ tags:
 - directory-traversal
 source_repo: Web-Security-Academy-Series
 source_path: directory-traversal/lab-04/notes.txt
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/directory-traversal/lab-04/notes.txt
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/directory-traversal/lab-04/notes.txt
 source_license: GPL-3.0-or-later
 upstream_hash: e1b838cfd25e704368af4f65e7782c73a9fb88896231b72c61ee0fb6db71b7a1
 ingest_hash: e1b838cfd25e704368af4f65e7782c73a9fb88896231b72c61ee0fb6db71b7a1

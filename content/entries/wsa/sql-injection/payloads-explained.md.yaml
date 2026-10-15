@@ -8,7 +8,7 @@ tags:
 - sql-injection
 source_repo: Web-Security-Academy-Series
 source_path: sql-injection/payloads-explained.md
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/sql-injection/payloads-explained.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/sql-injection/payloads-explained.md
 source_license: GPL-3.0-or-later
 upstream_hash: 4dfb75af521a53cf25bc74e0dc3c451751fb0a58386146603fd5d6b5d1a4e930
 ingest_hash: 49482ac9be284492185555fbdbdc2e3548765b440d9b648729aeb17518db0b63

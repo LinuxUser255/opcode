@@ -9,7 +9,7 @@ tags:
 - html
 source_repo: Web-Security-Academy-Series
 source_path: cors/lab-04/cors-lab-04-step-4.html
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/cors/lab-04/cors-lab-04-step-4.html
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/cors/lab-04/cors-lab-04-step-4.html
 source_license: GPL-3.0-or-later
 upstream_hash: 776335a05e2303227250d2685ac31ee0e3530e8ea13902cd74a3400be68106c4
 ingest_hash: 48fb9a03f6db6e0cdf8d8a4168a2954f11f723f6f17429561f33490663257d39

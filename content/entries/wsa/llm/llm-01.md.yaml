@@ -8,7 +8,7 @@ tags:
 - llm
 source_repo: Web-Security-Academy-Series
 source_path: llm/llm-01.md
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/llm/llm-01.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/llm/llm-01.md
 source_license: GPL-3.0-or-later
 upstream_hash: 01b9667943240dac4a261c9595a2b0d73bb7806085f177e58704930aa00076e6
 ingest_hash: b3288e360b509293d0cd8fd75a9330779db44198f38895afa65256e4f65b2374

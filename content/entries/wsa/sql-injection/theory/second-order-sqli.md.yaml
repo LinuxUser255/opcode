@@ -8,7 +8,7 @@ tags:
 - sql-injection
 source_repo: Web-Security-Academy-Series
 source_path: sql-injection/theory/second-order-sqli.md
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/sql-injection/theory/second-order-sqli.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/sql-injection/theory/second-order-sqli.md
 source_license: GPL-3.0-or-later
 upstream_hash: 78b888613376ca07c0511e3d8b5f5070426cff9d5239fca234b76ef233b8ab55
 ingest_hash: e6f370688dc5ae76d7d02f5e10af15c23d9d92e8ce70f45c2397731e724fdcc5

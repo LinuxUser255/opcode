@@ -9,7 +9,7 @@ tags:
 - bash
 source_repo: HTB-Scripts
 source_path: Scanning/nmapscan.sh
-source_url: https://github.com/LinuxUser255/HTB-Scripts/blob/main/Scanning/nmapscan.sh
+source_url: https://gitlab.com/LinuxUser255/HTB-Scripts/-/blob/main/Scanning/nmapscan.sh
 source_license: GPL-3.0-or-later
 upstream_hash: f2e36ea58e6fad1006f91530c8c0c09e03b2af9d45eb613c8f1357e779decaf4
 ingest_hash: e5c17f55ce8f30e1b99976628c78c410a6be76ddd07deaf939c9b5cffe9418b4

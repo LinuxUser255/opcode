@@ -8,7 +8,7 @@ tags:
 - http-request-smuggling
 source_repo: Web-Security-Academy-Series
 source_path: http-request-smuggling/notes.md
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/http-request-smuggling/notes.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/http-request-smuggling/notes.md
 source_license: GPL-3.0-or-later
 upstream_hash: 53a4d3519b7443f5704a8261ae08f41fad8f51fd0bc2b3664cf84940e1add0c8
 ingest_hash: b6d74563bb807a3a9ff129b5d67611f75da02a146e6fabe99dfa3caa148cd3ca

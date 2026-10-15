@@ -10,7 +10,7 @@ tags:
 - bash
 source_repo: HTB-Scripts
 source_path: Scanning/supernmap.sh
-source_url: https://github.com/LinuxUser255/HTB-Scripts/blob/main/Scanning/supernmap.sh
+source_url: https://gitlab.com/LinuxUser255/HTB-Scripts/-/blob/main/Scanning/supernmap.sh
 source_license: GPL-3.0-or-later
 upstream_hash: e9b563f196d624c4bbd5527e5ebe906f061f4405d7e241419ec15fa040b36f69
 ingest_hash: 32f634f07117ed879f3a42bbdd8d5334a521ccc055a1fa868476e6e7fe45fef7

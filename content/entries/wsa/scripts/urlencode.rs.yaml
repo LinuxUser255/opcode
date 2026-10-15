@@ -9,7 +9,7 @@ tags:
 - rust
 source_repo: Web-Security-Academy-Series
 source_path: scripts/urlencode.rs
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/scripts/urlencode.rs
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/scripts/urlencode.rs
 source_license: GPL-3.0-or-later
 upstream_hash: 2bec8eae2b88769a5861b1c2e618d063b483a75b6c27cc7d1027c7b8ed7bb2e7
 ingest_hash: 8e236d018d56bbfec5bd483baef857c9fc22efa70445603b0f06def7e34a1a2e

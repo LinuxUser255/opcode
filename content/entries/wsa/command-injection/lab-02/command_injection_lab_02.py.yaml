@@ -9,7 +9,7 @@ tags:
 - python
 source_repo: Web-Security-Academy-Series
 source_path: command-injection/lab-02/command_injection_lab_02.py
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/command-injection/lab-02/command_injection_lab_02.py
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/command-injection/lab-02/command_injection_lab_02.py
 source_license: GPL-3.0-or-later
 upstream_hash: f136564cf39525a07f0034096304bd3af4142204c327a8053acd6444170f9703
 ingest_hash: 323d5afbecf9ffc2215e1e7ed5289672833c3094d015ea6d3a49754a40fab025

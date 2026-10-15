@@ -8,7 +8,7 @@ tags:
 - xss
 source_repo: Web-Security-Academy-Series
 source_path: xss/lab-06/notes.txt
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/xss/lab-06/notes.txt
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/xss/lab-06/notes.txt
 source_license: GPL-3.0-or-later
 upstream_hash: f38e1577537b6260df972e454feb69dfa4de619a9c6b34f65908bdbe2a7801b9
 ingest_hash: f399b471a69c1dfa9b077db0a45c152da99fd2a247cedd44102cf50f7dec9174

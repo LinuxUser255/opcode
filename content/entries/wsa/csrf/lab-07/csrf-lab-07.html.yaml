@@ -9,7 +9,7 @@ tags:
 - html
 source_repo: Web-Security-Academy-Series
 source_path: csrf/lab-07/csrf-lab-07.html
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/csrf/lab-07/csrf-lab-07.html
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/csrf/lab-07/csrf-lab-07.html
 source_license: GPL-3.0-or-later
 upstream_hash: 4b78d0e9bfd43c861a10341f54506fd8102bf732f97458abd8b01b066cfe5364
 ingest_hash: 9b9799b60bce8d195e24f3dd73c041aa1abcf84429f773dbde177d81f325a58d

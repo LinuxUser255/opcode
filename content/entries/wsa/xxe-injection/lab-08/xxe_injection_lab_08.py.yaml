@@ -9,7 +9,7 @@ tags:
 - python
 source_repo: Web-Security-Academy-Series
 source_path: xxe-injection/lab-08/xxe_injection_lab_08.py
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/xxe-injection/lab-08/xxe_injection_lab_08.py
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/xxe-injection/lab-08/xxe_injection_lab_08.py
 source_license: GPL-3.0-or-later
 upstream_hash: 7bebfcda930d4cda14583d24e95554a67637f79239cd48e3af8a6fb8c278c902
 ingest_hash: 021aaf16e13c804e830e802796bf7169fe3498463070b848c63f35509e0dd267

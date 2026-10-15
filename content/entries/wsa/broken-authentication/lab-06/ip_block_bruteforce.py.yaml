@@ -9,7 +9,7 @@ tags:
 - python
 source_repo: Web-Security-Academy-Series
 source_path: broken-authentication/lab-06/ip_block_bruteforce.py
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/broken-authentication/lab-06/ip_block_bruteforce.py
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/broken-authentication/lab-06/ip_block_bruteforce.py
 source_license: GPL-3.0-or-later
 upstream_hash: 19e6c546b9f03b59d1cd945e483101193932a9eec043f5d8fb82f08fddc38d90
 ingest_hash: 1991ea5e760ff653ab02148c0e8a6002daed322e0cc5180decd4a0e2b6cc93d5

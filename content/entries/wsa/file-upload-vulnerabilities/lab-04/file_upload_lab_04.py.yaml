@@ -9,7 +9,7 @@ tags:
 - python
 source_repo: Web-Security-Academy-Series
 source_path: file-upload-vulnerabilities/lab-04/file_upload_lab_04.py
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/file-upload-vulnerabilities/lab-04/file_upload_lab_04.py
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/file-upload-vulnerabilities/lab-04/file_upload_lab_04.py
 source_license: GPL-3.0-or-later
 upstream_hash: 346130073f8491e35f7e5d92c58a95790aec49d836ce39240f26ab4cf6e67748
 ingest_hash: 383eaee33ac4268269fc1acb2ab7e99d1923525a5b7521aa5ae0b7eb036ada1a

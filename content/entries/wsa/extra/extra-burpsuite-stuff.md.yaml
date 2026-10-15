@@ -9,7 +9,7 @@ tags:
 - burp
 source_repo: Web-Security-Academy-Series
 source_path: extra/extra-burpsuite-stuff.md
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/extra/extra-burpsuite-stuff.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/extra/extra-burpsuite-stuff.md
 source_license: GPL-3.0-or-later
 upstream_hash: c5187ee3c592a8f6773119a11c8c7d8e2bfc6a54e6ef58fb44ad92af3b5a6953
 ingest_hash: b71bd9b851b9ef6d4270508196f1014d9ea9142da9bb51f72b15d3502f86bc1c

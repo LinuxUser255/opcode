@@ -9,7 +9,7 @@ tags:
 - python
 source_repo: Web-Security-Academy-Series
 source_path: http-request-smuggling/h2_tunnel.py
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/http-request-smuggling/h2_tunnel.py
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/http-request-smuggling/h2_tunnel.py
 source_license: GPL-3.0-or-later
 upstream_hash: 97b82dff115661ee32986d510835dcc3944bf21064dffe29d55c8cbe209170c8
 ingest_hash: 65788fe14bcd09fa364e032d65c44ca4bd8b6cecda897fa3b13650d9882a1378

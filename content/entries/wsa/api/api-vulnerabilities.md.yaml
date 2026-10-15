@@ -8,7 +8,7 @@ tags:
 - api
 source_repo: Web-Security-Academy-Series
 source_path: api/api-vulnerabilities.md
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/api/api-vulnerabilities.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/api/api-vulnerabilities.md
 source_license: GPL-3.0-or-later
 upstream_hash: ccc9dda59ece045f451c36c05c439ea42e3c3ba859325e34985f8fc470cc30cb
 ingest_hash: df3e55e574c3259405464638d318f8514a5bacc85fd122ce34ec5a0c1cc2a750

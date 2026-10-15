@@ -149,15 +149,14 @@ HACKTRICKS = Source(
 #: ``.pth`` file that is really Python, so the contents decide, not the
 #: filename.
 #:
-#: The repository lives on GitLab; that is where it is cloned from and
-#: pulled from. ``url_base`` still points at the GitHub mirror because the
-#: committed snapshot's ``source_url`` values were built with it, and a
-#: change here is only picked up by entries that are rebuilt.
+#: The repository lives on GitLab: it is cloned from there, pulled from
+#: there, and every per-entry attribution link (``url_base``) points there.
+#: Its GitHub copy is a mirror and is never referenced.
 HTB_SCRIPTS = Source(
     key="htb",
     repo="HTB-Scripts",
     license="GPL-3.0-or-later",
-    url_base="https://github.com/LinuxUser255/HTB-Scripts/blob/main/",
+    url_base="https://gitlab.com/LinuxUser255/HTB-Scripts/-/blob/main/",
     root=HTB_SCRIPTS_SRC,
     content_root=HTB_SCRIPTS_SRC,
     default_category="Tools",
@@ -202,12 +201,12 @@ WSA_SUFFIXES = frozenset(
 #: and never deferred to ``TODO.md`` (see :mod:`ingestion.webscope`). Its
 #: top-level directory is the vulnerability class, which lands these pages
 #: under the Payloads category alongside PayloadsAllTheThings. Hosted on
-#: GitLab, like HTB-Scripts; see the note there about ``url_base``.
+#: GitLab, like HTB-Scripts: cloned, pulled, and linked from there only.
 WSA = Source(
     key="wsa",
     repo="Web-Security-Academy-Series",
     license="GPL-3.0-or-later",
-    url_base="https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/",
+    url_base="https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/",
     root=WSA_SRC,
     content_root=WSA_SRC,
     default_category="Payloads",

@@ -8,7 +8,7 @@ tags:
 - information-disclosure
 source_repo: Web-Security-Academy-Series
 source_path: information-disclosure/lab-03/notes.txt
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/information-disclosure/lab-03/notes.txt
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/information-disclosure/lab-03/notes.txt
 source_license: GPL-3.0-or-later
 upstream_hash: db645313e04cd016cb0902f4ca05c5c4eb7190e78caa77f40344fd87a7647446
 ingest_hash: db645313e04cd016cb0902f4ca05c5c4eb7190e78caa77f40344fd87a7647446

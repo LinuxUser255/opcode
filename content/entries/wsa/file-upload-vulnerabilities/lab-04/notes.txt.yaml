@@ -8,7 +8,7 @@ tags:
 - file-upload-vulnerabilities
 source_repo: Web-Security-Academy-Series
 source_path: file-upload-vulnerabilities/lab-04/notes.txt
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/file-upload-vulnerabilities/lab-04/notes.txt
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/file-upload-vulnerabilities/lab-04/notes.txt
 source_license: GPL-3.0-or-later
 upstream_hash: 71347c91a8641d8dfa5e6fb3207c437bce501529d4a4a0b1fbfaef1415c53edd
 ingest_hash: 2d2dde504f328b913f62a4311579b8ac4e860cd8278aed09c1c517ec20193f9b

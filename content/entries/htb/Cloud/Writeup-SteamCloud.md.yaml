@@ -8,7 +8,7 @@ tags:
 - cloud
 source_repo: HTB-Scripts
 source_path: Cloud/Writeup-SteamCloud.md
-source_url: https://github.com/LinuxUser255/HTB-Scripts/blob/main/Cloud/Writeup-SteamCloud.md
+source_url: https://gitlab.com/LinuxUser255/HTB-Scripts/-/blob/main/Cloud/Writeup-SteamCloud.md
 source_license: GPL-3.0-or-later
 upstream_hash: 9b93a95a3273ba3d230ea58172f8dae9cf5011c4f50fedd45c9836ebd04aaf41
 ingest_hash: f23ffb60569ddc2775a1e1b13f1cbec063f7160797afdde142cfb8491fb04b3e

@@ -9,7 +9,7 @@ tags:
 - html
 source_repo: Web-Security-Academy-Series
 source_path: cors/lab-03/cors-lab-03.html
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/cors/lab-03/cors-lab-03.html
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/cors/lab-03/cors-lab-03.html
 source_license: GPL-3.0-or-later
 upstream_hash: ff7a063b11ee3634d68709a3f764ba7a6d7797d3e9bde4da4102f66d1350c3c6
 ingest_hash: fcac4eaf726a357c071428f5b6c24e769f7fe7b4a186b1535ccfd0f81ad0b172

@@ -9,7 +9,7 @@ tags:
 - python
 source_repo: Web-Security-Academy-Series
 source_path: ssrf/lab-03/ssrf_lab_03.py
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/ssrf/lab-03/ssrf_lab_03.py
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/ssrf/lab-03/ssrf_lab_03.py
 source_license: GPL-3.0-or-later
 upstream_hash: 1c9d84cc6bef3b783fa5a8ae446c4d045a723212175428b7219e278033b81d1a
 ingest_hash: c159d0f9a1b5aa404c6d6c4b3f2b304ff7f907a6aa2fd2c0c2db8e374283169f

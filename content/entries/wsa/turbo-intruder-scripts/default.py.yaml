@@ -9,7 +9,7 @@ tags:
 - python
 source_repo: Web-Security-Academy-Series
 source_path: turbo-intruder-scripts/default.py
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/turbo-intruder-scripts/default.py
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/turbo-intruder-scripts/default.py
 source_license: GPL-3.0-or-later
 upstream_hash: 9374e319f4c53dfa86733352339276b2762b7f8d2d38c7c67cb92b4888b3d4ad
 ingest_hash: d06bc8498630cd3f2c88bc7926634628530d7c0555550def24e52a40dfbaf50a

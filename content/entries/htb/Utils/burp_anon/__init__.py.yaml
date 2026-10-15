@@ -9,7 +9,7 @@ tags:
 - python
 source_repo: HTB-Scripts
 source_path: Utils/burp_anon/__init__.py
-source_url: https://github.com/LinuxUser255/HTB-Scripts/blob/main/Utils/burp_anon/__init__.py
+source_url: https://gitlab.com/LinuxUser255/HTB-Scripts/-/blob/main/Utils/burp_anon/__init__.py
 source_license: GPL-3.0-or-later
 upstream_hash: 8d570de90eed98edd228ea382574e1627feb1cf019c0515aec5f856d212fa829
 ingest_hash: 1e0348e4dd2a7a36f1701351307eb87e06a9d03e0370a95bdd06803cd613b465

@@ -9,7 +9,7 @@ tags:
 - python
 source_repo: HTB-Scripts
 source_path: Utils/burp_anon/detectors.py
-source_url: https://github.com/LinuxUser255/HTB-Scripts/blob/main/Utils/burp_anon/detectors.py
+source_url: https://gitlab.com/LinuxUser255/HTB-Scripts/-/blob/main/Utils/burp_anon/detectors.py
 source_license: GPL-3.0-or-later
 upstream_hash: 053c803f5d09a9f3edaf770321206b56c9d44fe25297ecce5e98f75e7c78c139
 ingest_hash: 940133c3dafe96426a836e3f6e5879d4b2c8ac35a224ac9be8db06750e31d97e

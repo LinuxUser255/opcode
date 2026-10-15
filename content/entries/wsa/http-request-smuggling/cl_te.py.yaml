@@ -9,7 +9,7 @@ tags:
 - python
 source_repo: Web-Security-Academy-Series
 source_path: http-request-smuggling/cl_te.py
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/http-request-smuggling/cl_te.py
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/http-request-smuggling/cl_te.py
 source_license: GPL-3.0-or-later
 upstream_hash: c7ac486cb48c37b4fae68e82229698d71b4bc65a6910b4972ed77a1e12ae0d31
 ingest_hash: 0a6c89832ee20ea80f7cd98fbb1bcf58ab782fe05d5a923bd148c4eb320f57d3

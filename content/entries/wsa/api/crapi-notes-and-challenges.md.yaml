@@ -8,7 +8,7 @@ tags:
 - api
 source_repo: Web-Security-Academy-Series
 source_path: api/crapi-notes-and-challenges.md
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/api/crapi-notes-and-challenges.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/api/crapi-notes-and-challenges.md
 source_license: GPL-3.0-or-later
 upstream_hash: 424cc31fafc8887edca39268a6bea284eb295d005e24a87c0de02e9a80a8c24a
 ingest_hash: 152dd2ee337af4fb35328af953973641c37252a7f2bf352df51422029fae09ab

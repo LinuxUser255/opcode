@@ -29,7 +29,9 @@ from app.paths import safe_relpath
 from app.render import pygments_css, render_markdown
 from app.search import (
     category_facets,
+    directory_siblings,
     search_entries,
+    source_facets,
     tool_facets,
     vuln_class_facets,
 )
@@ -102,17 +104,20 @@ def create_app() -> Flask:
         query = request.args.get("q", "").strip()
         category = request.args.get("category", "").strip()
         tool = request.args.get("tool", "").strip()
-        hits = search_entries(query, category=category, tool=tool)
+        source = request.args.get("source", "").strip()
+        hits = search_entries(query, category=category, tool=tool, source=source)
         return render_template(
             "search.html",
             q=query,
             category=category,
             tool=tool,
+            source=source,
             hits=hits[:RESULT_LIMIT],
             total=len(hits),
             limit=RESULT_LIMIT,
             tools=tool_facets(),
             cats=category_facets(),
+            sources=source_facets(),
         )
 
     @app.get("/browse")
@@ -179,6 +184,7 @@ def create_app() -> Flask:
             body_html=render_markdown(entry["body_md"]),
             tags=[tag for tag in (entry["tags"] or "").split(",") if tag],
             related=related,
+            siblings=directory_siblings(entry_id),
         )
 
     @app.get("/about")

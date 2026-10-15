@@ -9,7 +9,7 @@ tags:
 - burp
 source_repo: HTB-Scripts
 source_path: Utils/burp_anon/README.md
-source_url: https://github.com/LinuxUser255/HTB-Scripts/blob/main/Utils/burp_anon/README.md
+source_url: https://gitlab.com/LinuxUser255/HTB-Scripts/-/blob/main/Utils/burp_anon/README.md
 source_license: GPL-3.0-or-later
 upstream_hash: 160520eb8254e9aab57c2aadf4665be25761a04108d04914d5569babf33681da
 ingest_hash: 862ad3558025d077a8488b164c24d6c5dec3c817aad18d8d9d31562f9447f0bd

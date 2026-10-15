@@ -9,7 +9,7 @@ tags:
 - bash
 source_repo: HTB-Scripts
 source_path: Utils/apk_quick_audit.sh
-source_url: https://github.com/LinuxUser255/HTB-Scripts/blob/main/Utils/apk_quick_audit.sh
+source_url: https://gitlab.com/LinuxUser255/HTB-Scripts/-/blob/main/Utils/apk_quick_audit.sh
 source_license: GPL-3.0-or-later
 upstream_hash: 423453f9269df76f4ae06c4f3dbe7c3dafd387238baf551d82f318bb13a71818
 ingest_hash: a48ecdca1b45f99409fa9f1c57abe2531d6cb16fe1079f47abbcbfbd1db2e3da

@@ -9,7 +9,7 @@ tags:
 - bash
 source_repo: HTB-Scripts
 source_path: Utils/apk_search.sh
-source_url: https://github.com/LinuxUser255/HTB-Scripts/blob/main/Utils/apk_search.sh
+source_url: https://gitlab.com/LinuxUser255/HTB-Scripts/-/blob/main/Utils/apk_search.sh
 source_license: GPL-3.0-or-later
 upstream_hash: 53032fd1521c4065ecc67b536c2cb5ba644d7a562e67cce85179ea51de5f1858
 ingest_hash: a913d65a9d42d143e5b001ab0a9a5f4102e42e9ef9211620bfd822f5d097259d

@@ -9,7 +9,7 @@ tags:
 - python
 source_repo: Web-Security-Academy-Series
 source_path: business-logic-vulnerabilities/lab-07/business_logic_flaw_lab_07.py
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/business-logic-vulnerabilities/lab-07/business_logic_flaw_lab_07.py
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/business-logic-vulnerabilities/lab-07/business_logic_flaw_lab_07.py
 source_license: GPL-3.0-or-later
 upstream_hash: 7cf399d77c5ffd60d1e910475b30e1e2b70d92e33226875fb0b4609e6a2af493
 ingest_hash: af3d759782b3b6db143ce56771bd28e121bc5794a84b060995110b37ef9d6180

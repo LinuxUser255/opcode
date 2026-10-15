@@ -8,7 +8,7 @@ tags:
 - broken-authentication
 source_repo: Web-Security-Academy-Series
 source_path: broken-authentication/lab-13/notes.txt
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/broken-authentication/lab-13/notes.txt
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/broken-authentication/lab-13/notes.txt
 source_license: GPL-3.0-or-later
 upstream_hash: bdd9b92738dc2fd00d86ca70856a70a912e98ce7d3c1f53caedc57ca39f47dc3
 ingest_hash: 8d611fb07f7ed07defb3c060c77b69a83a50d7814c8ed29502af1c9a8214a6c0

@@ -10,6 +10,7 @@ corpus invites.
 
 from __future__ import annotations
 
+from sqlite3 import Row
 from typing import TypedDict
 
 from app.db import db
@@ -68,7 +69,11 @@ def snippet(body: str, needle: str, width: int = 160) -> str:
 
 
 #: Columns scanned by a text query, in rank order (lower rank sorts first).
-_MATCH_COLUMNS = ("title", "tool", "vuln_class", "tags", "body_md")
+#: ``source_repo`` is included so typing a source name — ``HTB-Scripts``,
+#: ``HackTricks`` — returns that source's entries, not zero hits. The
+#: Source filter and quick links are the precise way to select a source;
+#: this makes the obvious free-text query work too.
+_MATCH_COLUMNS = ("title", "tool", "vuln_class", "tags", "source_repo", "body_md")
 
 #: Escape character for LIKE patterns. Backslash is not special to
 #: SQLite's LIKE by default, so it has to be declared per clause.
@@ -105,10 +110,7 @@ def like_pattern(query: str) -> str:
     Returns:
         A pattern matching ``query`` as a literal substring.
     """
-    escaped = (
-        query.replace(_ESC, _ESC * 2).replace("%", f"{_ESC}%").replace("_", f"{_ESC}_")
-    )
-    return f"%{escaped}%"
+    return f"%{_escape_like(query)}%"
 
 
 def _text_clause(like: str) -> tuple[str, list[str]]:
@@ -128,7 +130,7 @@ def _rank_sql() -> str:
 
 
 def _build_query(
-    query: str, category: str, tool: str
+    query: str, category: str, tool: str, source: str
 ) -> tuple[str, list[str | int]] | None:
     """Assemble the entry SELECT for a query plus optional filters.
 
@@ -136,6 +138,7 @@ def _build_query(
         query: Trimmed search text. May be empty when a filter is set.
         category: Exact category filter, or empty.
         tool: Exact tool filter, or empty.
+        source: Exact source-repository filter, or empty.
 
     Returns:
         ``(sql, args)``, or None when there is nothing to search for.
@@ -143,7 +146,7 @@ def _build_query(
         the placeholders appear in the statement — SQLite binds by
         position, not by name.
     """
-    if not query and not category and not tool:
+    if not query and not category and not tool and not source:
         return None
     where: list[str] = []
     args: list[str | int] = []
@@ -163,6 +166,9 @@ def _build_query(
     if tool:
         where.append("tool = ?")
         args.append(tool)
+    if source:
+        where.append("source_repo = ?")
+        args.append(source)
     # Only internal fragments are interpolated: `where` holds fixed column
     # names with `?` placeholders, and `order` is one of two literals. Every
     # user-supplied value (query, category, tool) is a bind parameter.
@@ -176,24 +182,27 @@ def search_entries(
     *,
     category: str = "",
     tool: str = "",
+    source: str = "",
     limit: int | None = None,
 ) -> list[SearchHit]:
-    """Search entry text, optionally narrowed by category and tool.
+    """Search entry text, optionally narrowed by category, tool, and source.
 
-    All three narrow together: a query plus a category plus a tool is an
-    AND. With an empty query but a filter set, every entry matching the
-    filter is listed.
+    All filters narrow together: a query plus a category plus a tool plus
+    a source is an AND. With an empty query but a filter set, every entry
+    matching the filter is listed — this is how a source quick link shows
+    all of one repository's content.
 
     Args:
         query: Search text. Empty with no filters returns no hits.
         category: One of :data:`app.config.CATEGORIES`, or empty.
         tool: Exact tool tag, or empty.
+        source: Exact source repository (``source_repo``), or empty.
         limit: Optional cap on the number of hits.
 
     Returns:
         Hit dicts with id, title, snippet, category, tool, and repo.
     """
-    built = _build_query((query or "").strip(), category, tool)
+    built = _build_query((query or "").strip(), category, tool, source)
     if built is None:
         return []
     sql, args = built
@@ -203,18 +212,82 @@ def search_entries(
     with db() as conn:
         rows = conn.execute(sql, args).fetchall()
     needle = (query or "").strip().lower()
-    return [
-        {
-            "id": row["id"],
-            "title": row["title"],
-            "snippet": snippet(row["body_md"], needle),
-            "category": row["category"],
-            "tool": row["tool"] or "",
-            "source_repo": row["source_repo"],
-            "canonical": bool(row["canonical"]),
-        }
-        for row in rows
-    ]
+    return [_to_hit(row, needle) for row in rows]
+
+
+def _to_hit(row: Row, needle: str = "") -> SearchHit:
+    """Map a DB row from the :data:`_SELECT` projection to a SearchHit.
+
+    Args:
+        row: A row carrying the ``_SELECT`` columns.
+        needle: Lowercased query for snippet centring; empty gives a
+            leading excerpt.
+
+    Returns:
+        The hit dict the search and entry templates render.
+    """
+    return {
+        "id": row["id"],
+        "title": row["title"],
+        "snippet": snippet(row["body_md"], needle),
+        "category": row["category"],
+        "tool": row["tool"] or "",
+        "source_repo": row["source_repo"],
+        "canonical": bool(row["canonical"]),
+    }
+
+
+def _escape_like(literal: str) -> str:
+    """Escape LIKE metacharacters in a string meant to match literally.
+
+    Mirrors :func:`like_pattern` without wrapping in ``%`` — the caller
+    appends its own wildcards. Every clause using the result must declare
+    ``ESCAPE``.
+
+    Args:
+        literal: The text to match literally inside a LIKE pattern.
+
+    Returns:
+        The text with ``\\``, ``%``, and ``_`` escaped.
+    """
+    return (
+        literal.replace(_ESC, _ESC * 2)
+        .replace("%", f"{_ESC}%")
+        .replace("_", f"{_ESC}_")
+    )
+
+
+def directory_siblings(entry_id: str) -> list[SearchHit]:
+    """Return entries in the same source directory as ``entry_id``.
+
+    Siblings share the id's directory prefix and are its direct children —
+    a deeper subdirectory is excluded — with ``entry_id`` itself removed.
+    This backs the "In this directory" section, so a reference page like a
+    directory's ``README`` links to every script beside it. Ordered
+    canonical-first, then by title, so a directory's reference page leads.
+
+    Directory names can contain ``_`` (``jwt_forge_template.py``), a LIKE
+    wildcard, so the prefix is escaped and the clause declares ``ESCAPE``.
+
+    Args:
+        entry_id: The stable id of the entry whose siblings are wanted.
+
+    Returns:
+        Sibling hits, possibly empty. An id with no directory part (no
+        ``/``) has no siblings.
+    """
+    if "/" not in entry_id:
+        return []
+    prefix = entry_id.rsplit("/", 1)[0] + "/"
+    esc = _escape_like(prefix)
+    sql = (
+        f"{_SELECT} WHERE id LIKE ? ESCAPE '{_ESC}' "
+        f"AND id NOT LIKE ? ESCAPE '{_ESC}' AND id != ? "
+        f"ORDER BY {_CANONICAL_FIRST}, title"
+    )
+    with db() as conn:
+        rows = conn.execute(sql, [f"{esc}%", f"{esc}%/%", entry_id]).fetchall()
+    return [_to_hit(row) for row in rows]
 
 
 def _facet(column: str) -> list[Facet]:
@@ -254,3 +327,13 @@ def tool_facets() -> list[Facet]:
 def vuln_class_facets() -> list[Facet]:
     """Return vulnerability classes present in the corpus, with counts."""
     return _facet("vuln_class")
+
+
+def source_facets() -> list[Facet]:
+    """Return source repositories present in the corpus, with entry counts.
+
+    Drives the Source filter and the per-source quick links. Like every
+    facet it is ``SELECT DISTINCT`` over the corpus, so it lists only the
+    repositories actually seeded — never a hardcoded source list.
+    """
+    return _facet("source_repo")

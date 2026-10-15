@@ -8,7 +8,7 @@ tags:
 - xss
 source_repo: Web-Security-Academy-Series
 source_path: xss/Notes/dom-based-vulns.md
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/xss/Notes/dom-based-vulns.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/xss/Notes/dom-based-vulns.md
 source_license: GPL-3.0-or-later
 upstream_hash: 30ac55d96c4b8688a659bd7f2b0d0b1f01234e4263cef43344261812107a510f
 ingest_hash: 480e6d49219aae58b202f40f98768d5ed1a625f4927e302572816a7b04448371

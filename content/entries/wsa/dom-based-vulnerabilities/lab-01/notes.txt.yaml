@@ -8,7 +8,7 @@ tags:
 - dom-based-vulnerabilities
 source_repo: Web-Security-Academy-Series
 source_path: dom-based-vulnerabilities/lab-01/notes.txt
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/dom-based-vulnerabilities/lab-01/notes.txt
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/dom-based-vulnerabilities/lab-01/notes.txt
 source_license: GPL-3.0-or-later
 upstream_hash: 99f18228e7686a6d07fe94b565f29cd1a6a36c313ddfdb26ccadc552ea0c2115
 ingest_hash: a075f34e96ae7cb1bb7fb09663bc908b50504e5dca2a7984b053c0fd688a0bcb

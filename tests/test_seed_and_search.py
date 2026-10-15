@@ -12,9 +12,11 @@ from app.db import db
 from app.errors import SeedError
 from app.search import (
     category_facets,
+    directory_siblings,
     like_pattern,
     search_entries,
     snippet,
+    source_facets,
     tool_facets,
 )
 from app.seed import seed_content
@@ -120,6 +122,35 @@ def test_filters_and_query_combine_as_and(seeded: Path) -> None:
     assert search_entries("MySQL", category="Payloads", tool="sqlmap") == []
 
 
+def test_source_filter_alone_lists_the_source(seeded: Path) -> None:
+    """A source quick link lists every entry from one repository."""
+    hits = search_entries("", source="HTB-Scripts")
+    assert hits
+    assert {h["source_repo"] for h in hits} == {"HTB-Scripts"}
+
+
+def test_source_filter_combines_with_other_filters(seeded: Path) -> None:
+    htb = search_entries("", source="HTB-Scripts")
+    assert htb
+    category = htb[0]["category"]
+    narrowed = search_entries("", source="HTB-Scripts", category=category)
+    assert narrowed
+    assert all(
+        h["source_repo"] == "HTB-Scripts" and h["category"] == category
+        for h in narrowed
+    )
+    assert search_entries("", source="HTB-Scripts", tool="no-such-tool") == []
+    assert search_entries("", source="no-such-repo") == []
+
+
+def test_typing_a_source_name_returns_its_entries(seeded: Path) -> None:
+    """The reported gap: ``HTB-Scripts`` in the box returned zero hits
+    because ``source_repo`` was not a matched column."""
+    hits = search_entries("HTB-Scripts")
+    assert hits
+    assert {h["source_repo"] for h in hits} == {"HTB-Scripts"}
+
+
 def test_limit_caps_results(seeded: Path) -> None:
     assert len(search_entries("", category="Payloads", limit=1)) == 1
 
@@ -155,6 +186,38 @@ def test_facets_come_from_the_corpus(seeded: Path) -> None:
     tools = {f["value"] for f in tool_facets()}
     assert "sqlmap" in tools and "wfuzz" in tools
     assert all(f["count"] > 0 for f in tool_facets())
+
+
+_BLURRY_A = "htb/Exploits/Blurry/evaluate_model"
+_BLURRY_B = "htb/Exploits/Blurry/malicious.pth"
+
+
+def test_directory_siblings_lists_the_same_folder(seeded: Path) -> None:
+    """Each file in a directory is a sibling of the others, itself
+    excluded, and nothing from another directory leaks in."""
+    sibs = directory_siblings(_BLURRY_A)
+    ids = {h["id"] for h in sibs}
+    assert _BLURRY_A not in ids
+    assert _BLURRY_B in ids
+    assert all(h["id"].startswith("htb/Exploits/Blurry/") for h in sibs)
+
+
+def test_directory_siblings_empty_when_alone(seeded: Path) -> None:
+    """An entry that is the only file in its directory has no siblings."""
+    assert directory_siblings("htb/Scanning/nmapscan.sh") == []
+
+
+def test_directory_siblings_ignores_a_bare_id(seeded: Path) -> None:
+    """An id with no directory part cannot have siblings."""
+    assert directory_siblings("toplevel") == []
+
+
+def test_source_facets_come_from_the_corpus(seeded: Path) -> None:
+    """Source facets drive the filter and quick links, and list only
+    repositories actually seeded — never a hardcoded set."""
+    sources = {f["value"] for f in source_facets()}
+    assert {"PayloadsAllTheThings", "HackTricks", "HTB-Scripts"} <= sources
+    assert all(f["count"] > 0 for f in source_facets())
 
 
 def test_snippet_centers_on_the_match() -> None:

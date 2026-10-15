@@ -28,14 +28,35 @@
         {% endfor %}
       </select>
     </label>
+    <label>
+      <span class="muted">Source</span>
+      <select name="source" data-autosubmit>
+        <option value="">All sources</option>
+        {% for s in sources %}
+          <option value="{{ s.value }}" {% if s.value == source %}selected{% endif %}>
+            {{ s.value }} ({{ s.count }})
+          </option>
+        {% endfor %}
+      </select>
+    </label>
     <button type="submit">Search</button>
-    {% if q or category or tool %}
+    {% if q or category or tool or source %}
       <a class="ghost" href="{{ url_for('search_view') }}">Clear</a>
     {% endif %}
   </div>
 </form>
 
-{% if q or category or tool %}
+<nav class="source-links" aria-label="Browse a source repository">
+  <span class="muted source-links-label">Browse all content from</span>
+  {% for s in sources %}
+    <a class="chip source-chip{% if s.value == source %} is-active{% endif %}"
+       href="{{ url_for('search_view', source=s.value) }}">
+      {{ s.value }} <span class="source-chip-count">{{ s.count }}</span>
+    </a>
+  {% endfor %}
+</nav>
+
+{% if q or category or tool or source %}
   <p class="muted result-count">
     {{ total }} match{{ '' if total == 1 else 'es' }}
     {%- if total > limit %}, showing first {{ limit }}{% endif %}

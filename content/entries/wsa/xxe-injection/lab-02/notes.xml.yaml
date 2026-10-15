@@ -9,7 +9,7 @@ tags:
 - xml
 source_repo: Web-Security-Academy-Series
 source_path: xxe-injection/lab-02/notes.xml
-source_url: https://github.com/LinuxUser255/Web-Security-Academy-Series/blob/main/xxe-injection/lab-02/notes.xml
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/xxe-injection/lab-02/notes.xml
 source_license: GPL-3.0-or-later
 upstream_hash: 96c5d93df1d4234c7a0d46eca9766bee5655629676b12d1569a026259be66709
 ingest_hash: fcfbc7c1f190bf9ebe105688d1a216a567a036cd621345c7a390056f79207309

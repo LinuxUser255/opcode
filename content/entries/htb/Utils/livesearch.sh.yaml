@@ -9,7 +9,7 @@ tags:
 - bash
 source_repo: HTB-Scripts
 source_path: Utils/livesearch.sh
-source_url: https://github.com/LinuxUser255/HTB-Scripts/blob/main/Utils/livesearch.sh
+source_url: https://gitlab.com/LinuxUser255/HTB-Scripts/-/blob/main/Utils/livesearch.sh
 source_license: GPL-3.0-or-later
 upstream_hash: 3b13edbc4be1df5008ff93fd631b8e51c15c6bebc228f143825b4cfdb9f49614
 ingest_hash: 19b38955af83fdc40d9afe9d4cf8115bc781968068babc0b50b221a1caecdc2e
