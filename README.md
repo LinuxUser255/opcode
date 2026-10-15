@@ -2,6 +2,11 @@
 
 [![Latest Release](https://img.shields.io/gitlab/v/release/LinuxUser255%2Fopcode?sort=semver&label=release&color=blue)](https://gitlab.com/LinuxUser255/opcode/-/releases)
 
+<p align="center">
+  <img src="images/Opcode-Logo-Scaled.jpg" alt="Opcode logo" width="280">
+</p>
+
+
 ---
 
 
