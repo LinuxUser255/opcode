@@ -63,7 +63,28 @@ def test_filters_render_as_facets(client: FlaskClient) -> None:
     body = _body(client, "/")
     assert "All categories" in body
     assert "All tools" in body
+    assert "All sources" in body
     assert "sqlmap" in body
+
+
+def test_source_quick_links_render_on_the_search_surface(
+    client: FlaskClient,
+) -> None:
+    """Each source repository is one click from its content, before any
+    query is typed."""
+    body = _body(client, "/")
+    assert 'class="source-links"' in body
+    for repo in ("PayloadsAllTheThings", "HackTricks", "HTB-Scripts"):
+        assert f"source={repo}" in body
+
+
+def test_source_filter_lists_only_that_source(client: FlaskClient) -> None:
+    """Filtering by source shows that repository's entries and excludes
+    others. Titles are checked because repo names also appear in the
+    always-present quick-link nav."""
+    body = _body(client, "/?source=HTB-Scripts")
+    assert "Reverse Shell Cheatsheet" in body
+    assert "MySQL Injection" not in body
 
 
 def test_combined_filters(client: FlaskClient) -> None:

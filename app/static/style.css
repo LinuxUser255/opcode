@@ -231,6 +231,38 @@ a.chip:hover { color: var(--fg); text-decoration: none;
   font-weight: 600;
 }
 
+/* ---------- source quick links ---------- */
+
+/* One chip per source repository, linking to every entry from it. Always
+   visible on the search surface so a source is one click from the entry
+   page, not only reachable by typing its exact name. */
+.source-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 22px;
+}
+
+.source-links-label {
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+a.source-chip.is-active {
+  color: var(--fg);
+  border-color: var(--accent);
+  background: rgba(83, 155, 245, 0.12);
+}
+
+.source-chip-count {
+  color: var(--fg-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+a.source-chip.is-active .source-chip-count { color: var(--accent); }
+
 /* ---------- browse ---------- */
 
 .browse-group { margin-bottom: 28px; }

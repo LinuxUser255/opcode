@@ -68,7 +68,11 @@ def snippet(body: str, needle: str, width: int = 160) -> str:
 
 
 #: Columns scanned by a text query, in rank order (lower rank sorts first).
-_MATCH_COLUMNS = ("title", "tool", "vuln_class", "tags", "body_md")
+#: ``source_repo`` is included so typing a source name — ``HTB-Scripts``,
+#: ``HackTricks`` — returns that source's entries, not zero hits. The
+#: Source filter and quick links are the precise way to select a source;
+#: this makes the obvious free-text query work too.
+_MATCH_COLUMNS = ("title", "tool", "vuln_class", "tags", "source_repo", "body_md")
 
 #: Escape character for LIKE patterns. Backslash is not special to
 #: SQLite's LIKE by default, so it has to be declared per clause.
@@ -128,7 +132,7 @@ def _rank_sql() -> str:
 
 
 def _build_query(
-    query: str, category: str, tool: str
+    query: str, category: str, tool: str, source: str
 ) -> tuple[str, list[str | int]] | None:
     """Assemble the entry SELECT for a query plus optional filters.
 
@@ -136,6 +140,7 @@ def _build_query(
         query: Trimmed search text. May be empty when a filter is set.
         category: Exact category filter, or empty.
         tool: Exact tool filter, or empty.
+        source: Exact source-repository filter, or empty.
 
     Returns:
         ``(sql, args)``, or None when there is nothing to search for.
@@ -143,7 +148,7 @@ def _build_query(
         the placeholders appear in the statement — SQLite binds by
         position, not by name.
     """
-    if not query and not category and not tool:
+    if not query and not category and not tool and not source:
         return None
     where: list[str] = []
     args: list[str | int] = []
@@ -163,6 +168,9 @@ def _build_query(
     if tool:
         where.append("tool = ?")
         args.append(tool)
+    if source:
+        where.append("source_repo = ?")
+        args.append(source)
     # Only internal fragments are interpolated: `where` holds fixed column
     # names with `?` placeholders, and `order` is one of two literals. Every
     # user-supplied value (query, category, tool) is a bind parameter.
@@ -176,24 +184,27 @@ def search_entries(
     *,
     category: str = "",
     tool: str = "",
+    source: str = "",
     limit: int | None = None,
 ) -> list[SearchHit]:
-    """Search entry text, optionally narrowed by category and tool.
+    """Search entry text, optionally narrowed by category, tool, and source.
 
-    All three narrow together: a query plus a category plus a tool is an
-    AND. With an empty query but a filter set, every entry matching the
-    filter is listed.
+    All filters narrow together: a query plus a category plus a tool plus
+    a source is an AND. With an empty query but a filter set, every entry
+    matching the filter is listed — this is how a source quick link shows
+    all of one repository's content.
 
     Args:
         query: Search text. Empty with no filters returns no hits.
         category: One of :data:`app.config.CATEGORIES`, or empty.
         tool: Exact tool tag, or empty.
+        source: Exact source repository (``source_repo``), or empty.
         limit: Optional cap on the number of hits.
 
     Returns:
         Hit dicts with id, title, snippet, category, tool, and repo.
     """
-    built = _build_query((query or "").strip(), category, tool)
+    built = _build_query((query or "").strip(), category, tool, source)
     if built is None:
         return []
     sql, args = built
@@ -254,3 +265,13 @@ def tool_facets() -> list[Facet]:
 def vuln_class_facets() -> list[Facet]:
     """Return vulnerability classes present in the corpus, with counts."""
     return _facet("vuln_class")
+
+
+def source_facets() -> list[Facet]:
+    """Return source repositories present in the corpus, with entry counts.
+
+    Drives the Source filter and the per-source quick links. Like every
+    facet it is ``SELECT DISTINCT`` over the corpus, so it lists only the
+    repositories actually seeded — never a hardcoded source list.
+    """
+    return _facet("source_repo")
