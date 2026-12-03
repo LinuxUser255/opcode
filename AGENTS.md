@@ -746,28 +746,43 @@ fits on the definition line (`ok() { printf …; }`) — those stay one line.
 ## Branching workflow — not optional
 
 **Never commit to `main`.** New features and changes are developed on
-`dev` and reach `main` only as a merge, once they work.
+`dev`, pushed to `origin/dev`, and reach `main` only through a merge
+request that the author merges **in the GitLab web UI**, once they work.
+[`documentation/git-workflow.md`](documentation/git-workflow.md) is the
+how-to.
 
 ```bash
-git checkout dev          # create it from main if it does not exist
+git checkout dev          # the checkout should already be on dev
 # ... commit the work here, run the tests ...
-git checkout main
-git merge --no-ff dev     # only after the suite passes
+git push                  # dev tracks origin/dev; this is the last step
 ```
 
+- **An agent's job ends at `git push` on `dev`.** Do not run
+  `git merge` into `main` locally and do not push `main`, even when
+  asked to "push" with work sitting on `main` — move that work to `dev`
+  and push `dev`. The merge is the author's, made on GitLab with the
+  diff read and the pipeline green.
+- **Check the branch before the first commit.** If the checkout is on
+  `main`, switch to `dev` first. A commit made on local `main` by
+  mistake is moved to `dev`, never pushed from `main`.
 - `main` is the known-good branch. A commit landing on it directly, even
   a one-line fix, breaks that guarantee — there is then no revision of
   `main` that was not also the first place the change was tried.
-- The merge is `--no-ff`, so the history records which commits arrived
-  together as one unit of work. A fast-forward loses that grouping.
-- Merge only after `pytest` passes on `dev`. "It works" is the condition
-  for the merge, not something to discover on `main` afterwards.
+- The merge is a merge commit (`--no-ff`, GitLab's "Merge commit"
+  method), so the history records which commits arrived together as one
+  unit of work. A fast-forward or a squash loses that grouping.
+- Push only after `pytest` passes on `dev`, and merge only on a green
+  pipeline. "It works" is the condition for the merge, not something to
+  discover on `main` afterwards.
+- Local `main` only mirrors `origin/main`: `git checkout main && git pull`
+  after a merge, then back to `dev`. Anything other than a fast-forward
+  there means something was committed to `main` directly.
 - `git log` is not evidence of the intended workflow. Early history
   predates this rule and sits on `main`; do not read it as licence to
   add more.
 
 The remote is `origin` (`gitlab.com:LinuxUser255/opcode.git`). Push `dev`
-for work in progress and `main` after a merge.
+only; `main` moves on the server.
 
 ## Code standards — how the checklist lands here
 
