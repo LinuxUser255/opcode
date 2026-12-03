@@ -1,4 +1,4 @@
-id: wsa/graphql-api/graphql-hacking-technique.md
+id: wsa/GraphQL-API/graphql-hacking-technique.md
 title: Graphql Hacking Technique
 category: Payloads
 tool: null
@@ -7,8 +7,8 @@ tags:
 - wsa
 - graphql-api
 source_repo: Web-Security-Academy-Series
-source_path: graphql-api/graphql-hacking-technique.md
-source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/graphql-api/graphql-hacking-technique.md
+source_path: GraphQL-API/graphql-hacking-technique.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/GraphQL-API/graphql-hacking-technique.md
 source_license: GPL-3.0-or-later
 upstream_hash: a4650295242cdc81189bb898145bc02c9ec2709ff99937f0c6d935d67aeb3b2c
 ingest_hash: 2c7eced4defd674ba8391df0a032bad5119a88147d4329d94d81432b88a3e6f3

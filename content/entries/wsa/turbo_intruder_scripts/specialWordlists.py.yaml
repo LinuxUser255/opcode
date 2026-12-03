@@ -1,0 +1,55 @@
+id: wsa/turbo_intruder_scripts/specialWordlists.py
+title: specialWordlists.py
+category: Payloads
+tool: null
+vuln_class: Turbo Intruder Scripts
+tags:
+- wsa
+- turbo-intruder-scripts
+- python
+source_repo: Web-Security-Academy-Series
+source_path: turbo_intruder_scripts/specialWordlists.py
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/turbo_intruder_scripts/specialWordlists.py
+source_license: GPL-3.0-or-later
+upstream_hash: 8d5ed41f324424f1e3223e3ee1997c14575a5cfc652e766bdbf32c91c74a8524
+ingest_hash: f2c37850a39f339e8e683ed24462c484f2e0a50968bc8c74b2a4d15c4008e004
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  # specialWordlists.py
+
+  ```python
+  #!/usr/bin/env python3
+
+  def queueRequests(target, wordlists):
+      engine = RequestEngine(endpoint=target.endpoint,
+                             concurrentConnections=5,
+                             requestsPerConnection=100,
+                             pipeline=False
+                             )
+
+      # regular wordlist
+      for line in open('disc_words.txt'):
+          engine.queue(target.req, line.rstrip())
+
+      # clipboard, split on lines
+      for word in wordlists.clipboard:
+          engine.queue(target.req, word)
+
+      # list of all words observed during passive scans
+      for word in wordlists.observedWords:
+          engine.queue(target.req, word)
+
+      # infinitely-running bruteforce (a, b ... aaa, aab etc)
+      seed = 0
+      while True:
+          batch = []
+          seed = wordlists.bruteforce.generate(seed, 5000, batch)
+          for word in batch:
+              engine.queue(target.req, word)
+
+
+  def handleResponse(req, interesting):
+      table.add(req)
+  ```

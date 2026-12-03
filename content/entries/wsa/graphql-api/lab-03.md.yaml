@@ -1,4 +1,4 @@
-id: wsa/graphql-api/lab-03.md
+id: wsa/GraphQL-API/lab-03.md
 title: 'Lab: Finding a hidden GraphQL endpoint'
 category: Payloads
 tool: null
@@ -7,8 +7,8 @@ tags:
 - wsa
 - graphql-api
 source_repo: Web-Security-Academy-Series
-source_path: graphql-api/lab-03.md
-source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/graphql-api/lab-03.md
+source_path: GraphQL-API/lab-03.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/GraphQL-API/lab-03.md
 source_license: GPL-3.0-or-later
 upstream_hash: 0a1a5f67595517be083f5e6d50b25c9279950cb61d9321c774a7725c8e648b43
 ingest_hash: f9b0c854191bba98fe758a6a07aaaba457bc35701d7a0c2b24bfe036058ccb0d

@@ -1,4 +1,4 @@
-id: wsa/ssti/lab-01.md
+id: wsa/SSTI/lab-01.md
 title: 'Lab: Basic server-side template injection'
 category: Payloads
 tool: null
@@ -7,8 +7,8 @@ tags:
 - wsa
 - ssti
 source_repo: Web-Security-Academy-Series
-source_path: ssti/lab-01.md
-source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/ssti/lab-01.md
+source_path: SSTI/lab-01.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/SSTI/lab-01.md
 source_license: GPL-3.0-or-later
 upstream_hash: b3238e68253174a82b91d0de1fbc082cd34cb5012b4af10ffb89e897177237b2
 ingest_hash: 0219d71525539ec4aad0e3c3f68cf2e675bb6a77840badbc2a08baa5b6b8068f

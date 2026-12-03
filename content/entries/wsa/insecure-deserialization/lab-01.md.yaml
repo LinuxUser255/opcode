@@ -1,4 +1,4 @@
-id: wsa/insecure-deserialization/lab-01.md
+id: wsa/Insecure-Deserialization/lab-01.md
 title: Modifying serialized objects
 category: Payloads
 tool: null
@@ -7,8 +7,8 @@ tags:
 - wsa
 - insecure-deserialization
 source_repo: Web-Security-Academy-Series
-source_path: insecure-deserialization/lab-01.md
-source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/insecure-deserialization/lab-01.md
+source_path: Insecure-Deserialization/lab-01.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/Insecure-Deserialization/lab-01.md
 source_license: GPL-3.0-or-later
 upstream_hash: 14e6f3b735fe3a1878ff6de176a9f8a33a1d99c31be871e0d5fccdcb02de4429
 ingest_hash: 57972c321ca8538eba46957bff0cc2784a4eb724270d6b0fc89cb62300761638

@@ -1,0 +1,18 @@
+id: wsa/sql-injection/lab-02/script_info.md
+title: About the python script
+category: Payloads
+tool: null
+vuln_class: Sql Injection
+tags:
+- wsa
+- sql-injection
+source_repo: Web-Security-Academy-Series
+source_path: sql-injection/lab-02/script_info.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/sql-injection/lab-02/script_info.md
+source_license: GPL-3.0-or-later
+upstream_hash: 4a5d7d6373acba3e0696a9891a6acde9168292723bc67c5559e8af8d667b51d4
+ingest_hash: 2a1e6c74932b3726aa7d41cd518cab30656d69c38a811772dfeea6b3c786f583
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: '# About the python script'

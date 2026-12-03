@@ -1,4 +1,4 @@
-id: wsa/xss/Notes/xss-contexts.md
+id: wsa/xss/Notes/XSS-Contexts.md
 title: XSS Context labs
 category: Payloads
 tool: null
@@ -7,8 +7,8 @@ tags:
 - wsa
 - xss
 source_repo: Web-Security-Academy-Series
-source_path: xss/Notes/xss-contexts.md
-source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/xss/Notes/xss-contexts.md
+source_path: xss/Notes/XSS-Contexts.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/xss/Notes/XSS-Contexts.md
 source_license: GPL-3.0-or-later
 upstream_hash: 7126418e4081c719c35632a197a2901b3cde0c36872fe42a8d23e9630e9355e0
 ingest_hash: e1599fb24e6b4cb92134ee9d6191991b19848c38e4b0993fdf9256d9bd3dbff4

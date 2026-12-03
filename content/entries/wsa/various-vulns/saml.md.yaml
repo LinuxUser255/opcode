@@ -1,4 +1,4 @@
-id: wsa/various-vulns/saml.md
+id: wsa/Various-Vulns/SAML.md
 title: What is Security Assertion Markup Language (SAML)?
 category: Payloads
 tool: null
@@ -7,8 +7,8 @@ tags:
 - wsa
 - various-vulns
 source_repo: Web-Security-Academy-Series
-source_path: various-vulns/saml.md
-source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/various-vulns/saml.md
+source_path: Various-Vulns/SAML.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/Various-Vulns/SAML.md
 source_license: GPL-3.0-or-later
 upstream_hash: 5e399cd7f96fdeecb1741174a2610454d9b9b6e3719d6aadca36d2b7a8df50eb
 ingest_hash: 2c38f50b5c8d10f5737173937ada26af865ac40a3bb1697c846369f1dfe5cdd3

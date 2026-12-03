@@ -1,0 +1,31 @@
+id: wsa/broken-authentication/lab-06/ip-block-bruteforce.py
+title: ip-block-bruteforce.py
+category: Payloads
+tool: null
+vuln_class: Broken Authentication
+tags:
+- wsa
+- broken-authentication
+- python
+source_repo: Web-Security-Academy-Series
+source_path: broken-authentication/lab-06/ip-block-bruteforce.py
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/broken-authentication/lab-06/ip-block-bruteforce.py
+source_license: GPL-3.0-or-later
+upstream_hash: 19e6c546b9f03b59d1cd945e483101193932a9eec043f5d8fb82f08fddc38d90
+ingest_hash: cd16c1491b59bc52ad7467d67f5d9981499c7808eac2f74eab37e0ea2454302f
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  # ip-block-bruteforce.py
+
+  ```python
+  #!/usr/bin/env python3
+
+  def login_wiener():
+      logindata = {
+          'username' : 'wiener',
+          'password' : 'peter'
+      }
+      resp = s.post(login_url, data=logindata)
+  ```
