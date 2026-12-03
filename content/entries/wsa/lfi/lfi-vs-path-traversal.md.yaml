@@ -1,4 +1,4 @@
-id: wsa/lfi/lfi-vs-path-traversal.md
+id: wsa/LFI/lfi-vs-path-traversal.md
 title: LFI vs Path Traversal
 category: Payloads
 tool: null
@@ -7,8 +7,8 @@ tags:
 - wsa
 - lfi
 source_repo: Web-Security-Academy-Series
-source_path: lfi/lfi-vs-path-traversal.md
-source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/lfi/lfi-vs-path-traversal.md
+source_path: LFI/lfi-vs-path-traversal.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/LFI/lfi-vs-path-traversal.md
 source_license: GPL-3.0-or-later
 upstream_hash: aef3d4952c29608d342a06a125c340150f449061026a9b997182a4f6e057d170
 ingest_hash: 2d1f58d82d87f2511e3987c8b962905a6cf542f863c7838f11422ff81281b6b8

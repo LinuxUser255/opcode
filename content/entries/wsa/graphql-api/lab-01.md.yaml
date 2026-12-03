@@ -1,4 +1,4 @@
-id: wsa/graphql-api/lab-01.md
+id: wsa/GraphQL-API/lab-01.md
 title: 'Lab: Accessing private GraphQL posts'
 category: Payloads
 tool: null
@@ -7,8 +7,8 @@ tags:
 - wsa
 - graphql-api
 source_repo: Web-Security-Academy-Series
-source_path: graphql-api/lab-01.md
-source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/graphql-api/lab-01.md
+source_path: GraphQL-API/lab-01.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/GraphQL-API/lab-01.md
 source_license: GPL-3.0-or-later
 upstream_hash: 8603a21690f7b1f81c9c2b301d2b7a0acd7ee1bb07de0dfe1f7cf079a793b5fd
 ingest_hash: b6adf6a478fdf22bcfa356a3bb50ff54117cdfe7372d2fc1dd67837ab9e7ca2a

@@ -1,4 +1,4 @@
-id: wsa/various-vulns/session-persist.md
+id: wsa/Various-Vulns/session-persist.md
 title: Session Persist
 category: Payloads
 tool: null
@@ -7,8 +7,8 @@ tags:
 - wsa
 - various-vulns
 source_repo: Web-Security-Academy-Series
-source_path: various-vulns/session-persist.md
-source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/various-vulns/session-persist.md
+source_path: Various-Vulns/session-persist.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/Various-Vulns/session-persist.md
 source_license: GPL-3.0-or-later
 upstream_hash: d202e2d36b70d0c10a7e6c4a4b13d47d4a94fe187fe9b3e056def7e26e2144dd
 ingest_hash: 51e763e20ea41c945631e16d43c335224f40989983e027e646f0cf85819b68f9

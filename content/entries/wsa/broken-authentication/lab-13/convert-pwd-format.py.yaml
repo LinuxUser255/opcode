@@ -1,0 +1,32 @@
+id: wsa/broken-authentication/lab-13/convert-pwd-format.py
+title: convert-pwd-format.py
+category: Payloads
+tool: null
+vuln_class: Broken Authentication
+tags:
+- wsa
+- broken-authentication
+- python
+source_repo: Web-Security-Academy-Series
+source_path: broken-authentication/lab-13/convert-pwd-format.py
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/broken-authentication/lab-13/convert-pwd-format.py
+source_license: GPL-3.0-or-later
+upstream_hash: 228318a50d03ca025682a230374e98f8fad2de00cac8296f33f7e13d48a1986a
+ingest_hash: 8fb9502323b958ad7fae7c458ce470e38d1ac59666ccd0c6311072efcd84d36e
+canonical: false
+flagged_for_review: false
+pending_upstream_hash: ''
+body_md: |-
+  # convert-pwd-format.py
+
+  ```python
+  print("[", end='')
+
+  with open('passwords.txt', 'r') as f:
+      lines = f.readlines()
+
+  for pwd in lines:
+      print('"' + pwd.rstrip("\n") + '",', end='')
+
+  print('"random"]', end='')
+  ```

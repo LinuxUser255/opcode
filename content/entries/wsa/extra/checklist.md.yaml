@@ -1,4 +1,4 @@
-id: wsa/extra/checklist.md
+id: wsa/Extra/Checklist.md
 title: OWASP Web Application Security Testing Checklist
 category: Payloads
 tool: null
@@ -7,8 +7,8 @@ tags:
 - wsa
 - extra
 source_repo: Web-Security-Academy-Series
-source_path: extra/checklist.md
-source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/extra/checklist.md
+source_path: Extra/Checklist.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/Extra/Checklist.md
 source_license: GPL-3.0-or-later
 upstream_hash: 941da0692af49fbc787c61038f35cc75ed3cd03c42853a97947f514e48a2d06d
 ingest_hash: 7a3c5b5f05d6f70099a0350b2a081df120aea7e1d44b44791394f5cdbcd80b9c

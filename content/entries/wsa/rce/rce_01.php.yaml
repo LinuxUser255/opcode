@@ -1,4 +1,4 @@
-id: wsa/rce/rce_01.php
+id: wsa/RCE/rce_01.php
 title: rce_01.php
 category: Payloads
 tool: null
@@ -8,8 +8,8 @@ tags:
 - rce
 - php
 source_repo: Web-Security-Academy-Series
-source_path: rce/rce_01.php
-source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/rce/rce_01.php
+source_path: RCE/rce_01.php
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/RCE/rce_01.php
 source_license: GPL-3.0-or-later
 upstream_hash: 6efbdd5827df40fab6ac2a6c8af553a0926dc3a3ab46e35afabe29b294993312
 ingest_hash: 76a9d55097a83571e4cb7b190a151e8ca6ac74eb6586cb080693fbe74bcb7d5a

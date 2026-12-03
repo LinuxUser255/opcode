@@ -1,4 +1,4 @@
-id: wsa/ci-cd-security-testing/cd-cd-automating-security-testing.md
+id: wsa/CI-CD-Security-Testing/cd-cd-automating-security-testing.md
 title: Automating Security Testing in CI/CD
 category: Payloads
 tool: null
@@ -7,8 +7,8 @@ tags:
 - wsa
 - ci-cd-security-testing
 source_repo: Web-Security-Academy-Series
-source_path: ci-cd-security-testing/cd-cd-automating-security-testing.md
-source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/ci-cd-security-testing/cd-cd-automating-security-testing.md
+source_path: CI-CD-Security-Testing/cd-cd-automating-security-testing.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/CI-CD-Security-Testing/cd-cd-automating-security-testing.md
 source_license: GPL-3.0-or-later
 upstream_hash: 74c1f2aeaca08025fe964bc0b8d9f7ade03733fc61c72a9009289fc19227cad0
 ingest_hash: ba644c5ae29bda88b6a6682f54815f2963ab42bfbf878fd8b1a0138ebdd35b95

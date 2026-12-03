@@ -1,4 +1,4 @@
-id: wsa/api/lab-02.md
+id: wsa/API/lab-02.md
 title: Lab 02
 category: Payloads
 tool: null
@@ -7,8 +7,8 @@ tags:
 - wsa
 - api
 source_repo: Web-Security-Academy-Series
-source_path: api/lab-02.md
-source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/api/lab-02.md
+source_path: API/lab-02.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/API/lab-02.md
 source_license: GPL-3.0-or-later
 upstream_hash: a9158598aac2c42ae575319aa85d8bef9f3d82a5353ff88bee36510500c147c5
 ingest_hash: b67d5a16c9f0f715f9c723a6244bbc3ea5e746e501a739ab271b72edc544c4b3

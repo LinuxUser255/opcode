@@ -1,4 +1,4 @@
-id: wsa/jwt/lab-01.md
+id: wsa/JWT/lab-01.md
 title: 'Lab: JWT authentication bypass via unverified signature'
 category: Payloads
 tool: null
@@ -7,8 +7,8 @@ tags:
 - wsa
 - jwt
 source_repo: Web-Security-Academy-Series
-source_path: jwt/lab-01.md
-source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/jwt/lab-01.md
+source_path: JWT/lab-01.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/JWT/lab-01.md
 source_license: GPL-3.0-or-later
 upstream_hash: d1bb86da9e1493f462164ca39e3dd24d212fa3b21fbfae3d10ba1f80a96cbdd7
 ingest_hash: c221c33d69af19dfc4d44e837fafe015745c2e44dac2182877cef827c01a320b

@@ -1,4 +1,4 @@
-id: wsa/saml/about-saml.md
+id: wsa/SAML/about-saml.md
 title: What is SAML?
 category: Payloads
 tool: null
@@ -7,8 +7,8 @@ tags:
 - wsa
 - saml
 source_repo: Web-Security-Academy-Series
-source_path: saml/about-saml.md
-source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/saml/about-saml.md
+source_path: SAML/about-saml.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/SAML/about-saml.md
 source_license: GPL-3.0-or-later
 upstream_hash: 6f118c83914072db22295c5bff971b9a93c2a9aedfeeb42df6e5e8af385fe4a2
 ingest_hash: 11e569ac8016154e469779aa1b7d9b867f0a37ad25a3e0ea515177450369730e

@@ -1,4 +1,4 @@
-id: wsa/various-vulns/ldapi.md
+id: wsa/Various-Vulns/LDAPi.md
 title: Ldapi
 category: Payloads
 tool: null
@@ -7,8 +7,8 @@ tags:
 - wsa
 - various-vulns
 source_repo: Web-Security-Academy-Series
-source_path: various-vulns/ldapi.md
-source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/various-vulns/ldapi.md
+source_path: Various-Vulns/LDAPi.md
+source_url: https://gitlab.com/LinuxUser255/Web-Security-Academy-Series/-/blob/main/Various-Vulns/LDAPi.md
 source_license: GPL-3.0-or-later
 upstream_hash: d4e2f4e0c19d774b8ff4a9fb891b406bc84c64d8373771581b13e11fb40d1e41
 ingest_hash: b5f97191bfc6900712cc4ad6efddc5bf193917cf4c28d7d429b64e9230dd3fbf
